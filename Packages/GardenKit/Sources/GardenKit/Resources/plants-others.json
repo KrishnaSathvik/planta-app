@@ -1,0 +1,4739 @@
+[
+ {
+  "id": "basil",
+  "name": "Basil",
+  "scientific": "Ocimum basilicum",
+  "kind": "herb",
+  "otherNames": [
+   "Sweet basil",
+   "Italian basil",
+   "Genovese basil",
+   "Albahaca"
+  ],
+  "blurb": "Grows fast in warm weather, and the more you pick the more you get.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Easy once nights are warm. Cold is the only thing it can't take.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": "More sun gives better flavor."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 1.5,
+   "note": "Keep it evenly watered. Dry spells make it flower early."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": null,
+  "spread": 12,
+  "height": 24,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 2
+  },
+  "ways": [
+   "plant",
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    30
+   ],
+   "sow": [
+    14,
+    30
+   ],
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   14,
+   35
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   5,
+   14
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm nights",
+    "say": "Plant once nights stay above 50 degrees. Cold turns the leaves black."
+   },
+   {
+    "do": "Pick a sunny spot",
+    "say": "Choose soil that drains well, or a pot with holes in the bottom."
+   },
+   {
+    "do": "Set plants a foot apart",
+    "say": "Air moving between them helps keep the leaves healthy."
+   },
+   {
+    "do": "Or sow seed",
+    "say": "Cover seeds with a quarter inch of soil and keep it damp. Thin the seedlings to a foot apart."
+   },
+   {
+    "do": "Water well",
+    "say": "Soak the soil after planting and don't let it dry out while roots settle in."
+   }
+  ],
+  "care": [
+   {
+    "id": "pinch",
+    "title": "Pinch the tips",
+    "why": "Each cut stem grows two more, so the plant gets bushy.",
+    "fromDay": 28,
+    "every": 14,
+    "until": null
+   },
+   {
+    "id": "flowers",
+    "title": "Pick off flower buds",
+    "why": "Once it flowers, the stems turn woody and you get fewer leaves.",
+    "fromDay": 35,
+    "every": 7,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed plants in pots",
+    "why": "Plant food washes out of pots each time you water.",
+    "fromDay": 21,
+    "every": 21,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "At least 6 to 8 leaves on the plant",
+    "Buds just starting to show for the strongest flavor"
+   ],
+   "how": "Cut the stem just above a pair of leaves. Leave a few leaves behind so it grows back.",
+   "keep": "In a glass of water on the counter, not in the fridge. Freeze chopped leaves in ice cubes for later."
+  },
+  "mistakes": [
+   "Planting too early. One cold night can ruin it.",
+   "Letting it flower and go to seed.",
+   "Pulling off single leaves instead of cutting the tips."
+  ],
+  "goodWith": [
+   {
+    "id": "tomato",
+    "why": "Studies found it can cut down on thrips, tiny bugs that feed on tomatoes."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "fast"
+  ],
+  "varieties": [
+   {
+    "name": "Genovese",
+    "days": null,
+    "say": "The classic one for pesto."
+   },
+   {
+    "name": "Spicy Globe",
+    "days": null,
+    "say": "A tidy ball under a foot tall. Great in pots."
+   },
+   {
+    "name": "Thai",
+    "days": null,
+    "say": "Tastes a bit like licorice. Grows 2 to 3 feet tall."
+   },
+   {
+    "name": "Purple Ruffles",
+    "days": null,
+    "say": "Dark, frilly leaves. Gives fewer leaves than green types."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Utah State University Extension, How to Grow Basil",
+    "url": "https://extension.usu.edu/yardandgarden/research/basil-in-the-garden",
+    "for": "water, spacing, picking"
+   },
+   {
+    "title": "University of Minnesota Extension, Growing basil",
+    "url": "https://extension.umn.edu/vegetables/growing-basil",
+    "for": "sun, seed depth, variety sizes"
+   },
+   {
+    "title": "University of Illinois Extension, Basil",
+    "url": "https://extension.illinois.edu/herbs/basil",
+    "for": "cold damage, soil warmth, storage"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "how late after the last frost to plant, height"
+   },
+   {
+    "title": "NC State Extension, Central North Carolina Planting Calendar",
+    "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+    "for": "days to first picking"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "University of Minnesota Extension, Companion planting",
+    "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+    "for": "tomatoes"
+   },
+   {
+    "title": "ASPCA, Dogs plant list",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, Cats plant list",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "cilantro",
+  "name": "Cilantro",
+  "scientific": "Coriandrum sativum",
+  "kind": "herb",
+  "otherNames": [
+   "Coriander",
+   "Chinese parsley",
+   "Dhania",
+   "Kothimeera"
+  ],
+  "blurb": "Quick and easy in cool weather, but it doesn't last long once it gets hot.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Sow a little every few weeks in spring and fall.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": "Light shade is fine."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Keep the soil evenly damp while you're picking leaves."
+  },
+  "indoorWater": null,
+  "spacing": 4,
+  "rowSpacing": 12,
+  "spread": 12,
+  "height": 18,
+  "seedDepth": 0.5,
+  "pot": {
+   "ok": true,
+   "gallons": 2
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "halfHardy",
+   "out": null,
+   "sow": [
+    -28,
+    14
+   ],
+   "indoorsWeeks": null,
+   "soilF": 50,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   45,
+   80
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   21,
+   21
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Sow where it will grow",
+    "say": "It has one long root and hates being moved, so skip starting it inside."
+   },
+   {
+    "do": "Start early",
+    "say": "Sow two to four weeks before your last frost. It likes cool soil."
+   },
+   {
+    "do": "Plant half an inch deep",
+    "say": "Keep rows about a foot apart."
+   },
+   {
+    "do": "Be patient",
+    "say": "It can take about three weeks to come up. Keep the soil damp."
+   },
+   {
+    "do": "Thin the seedlings",
+    "say": "Leave one every 3 to 6 inches. Eat the ones you pull."
+   }
+  ],
+  "care": [
+   {
+    "id": "resow",
+    "title": "Sow a little more",
+    "why": "Each plant only gives leaves for a short while.",
+    "fromDay": 14,
+    "every": 21,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed lightly, once",
+    "why": "Too much plant food weakens the flavor.",
+    "fromDay": 42,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Plants are about 6 inches tall",
+    "No tall flower stem yet"
+   ],
+   "how": "Snip the outer leaves, or cut the whole bunch an inch above the soil. It can grow back once.",
+   "keep": "Stems in a glass of water, or in the fridge for about a week."
+  },
+  "mistakes": [
+   "Sowing in summer. It shoots up and flowers before you get many leaves.",
+   "Buying big plants and moving them. The long root doesn't like it.",
+   "Pulling it once it flowers. Leave a few and you'll get coriander seed."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "fast"
+  ],
+  "varieties": [
+   {
+    "name": "Slo Bolt",
+    "days": 45,
+    "say": "Quick, and slower than most to flower."
+   },
+   {
+    "name": "Santo",
+    "days": null,
+    "say": "Easy to find and grown for its leaves."
+   },
+   {
+    "name": "Calypso",
+    "days": null,
+    "say": "Leafy, and lasts longer than Santo before it flowers."
+   },
+   {
+    "name": "Leisure",
+    "days": null,
+    "say": "Even growth, slow to flower."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Wisconsin Extension, Cilantro / Coriander",
+    "url": "https://hort.extension.wisc.edu/articles/cilantro-coriander-coriandrum-sativum/",
+    "for": "days, spacing, fall sowing, varieties"
+   },
+   {
+    "title": "Utah State University Extension, Cilantro in the Garden",
+    "url": "https://extension.usu.edu/yardandgarden/research/cilantro-coriander-in-the-garden",
+    "for": "days to sprout, feeding, later sowing"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "weeks before the last frost"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "ASPCA, Cilantro",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cilantro",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "parsley",
+  "name": "Parsley",
+  "scientific": "Petroselinum crispum",
+  "kind": "herb",
+  "otherNames": [
+   "Italian parsley",
+   "Flat leaf parsley",
+   "Curly parsley",
+   "Perejil"
+  ],
+  "blurb": "Slow to get going, then gives you leaves right into fall.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Easy if you buy small plants. Seeds take weeks to come up.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": "It also does fine in light shade."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Give it a deep soak at least once a week when it doesn't rain."
+  },
+  "indoorWater": null,
+  "spacing": 10,
+  "rowSpacing": null,
+  "spread": 12,
+  "height": 15,
+  "seedDepth": 0.125,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "halfHardy",
+   "out": [
+    -28,
+    28
+   ],
+   "sow": [
+    -28,
+    28
+   ],
+   "indoorsWeeks": [
+    6,
+    8
+   ],
+   "soilF": 50,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   33,
+   33
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   14,
+   35
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy small plants",
+    "say": "It saves you weeks of waiting for seeds."
+   },
+   {
+    "do": "Plant while it's cool",
+    "say": "A light frost won't hurt it, so you can plant a few weeks before the last one."
+   },
+   {
+    "do": "Go gently with the root",
+    "say": "It has one long root. Keep the soil around it when you plant."
+   },
+   {
+    "do": "Set them 10 inches apart",
+    "say": "Rich soil that drains well suits it best."
+   },
+   {
+    "do": "If you sow seed",
+    "say": "Soak it overnight first. Cover it lightly and keep it damp for up to five weeks."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed plants in pots",
+    "why": "Pots run out of plant food faster than the ground does.",
+    "fromDay": 21,
+    "every": 21,
+    "until": null
+   },
+   {
+    "id": "outer",
+    "title": "Cut the outside stems",
+    "why": "New leaves come from the middle.",
+    "fromDay": 33,
+    "every": 7,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Plenty of full stems around the outside"
+   ],
+   "how": "Cut the outside stems close to the soil. Don't just trim the tops.",
+   "keep": "Use it fresh, or freeze it in small bags. Dried or frozen, use it within a year."
+  },
+  "mistakes": [
+   "Giving up on the seeds too soon.",
+   "Trimming the tops and leaving bare stems.",
+   "Letting the soil dry out."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Only large amounts cause trouble. It can make skin burn easily in the sun."
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade"
+  ],
+  "varieties": [
+   {
+    "name": "Italian flat leaf",
+    "days": null,
+    "say": "Grows 2 to 3 feet tall."
+   },
+   {
+    "name": "Curly",
+    "days": null,
+    "say": "Short and neat, 8 to 14 inches tall."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Minnesota Extension, Growing parsley",
+    "url": "https://extension.umn.edu/vegetables/growing-parsley",
+    "for": "sun, spacing, sprouting, picking"
+   },
+   {
+    "title": "University of Wisconsin Extension, Parsley",
+    "url": "https://hort.extension.wisc.edu/articles/parsley-petroselinum-crispum/",
+    "for": "height, root, later planting"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "weeks before the last frost"
+   },
+   {
+    "title": "NC State Extension, Central North Carolina Planting Calendar",
+    "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+    "for": "days to first picking, fall planting"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "ASPCA, Parsley",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/parsley",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "mint",
+  "name": "Mint",
+  "scientific": "Mentha species",
+  "kind": "herb",
+  "otherNames": [
+   "Spearmint",
+   "Peppermint",
+   "Hierbabuena",
+   "Menta",
+   "Pudina"
+  ],
+  "blurb": "Almost impossible to kill, and it will take over if you let it.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "It grows itself. Your only job is to keep it in its place.",
+  "sun": {
+   "least": 4,
+   "best": 6,
+   "note": "Part shade is fine."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 2,
+   "note": "It likes damp soil. Brown leaf edges mean it's thirsty."
+  },
+  "indoorWater": null,
+  "spacing": 8,
+  "rowSpacing": 24,
+  "spread": 24,
+  "height": 24,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 2
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    0,
+    28
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": -20
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Use a pot",
+    "say": "Its roots run sideways and pop up everywhere. A pot stops that."
+   },
+   {
+    "do": "Buy a plant or take a cutting",
+    "say": "Seeds often don't taste like the plant they came from."
+   },
+   {
+    "do": "Plant just below the surface",
+    "say": "Cover the roots lightly with good soil."
+   },
+   {
+    "do": "Keep it damp",
+    "say": "A pot may need water every day in hot weather."
+   },
+   {
+    "do": "In the ground, sink the pot",
+    "say": "Bury a pot with its rim 3 to 4 inches above the soil to hold the roots in."
+   }
+  ],
+  "care": [
+   {
+    "id": "cut",
+    "title": "Cut it right back",
+    "why": "Cutting to an inch tall before it flowers brings fresh leaves.",
+    "fromDay": 60,
+    "every": 42,
+    "until": null
+   },
+   {
+    "id": "divide",
+    "title": "Split the clump",
+    "why": "Old clumps get crowded. Split them in spring every three or four years.",
+    "fromDay": 1095,
+    "every": 1095,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Stems are 3 to 4 inches tall"
+   ],
+   "how": "Snip stems above a pair of leaves. You can cut the whole plant back two or three times a season.",
+   "keep": "In a glass of water, or in a bag in the fridge for up to a week."
+  },
+  "mistakes": [
+   "Planting it loose in a garden bed.",
+   "Letting a pot dry out.",
+   "Letting it flower if you want the best leaves."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Eating a lot can cause vomiting and diarrhea."
+  },
+  "people": null,
+  "zones": [
+   4,
+   9
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Spearmint",
+    "days": null,
+    "say": "The one for tea and cooking. Grows 1 to 2 feet tall."
+   },
+   {
+    "name": "Peppermint",
+    "days": null,
+    "say": "Strong and cool tasting."
+   },
+   {
+    "name": "Chocolate mint",
+    "days": null,
+    "say": "Dark stems and a hint of chocolate."
+   },
+   {
+    "name": "Pineapple mint",
+    "days": null,
+    "say": "Cream edged leaves. Burns in strong sun."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Utah State University Extension, How to Grow Mint",
+    "url": "https://extension.usu.edu/yardandgarden/research/mint-in-the-garden",
+    "for": "water, cold, cutting back, pots"
+   },
+   {
+    "title": "Iowa State University Extension, Growing Mint",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-mint-home-garden",
+    "for": "types, coldest zone, storage"
+   },
+   {
+    "title": "NC State Extension, Mentha spicata",
+    "url": "https://plants.ces.ncsu.edu/plants/mentha-spicata/",
+    "for": "zones, sun, width"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "spacing, height, planting after frost"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "ASPCA, Mint",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/mint",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "rosemary",
+  "name": "Rosemary",
+  "scientific": "Salvia rosmarinus",
+  "kind": "herb",
+  "otherNames": [
+   "Romero",
+   "Rosmarinus officinalis"
+  ],
+  "blurb": "A tough, sunny little shrub that hates wet feet and hard winters.",
+  "life": "perennial",
+  "difficulty": 2,
+  "difficultyWhy": "Easy in mild places. Elsewhere it has to come inside for winter.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Let the top of the soil dry between waterings. Too much water is what kills it."
+  },
+  "indoorWater": null,
+  "spacing": 24,
+  "rowSpacing": null,
+  "spread": 24,
+  "height": 36,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "halfHardy",
+   "out": [
+    7,
+    28
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": 60,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": [
+   14,
+   21
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy a plant",
+    "say": "From seed it can take up to three years to be worth picking."
+   },
+   {
+    "do": "Choose pot or ground",
+    "say": "Where winters are cold, grow it in a pot so you can bring it in."
+   },
+   {
+    "do": "Wait until frost is over",
+    "say": "Then put it in your sunniest spot."
+   },
+   {
+    "do": "Make sure water runs away",
+    "say": "Use a pot with holes, or a raised bed if your soil stays wet."
+   },
+   {
+    "do": "Leave two feet around it",
+    "say": "It grows into a small shrub."
+   }
+  ],
+  "care": [
+   {
+    "id": "trim",
+    "title": "Snip the tips",
+    "why": "It keeps the plant bushy. Don't cut into bare, woody stems.",
+    "fromDay": 42,
+    "every": 30,
+    "until": null
+   },
+   {
+    "id": "dry",
+    "title": "Check it's drying out",
+    "why": "Roots rot in soil that stays wet.",
+    "fromDay": 7,
+    "every": 7,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Soft new tips a few inches long"
+   ],
+   "how": "Snip the tips as you need them. Never take more than a fifth of the plant at once.",
+   "keep": "Hang bunches somewhere airy to dry, then store in a closed jar."
+  },
+  "mistakes": [
+   "Watering too often.",
+   "Leaving it out over winter where it's too cold.",
+   "Starting from seed."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   8,
+   10
+  ],
+  "goodFor": [
+   "pot",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Arp",
+    "days": null,
+    "say": "One of the toughest in the cold. Still not enough for a very cold winter."
+   },
+   {
+    "name": "Tuscan Blue",
+    "days": null,
+    "say": "Tall and upright with a mild taste."
+   },
+   {
+    "name": "Spice Island",
+    "days": null,
+    "say": "Two to three feet tall and narrow."
+   },
+   {
+    "name": "Prostratus",
+    "days": null,
+    "say": "Trails over the edge of a pot. Less hardy."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Wisconsin Extension, Rosemary",
+    "url": "https://hort.extension.wisc.edu/articles/rosemary-rosemarinus-officinalis/",
+    "for": "winter, cutting, varieties"
+   },
+   {
+    "title": "Penn State Extension, Herb Garden Plants: Rosemary",
+    "url": "https://extension.psu.edu/herb-garden-plants-rosemary",
+    "for": "zones, spacing, water"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "height, planting after frost"
+   },
+   {
+    "title": "University of Minnesota Extension, Growing herbs",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs",
+    "for": "soil warmth"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "ASPCA, Rosemary",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/rosemary",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "thyme",
+  "name": "Thyme",
+  "scientific": "Thymus vulgaris",
+  "kind": "herb",
+  "otherNames": [
+   "English thyme",
+   "French thyme",
+   "Tomillo"
+  ],
+  "blurb": "A low, tidy herb that does best when you mostly leave it alone.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "Give it sun and dry feet, and that's nearly all.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Only water in long dry spells. It likes to stay on the dry side."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": null,
+  "spread": 12,
+  "height": 12,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": 2
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    7,
+    28
+   ],
+   "sow": [
+    7,
+    28
+   ],
+   "indoorsWeeks": [
+    6,
+    8
+   ],
+   "soilF": 50,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy a small plant",
+    "say": "It's slow from seed and one plant is plenty for most kitchens."
+   },
+   {
+    "do": "Plant after the last frost",
+    "say": "Pick the sunniest, driest spot you have."
+   },
+   {
+    "do": "Check the drainage",
+    "say": "Skip any place where puddles sit. Wet soil rots the roots."
+   },
+   {
+    "do": "Leave a foot between plants",
+    "say": "They fill in to a low mound."
+   },
+   {
+    "do": "Water until it settles in",
+    "say": "After that it needs very little."
+   }
+  ],
+  "care": [
+   {
+    "id": "trim",
+    "title": "Trim after it flowers",
+    "why": "A light trim keeps it neat and full of new leaves.",
+    "fromDay": 60,
+    "every": 365,
+    "until": null
+   },
+   {
+    "id": "renew",
+    "title": "Cut back old plants in spring",
+    "why": "Old plants turn woody in the middle.",
+    "fromDay": 730,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Stems are long enough to snip",
+    "Just before the flowers open for the best taste"
+   ],
+   "how": "Snip leafy stems as you need them.",
+   "keep": "Dry small bunches somewhere warm and airy. In a closed jar it keeps its flavor for months."
+  },
+  "mistakes": [
+   "Watering it like your other herbs.",
+   "Planting it in heavy, wet soil.",
+   "Feeding it a lot."
+  ],
+  "goodWith": [
+   {
+    "id": "broccoli",
+    "why": "In an Iowa study it helped cut damage from cabbage caterpillars."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   5,
+   9
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "English",
+    "days": null,
+    "say": "The everyday cooking thyme."
+   },
+   {
+    "name": "French",
+    "days": null,
+    "say": "Another favorite for cooking."
+   },
+   {
+    "name": "Lemon",
+    "days": null,
+    "say": "Smells and tastes of lemon."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Iowa State University Extension, All About Thyme",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/all-about-thyme",
+    "for": "zones, height, water, trimming"
+   },
+   {
+    "title": "University of California Master Gardeners, Thyme",
+    "url": "https://ucanr.edu/node/137228",
+    "for": "spacing, weeks inside, planting after frost"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "spacing, height"
+   },
+   {
+    "title": "University of Minnesota Extension, Growing herbs",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs",
+    "for": "soil warmth"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "University of Minnesota Extension, Companion planting",
+    "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+    "for": "broccoli"
+   },
+   {
+    "title": "ASPCA, Thyme",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/thyme",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "chives",
+  "name": "Chives",
+  "scientific": "Allium schoenoprasum",
+  "kind": "herb",
+  "otherNames": [
+   "Onion chives",
+   "Cebollín",
+   "Cebollino"
+  ],
+  "blurb": "A neat clump of oniony leaves that comes back every spring.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "Plant it once and snip it for years.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": "Puts up with light shade."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Don't let the soil dry out around the roots."
+  },
+  "indoorWater": null,
+  "spacing": 6,
+  "rowSpacing": null,
+  "spread": 12,
+  "height": 12,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant",
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -28,
+    28
+   ],
+   "sow": [
+    -42,
+    -28
+   ],
+   "indoorsWeeks": [
+    6,
+    8
+   ],
+   "soilF": 50,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   30,
+   30
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   7,
+   21
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy a clump",
+    "say": "It's the easiest way to start. A friend's plant can be split too."
+   },
+   {
+    "do": "Plant in spring",
+    "say": "It handles cold well, so you don't have to wait for summer."
+   },
+   {
+    "do": "Set clumps 6 inches apart",
+    "say": "Choose rich soil that drains well."
+   },
+   {
+    "do": "Or sow seed early",
+    "say": "Cover it with a quarter inch of soil. It can take up to three weeks to show."
+   },
+   {
+    "do": "Keep it watered",
+    "say": "A thin layer of cut grass or leaves on top helps hold water in."
+   }
+  ],
+  "care": [
+   {
+    "id": "flowers",
+    "title": "Cut off old flowers",
+    "why": "It drops seeds everywhere if you don't.",
+    "fromDay": 60,
+    "every": 14,
+    "until": null
+   },
+   {
+    "id": "divide",
+    "title": "Split the clump",
+    "why": "Crowded clumps slow down. Split them in spring.",
+    "fromDay": 1095,
+    "every": 1095,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Leaves are about 6 inches tall"
+   ],
+   "how": "Cut leaves with scissors, 1 to 2 inches above the soil. They grow back in a few weeks.",
+   "keep": "Best fresh. Chop and freeze extras, no need to thaw them."
+  },
+  "mistakes": [
+   "Snipping only the tips. Cut near the base.",
+   "Feeding it too much.",
+   "Letting every flower go to seed."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "All onion family plants are. It can harm red blood cells."
+  },
+  "people": null,
+  "zones": [
+   3,
+   9
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Common chives",
+    "days": null,
+    "say": "Purple flowers in late spring."
+   },
+   {
+    "name": "Forescate",
+    "days": null,
+    "say": "Taller, with bigger, brighter flowers."
+   },
+   {
+    "name": "Garlic chives",
+    "days": null,
+    "say": "A close cousin with flat leaves and a mild garlic taste."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Utah State University Extension, How to Grow Chives",
+    "url": "https://extension.usu.edu/yardandgarden/research/chives-in-the-garden",
+    "for": "days, seed depth, spacing, cutting"
+   },
+   {
+    "title": "University of Minnesota Extension, Growing chives",
+    "url": "https://extension.umn.edu/vegetables/growing-chives",
+    "for": "sun, clumps, splitting"
+   },
+   {
+    "title": "Cornell University, Chives growing guide",
+    "url": "https://www.gardening.cornell.edu/homegardening/scene0072.html",
+    "for": "zones, height, days to sprout"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "weeks before the last frost"
+   },
+   {
+    "title": "University of Minnesota Extension, Growing herbs",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs",
+    "for": "soil warmth"
+   },
+   {
+    "title": "ASPCA, Chives",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/chives",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "dill",
+  "name": "Dill",
+  "scientific": "Anethum graveolens",
+  "kind": "herb",
+  "otherNames": [
+   "Dill weed",
+   "Eneldo"
+  ],
+  "blurb": "Feathery, fast and easy from seed as long as it's cool.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Scatter seed and thin it. It just doesn't like being moved.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "A drink once or twice a week is plenty once it's growing."
+  },
+  "indoorWater": null,
+  "spacing": 10,
+  "rowSpacing": 24,
+  "spread": 18,
+  "height": 36,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "halfHardy",
+   "out": null,
+   "sow": [
+    -14,
+    28
+   ],
+   "indoorsWeeks": null,
+   "soilF": 50,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   40,
+   56
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   7,
+   21
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Sow where it will stay",
+    "say": "It doesn't like having its roots moved."
+   },
+   {
+    "do": "Start a week or two before the last frost",
+    "say": "It can take a light frost."
+   },
+   {
+    "do": "Cover seeds very lightly",
+    "say": "A quarter inch of soil is enough. They need some light."
+   },
+   {
+    "do": "Thin to 10 inches",
+    "say": "Do it when seedlings are 2 inches tall. Eat what you pull."
+   },
+   {
+    "do": "Pick a sheltered spot",
+    "say": "The stems are hollow and tall ones fall over in wind."
+   }
+  ],
+  "care": [
+   {
+    "id": "resow",
+    "title": "Sow a little more",
+    "why": "Each plant is short lived, so fresh sowings keep you supplied.",
+    "fromDay": 21,
+    "every": 21,
+    "until": null
+   },
+   {
+    "id": "stake",
+    "title": "Tie up tall plants",
+    "why": "Wind and rain knock them flat.",
+    "fromDay": 42,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Plants are a few inches tall",
+    "Flowers just opening for the strongest taste"
+   ],
+   "how": "Snip leaves close to the stem. For seeds, cut the heads before they drop and dry them in a paper bag.",
+   "keep": "In a bag in the fridge for about a week, or freeze whole sprigs."
+  },
+  "mistakes": [
+   "Moving it once it's growing.",
+   "Sowing only once. You'll run out.",
+   "Waiting too long in hot weather. It flowers and the leaves stop."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": "Long contact can irritate skin."
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "fast",
+   "cutFlowers"
+  ],
+  "varieties": [
+   {
+    "name": "Fernleaf",
+    "days": null,
+    "say": "Only 18 inches tall. The best one for pots."
+   },
+   {
+    "name": "Bouquet",
+    "days": null,
+    "say": "Good for seeds and for a vase."
+   },
+   {
+    "name": "Dukat",
+    "days": null,
+    "say": "Lots of leaves and slow to flower."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Minnesota Extension, Growing dill",
+    "url": "https://extension.umn.edu/vegetables/growing-dill",
+    "for": "sun, seed depth, spacing"
+   },
+   {
+    "title": "Utah State University Extension, How to Grow Dill",
+    "url": "https://extension.usu.edu/yardandgarden/research/dill-in-the-garden.pdf",
+    "for": "days, sprouting, water, varieties"
+   },
+   {
+    "title": "University of Wisconsin Extension, Dill",
+    "url": "https://hort.extension.wisc.edu/articles/dill-anethum-graveolens/",
+    "for": "frost timing, fall sowing, storage"
+   },
+   {
+    "title": "Oklahoma State University Extension, Culinary Herbs",
+    "url": "https://extension.okstate.edu/fact-sheets/culinary-herbs-for-oklahoma-gardens",
+    "for": "weeks before the last frost, height"
+   },
+   {
+    "title": "NC State Extension, Central North Carolina Planting Calendar",
+    "url": "https://content.ces.ncsu.edu/central-north-carolina-planting-calendar-for-annual-vegetables-fruits-and-herbs",
+    "for": "days to first picking"
+   },
+   {
+    "title": "Iowa State University Extension, Germination Requirements",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/germination-requirements-annuals-and-vegetables",
+    "for": "light for sprouting"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "ASPCA, Dill",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/dill",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "curry-leaf",
+  "name": "Curry leaf",
+  "scientific": "Bergera koenigii",
+  "kind": "herb",
+  "otherNames": [
+   "Murraya koenigii",
+   "Kadi patta",
+   "Karivepaku",
+   "Karuveppilai",
+   "Sweet neem"
+  ],
+  "blurb": "A small tree for a warm, bright spot, grown in a pot so it can come inside.",
+  "life": "perennial",
+  "difficulty": 3,
+  "difficultyWhy": "Slow, and it can't be left out in the cold.",
+  "sun": {
+   "least": 4,
+   "best": 6,
+   "note": "Give it some shade in very hot weather so leaves don't burn."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Let the soil dry between waterings. Give very little in winter."
+  },
+  "indoorWater": null,
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": null,
+  "height": null,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 40
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": [
+   30,
+   120
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy a small plant",
+    "say": "Seeds are slow and can take months to come up."
+   },
+   {
+    "do": "Use a pot",
+    "say": "You'll need to carry it inside before it gets cold."
+   },
+   {
+    "do": "Choose fast draining soil",
+    "say": "Mix gritty sand into potting soil. A clay pot helps too."
+   },
+   {
+    "do": "Put it outside for summer",
+    "say": "Once nights stay well above 40 degrees, move it to a bright spot."
+   },
+   {
+    "do": "Bring it in before frost",
+    "say": "Set it by your sunniest window."
+   }
+  ],
+  "care": [
+   {
+    "id": "pinch",
+    "title": "Pinch the growing tips",
+    "why": "It makes a bushy plant with more leaves.",
+    "fromDay": 60,
+    "every": 60,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed it in the warm months",
+    "why": "Growing in a pot uses up the soil's goodness.",
+    "fromDay": 42,
+    "every": 42,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Healthy green sprigs you can spare"
+   ],
+   "how": "Snip whole sprigs when you cook. Regular trimming brings new leaves.",
+   "keep": "Use fresh. Freeze extras, since dried leaves lose their taste."
+  },
+  "mistakes": [
+   "Watering a lot in winter. It rests and may drop its leaves.",
+   "Thinking a bare plant is dead. Wait for spring.",
+   "Mailing or moving plants. It can carry a bug that harms citrus, so some areas don't allow it."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   10,
+   11
+  ],
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Regular",
+    "days": null,
+    "say": "The tall one."
+   },
+   {
+    "name": "Dwarf",
+    "days": null,
+    "say": "Stays smaller, easier indoors."
+   },
+   {
+    "name": "Gamthi",
+    "days": null,
+    "say": "The most compact."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of California Master Gardeners, Curry Leaf",
+    "url": "https://www.ucanr.edu/node/137211",
+    "for": "light, water, frost, zone, types, citrus bug"
+   },
+   {
+    "title": "University of Washington Miller Library, Growing Murraya koenigii",
+    "url": "https://depts.washington.edu/hortlib/pal/growing-murraya-koenigii/",
+    "for": "pots, soil, winter, seeds"
+   },
+   {
+    "title": "Logee's, Curry Leaf Plant (nursery)",
+    "url": "https://www.logees.com/blogs/growing-tips/curry-leaf-plant",
+    "for": "coldest temperature, feeding, pinching"
+   }
+  ]
+ },
+ {
+  "id": "strawberry",
+  "name": "Strawberry",
+  "scientific": "Fragaria x ananassa",
+  "kind": "fruit",
+  "otherNames": [
+   "Strawberries",
+   "Fresa"
+  ],
+  "blurb": "Low plants that give sweet berries for three or four years, if you beat the birds to them.",
+  "life": "perennial",
+  "difficulty": 2,
+  "difficultyWhy": "Needs regular water, trimming and a winter blanket where it's cold.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": "Ten hours or more gives the most fruit."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 2,
+   "note": "One inch most weeks, up to two when it's hot and dry."
+  },
+  "indoorWater": null,
+  "spacing": 18,
+  "rowSpacing": 36,
+  "spread": 18,
+  "height": 12,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": 4
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "bare-root plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -35,
+    14
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 15
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 85,
+  "days": [
+   84,
+   98
+  ],
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": 3,
+  "yield": {
+   "pounds": 0.5,
+   "per": "plant"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Choose your type",
+    "say": "June kinds give one big crop starting next year. All season kinds give a little, often, starting this year."
+   },
+   {
+    "do": "Plant early in spring",
+    "say": "Sleeping plants with no leaves can go in before the last frost. Leafy ones should wait until after it."
+   },
+   {
+    "do": "Get the depth right",
+    "say": "Set the thick middle part, the crown, level with the soil. Buried too deep, it rots."
+   },
+   {
+    "do": "Leave room",
+    "say": "Set plants 18 inches apart with 3 feet between rows. In a 12 inch wide pot, fit three."
+   },
+   {
+    "do": "Pinch off the first flowers",
+    "say": "Do it for six weeks on all season kinds, and all summer on June kinds. It builds strong roots."
+   }
+  ],
+  "care": [
+   {
+    "id": "runners",
+    "title": "Cut extra runners",
+    "why": "Long stems with baby plants steal strength from the fruit.",
+    "fromDay": 42,
+    "every": 14,
+    "until": null
+   },
+   {
+    "id": "net",
+    "title": "Keep soil off the berries",
+    "why": "Clean straw under the fruit keeps it dry and clean.",
+    "fromDay": 60,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "winter",
+    "title": "Cover with straw for winter",
+    "why": "It protects the crown once frosts have come. Take it off in spring.",
+    "fromDay": 220,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Red all over",
+    "Dry, not wet from rain or dew"
+   ],
+   "how": "Check every day or two and pick berries with the green cap on.",
+   "keep": "In the fridge right away. Wash just before you eat them, and don't wait long."
+  },
+  "mistakes": [
+   "Burying the crown.",
+   "Letting it fruit too soon after planting.",
+   "Keeping the same patch more than about four years."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   4,
+   9
+  ],
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Earliglow",
+    "days": null,
+    "say": "Early June fruit, loved for its flavor. Good for a first try."
+   },
+   {
+    "name": "Honeoye",
+    "days": null,
+    "say": "Lots of June berries and few disease problems."
+   },
+   {
+    "name": "Seascape",
+    "days": 84,
+    "say": "Fruits its first summer. Great in pots."
+   },
+   {
+    "name": "Albion",
+    "days": null,
+    "say": "Berries on and off all season. Great in pots."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Minnesota Extension, Growing strawberries",
+    "url": "https://extension.umn.edu/fruit/growing-strawberries-home-garden",
+    "for": "sun, spacing, winter cold, varieties"
+   },
+   {
+    "title": "Utah State University Extension, How to Grow Strawberries",
+    "url": "https://extension.usu.edu/yardandgarden/research/strawberries-in-the-garden",
+    "for": "planting before the last frost, water, storage"
+   },
+   {
+    "title": "University of Missouri Extension, Home Fruit Production: Strawberries",
+    "url": "https://extension.missouri.edu/publications/g6135",
+    "for": "planting dates, first fruit, heat"
+   },
+   {
+    "title": "University of Missouri, Spring Freeze Probabilities",
+    "url": "https://ipm.missouri.edu/cropPest/2008/3/Spring-Freeze-Probabilities/",
+    "for": "last frost, to work out days before it"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Strawberries",
+    "url": "https://extension.umd.edu/resource/growing-selecting-planting-and-training-strawberries",
+    "for": "how long picking lasts"
+   },
+   {
+    "title": "Iowa State University Extension, Strawberries in Containers",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/how-grow-strawberries-containers",
+    "for": "pot size"
+   },
+   {
+    "title": "NC State Extension, Fragaria x ananassa",
+    "url": "https://plants.ces.ncsu.edu/plants/fragaria-x-ananassa/",
+    "for": "height, zones"
+   },
+   {
+    "title": "NC State Extension Gardener Handbook, Small Fruits",
+    "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+    "for": "pounds per plant"
+   },
+   {
+    "title": "ASPCA, Strawberry",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/strawberry",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "blueberry",
+  "name": "Blueberry",
+  "scientific": "Vaccinium corymbosum",
+  "kind": "fruit",
+  "otherNames": [
+   "Blueberries",
+   "Highbush blueberry",
+   "Arándano"
+  ],
+  "blurb": "A pretty shrub that takes a few years to get going, then feeds you for decades.",
+  "life": "perennial",
+  "difficulty": 3,
+  "difficultyWhy": "It needs sour soil, which most yards don't have. A pot solves that.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 3,
+   "note": "More in dry summer weather. Keep the soil damp but never soggy."
+  },
+  "indoorWater": null,
+  "spacing": 48,
+  "rowSpacing": 96,
+  "spread": 60,
+  "height": 72,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": 10
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "small bush",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -14,
+    14
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": -10
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": 4,
+  "yield": {
+   "pounds": 8,
+   "per": "plant"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Test your soil",
+    "say": "It needs sour soil, a pH of 4.5 to 5.5. A cheap kit will tell you."
+   },
+   {
+    "do": "Or go with a pot",
+    "say": "Fill a big one with half peat moss and half shredded pine bark."
+   },
+   {
+    "do": "Buy two different kinds",
+    "say": "They swap pollen, which gives more and bigger berries."
+   },
+   {
+    "do": "Plant in spring",
+    "say": "Set them about 4 feet apart in full sun."
+   },
+   {
+    "do": "Cover the soil",
+    "say": "Spread 2 to 4 inches of pine needles, bark or sawdust around them."
+   },
+   {
+    "do": "Pull off flowers for two years",
+    "say": "The bush needs that energy to grow."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed for acid lovers",
+    "why": "Use plant food made for azaleas. The regular kind can harm it.",
+    "fromDay": 28,
+    "every": 365,
+    "until": null
+   },
+   {
+    "id": "net",
+    "title": "Put a net over it",
+    "why": "Birds will take the lot as soon as berries turn blue.",
+    "fromDay": 730,
+    "every": 365,
+    "until": null
+   },
+   {
+    "id": "prune",
+    "title": "Trim in late winter",
+    "why": "Take out the oldest stems so new ones can grow.",
+    "fromDay": 300,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Blue all over",
+    "Been blue for a few days",
+    "Falls off when you touch it"
+   ],
+   "how": "Roll berries off with your thumb. Go over the bush every week or so.",
+   "keep": "Unwashed in the fridge for two weeks or more."
+  },
+  "mistakes": [
+   "Planting in ordinary soil.",
+   "Picking on the day they turn blue. They're still sour.",
+   "Expecting much fruit in the first two years."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   3,
+   8
+  ],
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Bluecrop",
+    "days": null,
+    "say": "The dependable one. About 5 feet tall, ripe midseason."
+   },
+   {
+    "name": "Duke",
+    "days": null,
+    "say": "Ripens early. A full size bush."
+   },
+   {
+    "name": "Northsky",
+    "days": null,
+    "say": "Only 2 feet tall and very cold hardy. Good in pots."
+   },
+   {
+    "name": "Pink Popcorn",
+    "days": null,
+    "say": "Pink berries, and fruits without a partner."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Oregon State University Extension, Growing Blueberries",
+    "url": "https://extension.oregonstate.edu/sites/extd8/files/catalog/auto/EC1304.pdf",
+    "for": "soil, water, pot size, picking"
+   },
+   {
+    "title": "University of Minnesota Extension, Growing blueberries",
+    "url": "https://extension.umn.edu/fruit/growing-blueberries-home-garden",
+    "for": "planting time, first years, varieties"
+   },
+   {
+    "title": "NC State Extension Gardener Handbook, Small Fruits",
+    "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+    "for": "spacing, height, pounds per bush, winter cold"
+   },
+   {
+    "title": "Iowa State University Extension, Growing Blueberries",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-blueberries-iowa",
+    "for": "water, birds, ripeness"
+   },
+   {
+    "title": "University of Wisconsin Extension, Blueberries in Containers",
+    "url": "https://hort.extension.wisc.edu/articles/growing-blueberries-containers/",
+    "for": "potting mix, coldest zone for small kinds"
+   }
+  ]
+ },
+ {
+  "id": "raspberry",
+  "name": "Raspberry",
+  "scientific": "Rubus idaeus",
+  "kind": "fruit",
+  "otherNames": [
+   "Raspberries",
+   "Red raspberry",
+   "Frambuesa"
+  ],
+  "blurb": "Plant a few canes and you'll be picking bowls of berries from the next year on.",
+  "life": "perennial",
+  "difficulty": 2,
+  "difficultyWhy": "Easy to grow, but it needs a support and a yearly cut back.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 2,
+   "note": "Most important from flowering until you finish picking."
+  },
+  "indoorWater": null,
+  "spacing": 24,
+  "rowSpacing": 96,
+  "spread": 18,
+  "height": 60,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": 3
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "bare-root plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -28,
+    14
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": 4,
+  "yield": {
+   "pounds": 3,
+   "per": "plant"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Start with a fall kind",
+    "say": "Kinds that fruit in fall are easiest, since you can cut every stem down each year."
+   },
+   {
+    "do": "Plant in early spring",
+    "say": "Bare roots go in as soon as you can dig. Potted ones wait until frost is over."
+   },
+   {
+    "do": "Set them 2 feet apart",
+    "say": "Keep rows 8 feet apart so you can walk between them."
+   },
+   {
+    "do": "Put up a support",
+    "say": "Two posts with wires about 4 feet up will hold the stems."
+   },
+   {
+    "do": "Cover the soil",
+    "say": "Two or three inches of bark or straw keeps weeds down."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Pull stray shoots",
+    "why": "New stems pop up all over. Keep the row about 18 inches wide.",
+    "fromDay": 60,
+    "every": 30,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Add compost",
+    "why": "It's a hungry plant.",
+    "fromDay": 365,
+    "every": 365,
+    "until": null
+   },
+   {
+    "id": "prune",
+    "title": "Cut back the old stems",
+    "why": "Fall kinds: cut everything down in late winter. Summer kinds: cut only stems that have fruited.",
+    "fromDay": 300,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Full color",
+    "Slides off with a light tug"
+   ],
+   "how": "Pick every few days, in the morning. If you have to pull, wait.",
+   "keep": "In the fridge, unwashed, for 3 to 5 days."
+  },
+  "mistakes": [
+   "Cutting down summer kinds in spring. That removes this year's fruit.",
+   "No support. The stems flop over.",
+   "Letting the row grow into a thicket."
+  ],
+  "goodWith": [],
+  "keepApart": [
+   {
+    "id": "tomato",
+    "why": "It can leave a root disease in the soil. Wait four years before planting raspberries there."
+   },
+   {
+    "id": "potato",
+    "why": "It can leave a root disease in the soil. Wait four years before planting raspberries there."
+   },
+   {
+    "id": "pepper",
+    "why": "It can leave a root disease in the soil. Wait four years before planting raspberries there."
+   },
+   {
+    "id": "eggplant",
+    "why": "It can leave a root disease in the soil. Wait four years before planting raspberries there."
+   }
+  ],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   4,
+   8
+  ],
+  "goodFor": [],
+  "varieties": [
+   {
+    "name": "Heritage",
+    "days": null,
+    "say": "A red one that fruits in fall."
+   },
+   {
+    "name": "Caroline",
+    "days": null,
+    "say": "Red, fall fruit, and a strong grower."
+   },
+   {
+    "name": "Anne",
+    "days": null,
+    "say": "Pale yellow berries in fall."
+   },
+   {
+    "name": "Latham",
+    "days": null,
+    "say": "An old, hardy red that fruits in summer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Minnesota Extension, Growing raspberries",
+    "url": "https://extension.umn.edu/fruit/growing-raspberries-home-garden",
+    "for": "planting time, spacing, cutting back, varieties"
+   },
+   {
+    "title": "Utah State University Extension, Raspberry Management",
+    "url": "https://extension.usu.edu/yardandgarden/research/raspberry-management-for-utah",
+    "for": "row spacing, water, picking weeks, storage"
+   },
+   {
+    "title": "University of Maine Extension, Growing Raspberries",
+    "url": "https://extension.umaine.edu/publications/2066e/",
+    "for": "crops to keep away, support"
+   },
+   {
+    "title": "Iowa State University Extension, Planting bare-root raspberries",
+    "url": "https://yardandgarden.extension.iastate.edu/faq/when-should-i-plant-dormant-bare-root-raspberry-plants-iowa",
+    "for": "planting dates"
+   },
+   {
+    "title": "NC State Extension Gardener Handbook, Small Fruits",
+    "url": "https://content.ces.ncsu.edu/extension-gardener-handbook/14-small-fruits",
+    "for": "pounds per plant"
+   },
+   {
+    "title": "NC State Extension, Rubus idaeus",
+    "url": "https://plants.ces.ncsu.edu/plants/rubus-idaeus/",
+    "for": "zones, sun"
+   },
+   {
+    "title": "UMass Extension, Container Gardening with Fruit",
+    "url": "https://www.umass.edu/agriculture-food-environment/home-lawn-garden/fact-sheets/container-gardening-with-fruit",
+    "for": "pot size"
+   }
+  ]
+ },
+ {
+  "id": "sunflower",
+  "name": "Sunflower",
+  "scientific": "Helianthus annuus",
+  "kind": "flower",
+  "otherNames": [
+   "Girasol",
+   "Common sunflower"
+  ],
+  "blurb": "Push a seed in the ground and stand back. Great fun with kids.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Big seeds, quick to sprout, not fussy about soil.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 1,
+   "note": "A deep soak once a week. It matters most just before and after it blooms."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": 18,
+  "spread": 24,
+  "height": 72,
+  "seedDepth": 1,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "tender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": [
+    7,
+    28
+   ],
+   "indoorsWeeks": [
+    3,
+    4
+   ],
+   "soilF": 50,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 98
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   50,
+   120
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   7,
+   10
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait until frost is over",
+    "say": "The soil should be above 50 degrees."
+   },
+   {
+    "do": "Sow where it will bloom",
+    "say": "It doesn't like being moved. Push seeds in an inch deep."
+   },
+   {
+    "do": "Space them by height",
+    "say": "Short kinds need 6 inches, tall ones a foot and giants two feet."
+   },
+   {
+    "do": "Protect the seedlings",
+    "say": "Birds and deer love them. Cover with a net until they're bigger."
+   },
+   {
+    "do": "Tie giants to a stake",
+    "say": "A strong wind can knock them over."
+   }
+  ],
+  "care": [
+   {
+    "id": "resow",
+    "title": "Sow a few more",
+    "why": "A new batch every two or three weeks means flowers for longer.",
+    "fromDay": 14,
+    "every": 21,
+    "until": null
+   },
+   {
+    "id": "stake",
+    "title": "Tie up tall ones",
+    "why": "Heavy heads catch the wind.",
+    "fromDay": 42,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Petals just lifting, not fully open"
+   ],
+   "how": "Cut early in the morning, before it gets hot, and put stems straight in water.",
+   "keep": "About a week in a vase, longer if you keep it cool."
+  },
+  "mistakes": [
+   "Planting tall ones where wind can hit them.",
+   "Cutting for a vase after the middle turns fuzzy.",
+   "Leaving seedlings open to birds."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": "ASPCA's page is for swamp sunflower, a close cousin."
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "fast",
+   "bees",
+   "cutFlowers"
+  ],
+  "varieties": [
+   {
+    "name": "Teddy Bear",
+    "days": null,
+    "say": "Fluffy and only 2 to 3 feet tall. Fine in a pot."
+   },
+   {
+    "name": "Mammoth Russian",
+    "days": null,
+    "say": "The classic giant, 8 feet or more."
+   },
+   {
+    "name": "ProCut",
+    "days": null,
+    "say": "One flower per stem and no pollen to drop. Made for vases."
+   },
+   {
+    "name": "Italian White",
+    "days": null,
+    "say": "Creamy flowers on a mid-height plant."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Minnesota Extension, Sunflowers",
+    "url": "https://extension.umn.edu/flowers/sunflowers",
+    "for": "seed depth, spacing, sprouting, varieties"
+   },
+   {
+    "title": "Utah State University Extension, Sunflower Cut Flowers",
+    "url": "https://extension.usu.edu/productionhort/research/sunflower-cut-flower-production-in-utah",
+    "for": "water, days, last sowing, cutting"
+   },
+   {
+    "title": "University of Missouri Extension, Growing Sunflowers",
+    "url": "https://extension.missouri.edu/publications/ym102",
+    "for": "days to bloom, planting after frost"
+   },
+   {
+    "title": "Clemson Extension, Let's Grow Sunflowers",
+    "url": "https://hgic.clemson.edu/lets-grow-sunflowers/",
+    "for": "soil warmth, sun, pots"
+   },
+   {
+    "title": "NC State Extension, Helianthus annuus",
+    "url": "https://plants.ces.ncsu.edu/plants/helianthus-annuus/",
+    "for": "height, width, frost"
+   },
+   {
+    "title": "Iowa State University Extension, Germination Requirements",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/germination-requirements-annuals-and-vegetables",
+    "for": "weeks inside"
+   },
+   {
+    "title": "ASPCA, Sunflower",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sunflower",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "zinnia",
+  "name": "Zinnia",
+  "scientific": "Zinnia elegans",
+  "kind": "flower",
+  "otherNames": [
+   "Common zinnia",
+   "Zinia"
+  ],
+  "blurb": "Bright flowers all summer from a packet of seeds. Butterflies love them.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Fast from seed and happy in the heat.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 1.5,
+   "note": "About once a week. Water the soil, not the leaves."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": 12,
+  "spread": 12,
+  "height": 30,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "seedOutdoors",
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "tender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": [
+    7,
+    28
+   ],
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": null,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   60,
+   70
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   3,
+   7
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm soil",
+    "say": "Sow once frost is over. In warm soil seeds come up within days."
+   },
+   {
+    "do": "Sow a quarter inch deep",
+    "say": "Cover lightly and keep damp."
+   },
+   {
+    "do": "Thin to about a foot apart",
+    "say": "Crowded plants get a white dusty mold on their leaves."
+   },
+   {
+    "do": "Water at the bottom",
+    "say": "Dry leaves stay healthier."
+   },
+   {
+    "do": "Pinch it once",
+    "say": "When it's 8 to 12 inches tall, snip off the top few inches. You'll get many more stems."
+   }
+  ],
+  "care": [
+   {
+    "id": "pinch",
+    "title": "Pinch out the top",
+    "why": "It makes the plant branch and flower more.",
+    "fromDay": 30,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "deadhead",
+    "title": "Snip off old flowers",
+    "why": "It keeps the plant tidy and leaves room for new blooms.",
+    "fromDay": 65,
+    "every": 7,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "At least two full rows of petals open",
+    "The stem feels stiff just under the flower"
+   ],
+   "how": "Cut long stems in the cool of the morning, just above a pair of leaves.",
+   "keep": "About 7 to 10 days in a vase."
+  },
+  "mistakes": [
+   "Sowing in cold soil.",
+   "Planting too close together.",
+   "Cutting flowers before the stem is stiff. They droop."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "fast",
+   "bees",
+   "cutFlowers",
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Benary's Giant",
+    "days": null,
+    "say": "Big flowers on 3 foot stems. The best for bouquets."
+   },
+   {
+    "name": "State Fair",
+    "days": null,
+    "say": "Gave the most stems in a Utah trial."
+   },
+   {
+    "name": "Profusion",
+    "days": null,
+    "say": "Just a foot tall. No need to snip old flowers. Good in pots."
+   },
+   {
+    "name": "Lilliput",
+    "days": null,
+    "say": "Two foot plants with small round blooms."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Wisconsin Extension, Zinnias",
+    "url": "https://hort.extension.wisc.edu/articles/zinnias/",
+    "for": "timing, heights, mold, varieties"
+   },
+   {
+    "title": "Utah State University Extension, Zinnia Cut Flowers",
+    "url": "https://extension.usu.edu/productionhort/files/Zinnia-Cut-Flower-Production-in-Utah.pdf",
+    "for": "water, spacing, pinching, cutting"
+   },
+   {
+    "title": "UMass Extension, Annuals for Cut Flowers",
+    "url": "https://www.umass.edu/agriculture-food-environment/greenhouse-floriculture/fact-sheets/field-grown-annuals-for-cut-flowers",
+    "for": "days to flower"
+   },
+   {
+    "title": "Cornell University, Zinnia growing guide",
+    "url": "https://www.gardening.cornell.edu/homegardening/scene7e05.html",
+    "for": "height, weeks inside"
+   },
+   {
+    "title": "Iowa State University Extension, Germination Requirements",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/germination-requirements-annuals-and-vegetables",
+    "for": "seed depth"
+   },
+   {
+    "title": "NC State Extension, Zinnia elegans",
+    "url": "https://plants.ces.ncsu.edu/plants/zinnia-elegans/",
+    "for": "sun, width"
+   },
+   {
+    "title": "ASPCA, Zinnia",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zinnia",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "marigold",
+  "name": "Marigold",
+  "scientific": "Tagetes species",
+  "kind": "flower",
+  "otherNames": [
+   "French marigold",
+   "African marigold",
+   "Cempasúchil",
+   "Genda",
+   "Banthi"
+  ],
+  "blurb": "Cheerful orange and yellow flowers from early summer until frost.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Hard to go wrong. Just don't drown it.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1,
+   "inchesHigh": 1,
+   "note": "It would rather be dry than soaked."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": null,
+  "spread": 12,
+  "height": 12,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant",
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "tender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": [
+    7,
+    28
+   ],
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": 65,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": [
+   5,
+   8
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait until frost is over",
+    "say": "For seeds, the soil should be about 65 degrees."
+   },
+   {
+    "do": "Pick a spot with sun all day",
+    "say": "Shade means fewer flowers."
+   },
+   {
+    "do": "Space by type",
+    "say": "Small French kinds go 8 to 10 inches apart. Tall African kinds need 12 to 16."
+   },
+   {
+    "do": "Sow a quarter inch deep",
+    "say": "Cover the seeds fully. They're up in about a week."
+   },
+   {
+    "do": "Start tall kinds early",
+    "say": "African types take longer, so sow them inside about 8 weeks ahead."
+   }
+  ],
+  "care": [
+   {
+    "id": "deadhead",
+    "title": "Snip off old flowers",
+    "why": "You'll get more new ones.",
+    "fromDay": 45,
+    "every": 7,
+    "until": null
+   },
+   {
+    "id": "stake",
+    "title": "Prop up tall kinds",
+    "why": "Summer storms can flatten them.",
+    "fromDay": 60,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Flower fully open"
+   ],
+   "how": "Snip in the morning, where the stem branches.",
+   "keep": null
+  },
+  "mistakes": [
+   "Watering too much.",
+   "Planting in shade.",
+   "Feeding it a lot. It doesn't need it."
+  ],
+  "goodWith": [
+   {
+    "id": "tomato",
+    "why": "Studies found it can cut down on thrips, tiny bugs that feed on tomatoes."
+   },
+   {
+    "id": "cabbage",
+    "why": "In a study it helped cut damage from cabbage caterpillars."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": "Sap can cause a rash. On broken skin in sunlight it can burn and blister.",
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "cutFlowers"
+  ],
+  "varieties": [
+   {
+    "name": "Bonanza",
+    "days": null,
+    "say": "French type, about 8 inches tall with full flowers."
+   },
+   {
+    "name": "Janie",
+    "days": null,
+    "say": "Blooms early at 8 inches tall. Good in pots."
+   },
+   {
+    "name": "Crackerjack",
+    "days": null,
+    "say": "Tall African type with big flowers for cutting."
+   },
+   {
+    "name": "Lemon Gem",
+    "days": null,
+    "say": "Tiny yellow flowers on a low, lacy plant."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Clemson Extension, How to Grow Marigolds",
+    "url": "https://hgic.clemson.edu/factsheet/how-to-grow-and-care-for-marigolds-in-south-carolina/",
+    "for": "spacing, water, height, timing"
+   },
+   {
+    "title": "University of Minnesota Extension, Marigolds",
+    "url": "https://extension.umn.edu/flowers/marigolds",
+    "for": "soil warmth, seed depth, sprouting"
+   },
+   {
+    "title": "Cornell University, French marigold growing guide",
+    "url": "https://www.gardening.cornell.edu/homegardening/scene6cc9.html",
+    "for": "weeks inside, varieties"
+   },
+   {
+    "title": "NC State Extension, Tagetes erecta",
+    "url": "https://plants.ces.ncsu.edu/plants/tagetes-erecta/",
+    "for": "sap and skin"
+   },
+   {
+    "title": "University of Minnesota Extension, Companion planting",
+    "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+    "for": "tomatoes, cabbage"
+   }
+  ]
+ },
+ {
+  "id": "nasturtium",
+  "name": "Nasturtium",
+  "scientific": "Tropaeolum majus",
+  "kind": "flower",
+  "otherNames": [
+   "Garden nasturtium",
+   "Indian cress",
+   "Capuchina"
+  ],
+  "blurb": "Round leaves and bright flowers, and you can eat both.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Grows in poor soil and wants no plant food.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": "Some afternoon shade helps where summers are hot."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Water regularly. It can take short dry spells."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": null,
+  "spread": 24,
+  "height": 12,
+  "seedDepth": 0.5,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "tender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": [
+    7,
+    28
+   ],
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": 55,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   28,
+   42
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   7,
+   10
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait until frost is over",
+    "say": "Sow seeds right where you want them."
+   },
+   {
+    "do": "Soak the seeds",
+    "say": "A few hours in water can help them sprout."
+   },
+   {
+    "do": "Plant half an inch deep",
+    "say": "They need the dark to sprout, so cover them well."
+   },
+   {
+    "do": "Leave a foot between them",
+    "say": "Trailing kinds can spread 3 feet or more."
+   },
+   {
+    "do": "Skip the plant food",
+    "say": "Rich soil gives you leaves and few flowers."
+   }
+  ],
+  "care": [
+   {
+    "id": "deadhead",
+    "title": "Pick the flowers often",
+    "why": "More picking means more flowers.",
+    "fromDay": 56,
+    "every": 7,
+    "until": null
+   },
+   {
+    "id": "bugs",
+    "title": "Look for small bugs under leaves",
+    "why": "Tiny green or black bugs gather there. Rinse them off with water.",
+    "fromDay": 21,
+    "every": 7,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Flowers fully open",
+    "Leaves still young and small"
+   ],
+   "how": "Pick in the morning and rinse. Both have a peppery bite.",
+   "keep": "Best eaten the same day."
+  },
+  "mistakes": [
+   "Feeding it.",
+   "Moving seedlings. The roots don't like it.",
+   "Eating flowers that were sprayed."
+  ],
+  "goodWith": [
+   {
+    "id": "squash",
+    "why": "Studies found it can help keep squash bugs down."
+   },
+   {
+    "id": "cabbage",
+    "why": "In a study it helped cut damage from cabbage caterpillars."
+   },
+   {
+    "id": "broccoli",
+    "why": "In an Iowa study it helped cut damage from cabbage caterpillars."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Tom Thumb",
+    "days": null,
+    "say": "Small and bushy, under 10 inches tall."
+   },
+   {
+    "name": "Empress of India",
+    "days": null,
+    "say": "Deep red flowers and dark leaves."
+   },
+   {
+    "name": "Alaska",
+    "days": null,
+    "say": "Leaves splashed with cream."
+   },
+   {
+    "name": "Troika",
+    "days": null,
+    "say": "Trails 3 to 4 feet. Lovely in a hanging basket."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Wisconsin Extension, Nasturtium",
+    "url": "https://hort.extension.wisc.edu/articles/nasturtium-tropaeolum-majus/",
+    "for": "timing, seed depth, spacing, pots, eating"
+   },
+   {
+    "title": "Cornell University, Nasturtium growing guide",
+    "url": "https://www.gardening.cornell.edu/homegardening/scenef484.html",
+    "for": "soil warmth, sprouting, varieties"
+   },
+   {
+    "title": "NC State Extension, Tropaeolum majus",
+    "url": "https://plants.ces.ncsu.edu/plants/tropaeolum-majus/",
+    "for": "sun, size, eating"
+   },
+   {
+    "title": "University of Florida Extension, Nasturtiums make me smile",
+    "url": "https://blogs.ifas.ufl.edu/charlotteco/2024/12/20/nasturtiums-make-me-smile/",
+    "for": "weeks to flower, width"
+   },
+   {
+    "title": "Colorado State University Extension, Edible Annual Flowers",
+    "url": "https://extension.colostate.edu/resource/how-to-grow-harvest-and-eat-12-tasty-edible-annual-flowers-in-colorado/",
+    "for": "picking"
+   },
+   {
+    "title": "University of Minnesota Extension, Companion planting",
+    "url": "https://extension.umn.edu/planting-and-growing-guides/companion-planting-home-gardens",
+    "for": "squash, cabbage, broccoli"
+   },
+   {
+    "title": "ASPCA, Nasturtium",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/nasturtium",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "lavender",
+  "name": "Lavender",
+  "scientific": "Lavandula angustifolia",
+  "kind": "flower",
+  "otherNames": [
+   "English lavender",
+   "Lavanda"
+  ],
+  "blurb": "Sweet smelling and tough in dry sun. Wet soil is its one enemy.",
+  "life": "perennial",
+  "difficulty": 2,
+  "difficultyWhy": "Easy in dry, sunny soil. Struggles in clay and muggy heat.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Once settled, a drink every two weeks is enough. Less when it rains."
+  },
+  "indoorWater": null,
+  "spacing": 24,
+  "rowSpacing": null,
+  "spread": 24,
+  "height": 24,
+  "seedDepth": 0.125,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    7,
+    28
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": 60,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": [
+   14,
+   21
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy a plant",
+    "say": "Seeds are slow, and the plants can turn out different."
+   },
+   {
+    "do": "Find the driest sunny spot",
+    "say": "If puddles sit there, use a raised bed or a pot."
+   },
+   {
+    "do": "Plant after the last frost",
+    "say": "That gives it a whole season to settle in."
+   },
+   {
+    "do": "Leave two feet between plants",
+    "say": "Air moving through keeps it healthy."
+   },
+   {
+    "do": "Go easy on food and water",
+    "say": "Too much of either gives you leaves and fewer flowers."
+   }
+  ],
+  "care": [
+   {
+    "id": "trim",
+    "title": "Trim after it flowers",
+    "why": "Cut it back by about half, but not into bare wood.",
+    "fromDay": 90,
+    "every": 365,
+    "until": null
+   },
+   {
+    "id": "dry",
+    "title": "Check the soil is drying",
+    "why": "Roots rot in wet soil.",
+    "fromDay": 14,
+    "every": 14,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The first two flowers on a stem have opened"
+   ],
+   "how": "Cut long stems and tie them in small bunches.",
+   "keep": "Hang upside down somewhere dark to dry. Store away from light."
+  },
+  "mistakes": [
+   "Planting in soggy or heavy soil.",
+   "Watering it like a vegetable.",
+   "Never trimming it. It goes bare and woody."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Can cause an upset stomach and vomiting."
+  },
+  "people": null,
+  "zones": [
+   5,
+   9
+  ],
+  "goodFor": [
+   "bees",
+   "lowCare",
+   "cutFlowers",
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Munstead",
+    "days": null,
+    "say": "Compact and dependable."
+   },
+   {
+    "name": "Hidcote",
+    "days": null,
+    "say": "Deep purple flowers and silvery leaves."
+   },
+   {
+    "name": "Provence",
+    "days": null,
+    "say": "A bigger, newer hybrid."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Utah State University Extension, English Lavender",
+    "url": "https://extension.usu.edu/yardandgarden/research/english-lavender-in-the-garden",
+    "for": "spacing, height, water, trimming, cutting"
+   },
+   {
+    "title": "NC State Extension, Lavandula",
+    "url": "https://plants.ces.ncsu.edu/plants/lavandula/",
+    "for": "sun, zones, soil, bees"
+   },
+   {
+    "title": "Cornell University, Lavender growing guide",
+    "url": "https://www.gardening.cornell.edu/homegardening/scene9108.html",
+    "for": "zones, planting after frost"
+   },
+   {
+    "title": "University of Minnesota Extension, Growing herbs",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-herbs",
+    "for": "soil warmth"
+   },
+   {
+    "title": "University of Maryland Extension, Growing Vegetables in Containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "ASPCA, Lavender",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/lavender",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "coneflower",
+  "name": "Coneflower",
+  "scientific": "Echinacea purpurea",
+  "kind": "flower",
+  "otherNames": [
+   "Purple coneflower",
+   "Echinacea"
+  ],
+  "blurb": "A wild prairie flower that comes back each year and feeds bees and finches.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "Handles heat, cold and dry spells once it's settled.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": "Puts up with some shade."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Water in its first summer. After that it copes with dry spells."
+  },
+  "indoorWater": null,
+  "spacing": 18,
+  "rowSpacing": 24,
+  "spread": 18,
+  "height": 36,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": false,
+   "gallons": null
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -14,
+    28
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": [
+   10,
+   20
+  ],
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy a potted plant",
+    "say": "Seeds are cheap but slower, and named kinds may not match."
+   },
+   {
+    "do": "Plant in fall if you can",
+    "say": "Roots settle in while it's cool. Spring works too, with more watering."
+   },
+   {
+    "do": "Choose sun and soil that drains",
+    "say": "It doesn't need rich soil."
+   },
+   {
+    "do": "Leave a foot and a half",
+    "say": "Air moving around it keeps leaves clean."
+   },
+   {
+    "do": "Water it the first year",
+    "say": "A deep soak in dry weeks helps it root."
+   }
+  ],
+  "care": [
+   {
+    "id": "deadhead",
+    "title": "Snip off old flowers",
+    "why": "It brings more blooms in summer.",
+    "fromDay": 60,
+    "every": 14,
+    "until": null
+   },
+   {
+    "id": "leave",
+    "title": "Leave the last seed heads",
+    "why": "Goldfinches eat the seeds in winter.",
+    "fromDay": 120,
+    "every": 365,
+    "until": null
+   },
+   {
+    "id": "divide",
+    "title": "Split the clump",
+    "why": "Every three or four years, if it looks crowded.",
+    "fromDay": 1095,
+    "every": 1095,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Flower fully open"
+   ],
+   "how": "Cut long stems for a vase, or let them dry for later.",
+   "keep": null
+  },
+  "mistakes": [
+   "Feeding it a lot. It grows floppy.",
+   "Cutting every seed head. Leave some for the birds.",
+   "Soggy soil in winter."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   3,
+   9
+  ],
+  "goodFor": [
+   "beginner",
+   "bees",
+   "lowCare",
+   "native",
+   "cutFlowers"
+  ],
+  "varieties": [
+   {
+    "name": "Magnus",
+    "days": null,
+    "say": "Large rosy flowers, 3 feet tall."
+   },
+   {
+    "name": "White Swan",
+    "days": null,
+    "say": "White petals, about 2 feet tall."
+   },
+   {
+    "name": "Kim's Knee High",
+    "days": null,
+    "say": "Short, 12 to 18 inches. Good at the front."
+   },
+   {
+    "name": "Cheyenne Spirit",
+    "days": null,
+    "say": "A mix of warm colors."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Clemson Extension, How to Grow Echinacea",
+    "url": "https://hgic.clemson.edu/factsheet/echinacea/",
+    "for": "planting time, zones, sprouting, splitting, varieties"
+   },
+   {
+    "title": "NC State Extension, Echinacea purpurea",
+    "url": "https://plants.ces.ncsu.edu/plants/echinacea-purpurea/common-name/purple-coneflower/",
+    "for": "sun, size, spacing, wildlife, vase use"
+   },
+   {
+    "title": "USDA Plant Guide, Eastern Purple Coneflower",
+    "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ecpu.pdf",
+    "for": "row spacing, seed depth, where it's native"
+   },
+   {
+    "title": "Iowa State University Extension, How to Plant Perennials",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/how-plant-perennials",
+    "for": "spring and fall planting dates"
+   },
+   {
+    "title": "Iowa State University Extension, Growing Coneflowers",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-coneflowers-iowa",
+    "for": "heat, snipping, varieties"
+   },
+   {
+    "title": "University of Illinois Extension, Purple Coneflower",
+    "url": "https://extension.illinois.edu/flowers/purple-coneflower",
+    "for": "feeding"
+   }
+  ]
+ },
+ {
+  "id": "pothos",
+  "name": "Pothos",
+  "scientific": "Epipremnum aureum",
+  "kind": "indoor",
+  "otherNames": [
+   "Devil's ivy",
+   "Golden pothos",
+   "Money plant",
+   "Potus"
+  ],
+  "blurb": "A trailing vine that forgives almost anything. A great first houseplant.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "It bounces back if you forget to water it.",
+  "sun": null,
+  "light": {
+   "level": "medium",
+   "note": "Bright, but out of direct sun, is best. It copes with a dim room, but grows slower."
+  },
+  "water": null,
+  "indoorWater": {
+   "whenDryInches": 2,
+   "summerDays": null,
+   "winterDays": null,
+   "note": "Better too dry than too wet. Water less in fall and winter."
+  },
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": null,
+  "height": 8,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "potted plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 40
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Pick a bright spot",
+    "say": "Near a window, but not in the sun's direct path."
+   },
+   {
+    "do": "Check for holes in the pot",
+    "say": "Water needs a way out or the roots will rot."
+   },
+   {
+    "do": "Wait before you water",
+    "say": "Push a finger in. If it's dry 2 inches down, give it a good drink."
+   },
+   {
+    "do": "Let it trail or climb",
+    "say": "Vines can reach 8 to 10 feet. Give it a shelf or a pole."
+   }
+  ],
+  "care": [
+   {
+    "id": "trim",
+    "title": "Trim long vines",
+    "why": "Cut just above a leaf. It fills out at the top.",
+    "fromDay": 60,
+    "every": 60,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed it in spring and summer",
+    "why": "A little plant food keeps new leaves coming.",
+    "fromDay": 30,
+    "every": 60,
+    "until": null
+   },
+   {
+    "id": "repot",
+    "title": "Move it to a bigger pot",
+    "why": "Every year or two, or when roots poke out of the bottom.",
+    "fromDay": 365,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": null,
+  "mistakes": [
+   "Watering on a schedule instead of checking the soil.",
+   "Putting it in hot, direct sun.",
+   "Leaving it where a pet can chew it."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Chewing it burns the mouth. Expect drooling and vomiting."
+  },
+  "people": "Don't eat it. The sap can sting your mouth and bother your skin.",
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Golden",
+    "days": null,
+    "say": "Green leaves splashed with yellow."
+   },
+   {
+    "name": "Marble Queen",
+    "days": null,
+    "say": "Creamy white and green. Needs more light."
+   },
+   {
+    "name": "Neon",
+    "days": null,
+    "say": "Bright lime green all over."
+   },
+   {
+    "name": "Jade",
+    "days": null,
+    "say": "Plain deep green."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Penn State Extension, Pothos as a Houseplant",
+    "url": "https://extension.psu.edu/pothos-as-a-houseplant",
+    "for": "light, vine length, trimming, sap"
+   },
+   {
+    "title": "Clemson Extension, How to Grow Pothos Indoors",
+    "url": "https://hgic.clemson.edu/factsheet/how-to-grow-pothos-indoors-epipremnum-spp-care-cultivars-and-common-problems/",
+    "for": "feeding, new pots, varieties"
+   },
+   {
+    "title": "Clemson Extension, Houseplants for Beginners",
+    "url": "https://hgic.clemson.edu/exciting-houseplant-selections-for-beginners/",
+    "for": "when to water"
+   },
+   {
+    "title": "NC State Extension, Epipremnum aureum",
+    "url": "https://plants.ces.ncsu.edu/plants/epipremnum-aureum/common-name/pothos/",
+    "for": "height, skin and mouth"
+   },
+   {
+    "title": "University of Florida Extension, Interiorscape Epipremnum",
+    "url": "https://edis.ifas.ufl.edu/ep151",
+    "for": "cold damage"
+   },
+   {
+    "title": "ASPCA, Golden Pothos",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/golden-pothos",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "snake-plant",
+  "name": "Snake plant",
+  "scientific": "Dracaena trifasciata",
+  "kind": "indoor",
+  "otherNames": [
+   "Mother-in-law's tongue",
+   "Sansevieria",
+   "Good luck plant",
+   "Lengua de suegra"
+  ],
+  "blurb": "Tall, stiff leaves and almost no work. It's happiest when you forget it.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "Too much water is about the only way to kill it.",
+  "sun": null,
+  "light": {
+   "level": "low",
+   "note": "Lives in a dim corner, but grows faster in a bright one. Keep it out of hot sun."
+  },
+  "water": null,
+  "indoorWater": {
+   "whenDryInches": null,
+   "summerDays": [
+    14,
+    28
+   ],
+   "winterDays": [
+    28,
+    42
+   ],
+   "note": "Let all the soil dry out first."
+  },
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": 36,
+  "height": 48,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "potted plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 50
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Put it almost anywhere",
+    "say": "It copes with low light. Bright is better."
+   },
+   {
+    "do": "Use soil that dries fast",
+    "say": "A cactus mix works well."
+   },
+   {
+    "do": "Choose a heavy pot with holes",
+    "say": "Tall ones can tip over."
+   },
+   {
+    "do": "Hold back on water",
+    "say": "Wait until the soil is dry all the way down."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed it lightly in summer",
+    "why": "Half the normal amount, once a month, is plenty.",
+    "fromDay": 30,
+    "every": 30,
+    "until": null
+   },
+   {
+    "id": "dust",
+    "title": "Wipe the leaves",
+    "why": "Dust blocks the light.",
+    "fromDay": 30,
+    "every": 60,
+    "until": null
+   },
+   {
+    "id": "repot",
+    "title": "Give it a new pot",
+    "why": "About every five years.",
+    "fromDay": 1825,
+    "every": 1825,
+    "until": null
+   }
+  ],
+  "ready": null,
+  "mistakes": [
+   "Watering every week.",
+   "A pot with no holes.",
+   "Leaving it in a cold draft."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Can cause an upset stomach, vomiting and diarrhea."
+  },
+  "people": "Don't eat it. The sap can irritate your skin.",
+  "zones": [
+   10,
+   12
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Laurentii",
+    "days": null,
+    "say": "The well known one with yellow edges."
+   },
+   {
+    "name": "Hahnii",
+    "days": null,
+    "say": "A little rosette about 6 inches tall."
+   },
+   {
+    "name": "Golden Hahnii",
+    "days": null,
+    "say": "A dwarf about 7 inches tall."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Clemson Extension, Houseplants for Beginners",
+    "url": "https://hgic.clemson.edu/exciting-houseplant-selections-for-beginners/",
+    "for": "how often to water, light"
+   },
+   {
+    "title": "Penn State Extension, Snake Plant",
+    "url": "https://extension.psu.edu/snake-plant-a-forgiving-low-maintenance-houseplant",
+    "for": "soil, feeding, new pots, height"
+   },
+   {
+    "title": "NC State Extension, Dracaena trifasciata",
+    "url": "https://plants.ces.ncsu.edu/plants/dracaena-trifasciata/",
+    "for": "cold, zones, sap"
+   },
+   {
+    "title": "ASPCA, Snake Plant",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/snake-plant",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "spider-plant",
+  "name": "Spider plant",
+  "scientific": "Chlorophytum comosum",
+  "kind": "indoor",
+  "otherNames": [
+   "Ribbon plant",
+   "Airplane plant",
+   "Spider ivy",
+   "Mala madre"
+  ],
+  "blurb": "Arching striped leaves and baby plants that dangle like spiders. Safe with pets.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "Grows fast and makes its own new plants.",
+  "sun": null,
+  "light": {
+   "level": "medium",
+   "note": "Bright or medium light, out of the midday sun."
+  },
+  "water": null,
+  "indoorWater": {
+   "whenDryInches": 1,
+   "summerDays": [
+    7,
+    7
+   ],
+   "winterDays": null,
+   "note": "Water about once a week, when the top inch is dry. Give less in winter."
+  },
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": 24,
+  "height": 15,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "potted plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 45
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Hang it or put it on a shelf",
+    "say": "The long stems need room to hang down."
+   },
+   {
+    "do": "Keep it out of strong sun",
+    "say": "Midday sun burns the leaves."
+   },
+   {
+    "do": "Let the top dry between drinks",
+    "say": "Then water until it runs out of the bottom."
+   },
+   {
+    "do": "Pot up the babies",
+    "say": "Once they have little roots, snip them off and plant them."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed it now and then",
+    "why": "Every three or four months is enough.",
+    "fromDay": 120,
+    "every": 100,
+    "until": null
+   },
+   {
+    "id": "repot",
+    "title": "Move it to a bigger pot",
+    "why": "Thick roots can crack the pot.",
+    "fromDay": 365,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": null,
+  "mistakes": [
+   "Too much plant food. It turns the tips brown.",
+   "Letting the soil stay wet.",
+   "Worrying about brown tips. Try rainwater or distilled water."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": [
+   9,
+   11
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Vittatum",
+    "days": null,
+    "say": "Green with a white stripe down the middle."
+   },
+   {
+    "name": "Variegatum",
+    "days": null,
+    "say": "Green with white edges."
+   },
+   {
+    "name": "Milky Way",
+    "days": null,
+    "say": "Mostly cream with green edges."
+   }
+  ],
+  "sources": [
+   {
+    "title": "South Dakota State University Extension, Spider Plants",
+    "url": "https://extension.sdstate.edu/spider-plants-houseplant-how",
+    "for": "how often to water"
+   },
+   {
+    "title": "Clemson Extension, Houseplants for Beginners",
+    "url": "https://hgic.clemson.edu/exciting-houseplant-selections-for-beginners/",
+    "for": "when to water"
+   },
+   {
+    "title": "University of Wisconsin Extension, Spider plant",
+    "url": "https://hort.extension.wisc.edu/articles/spider-plant-chlorophytum-comosum/",
+    "for": "light, height, feeding, brown tips, varieties"
+   },
+   {
+    "title": "Clemson Extension, Spider Plant",
+    "url": "https://hgic.clemson.edu/factsheet/spider-plant/",
+    "for": "width, new pots, baby plants"
+   },
+   {
+    "title": "NC State Extension, Chlorophytum comosum",
+    "url": "https://plants.ces.ncsu.edu/plants/chlorophytum-comosum/",
+    "for": "coldest temperature, zones, winter"
+   },
+   {
+    "title": "ASPCA, Spider Plant",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/spider-plant",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "monstera",
+  "name": "Monstera",
+  "scientific": "Monstera deliciosa",
+  "kind": "indoor",
+  "otherNames": [
+   "Swiss cheese plant",
+   "Split-leaf philodendron",
+   "Ceriman",
+   "Costilla de Adán"
+  ],
+  "blurb": "Big glossy leaves with holes. Give it space and something to climb.",
+  "life": "perennial",
+  "difficulty": 2,
+  "difficultyWhy": "Not hard, but it gets large and needs a support.",
+  "sun": null,
+  "light": {
+   "level": "bright",
+   "note": "Bright, but not in direct summer sun. In a dim room it gets thin and stretched."
+  },
+  "water": null,
+  "indoorWater": {
+   "whenDryInches": 2,
+   "summerDays": null,
+   "winterDays": null,
+   "note": "Let the top 1 to 2 inches dry, then water well. Water less in winter."
+  },
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": null,
+  "height": 84,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "potted plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 50
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Give it a big, bright space",
+    "say": "It can reach 6 to 8 feet indoors."
+   },
+   {
+    "do": "Use loose soil that drains",
+    "say": "Mix in bark or perlite, the white bits sold for potting."
+   },
+   {
+    "do": "Add a pole early",
+    "say": "Push in a moss pole and tie the stems on gently."
+   },
+   {
+    "do": "Water, then wait",
+    "say": "Don't water again until the top inch or two is dry."
+   }
+  ],
+  "care": [
+   {
+    "id": "tie",
+    "title": "Tie new growth to the pole",
+    "why": "It climbs, and leans if it has nothing to hold.",
+    "fromDay": 60,
+    "every": 60,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed it in spring and summer",
+    "why": "It's making very big leaves.",
+    "fromDay": 30,
+    "every": 14,
+    "until": null
+   },
+   {
+    "id": "repot",
+    "title": "Move it to a bigger pot",
+    "why": "The roots fill a pot quickly.",
+    "fromDay": 365,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": null,
+  "mistakes": [
+   "Too little light. The stems get long and thin.",
+   "Keeping the soil wet.",
+   "Setting it by a cold window or draft."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Chewing it burns the mouth. Expect drooling and vomiting."
+  },
+  "people": "Don't eat it. Sap can cause a rash, so wear gloves when you cut it.",
+  "zones": [
+   10,
+   12
+  ],
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Thai Constellation",
+    "days": null,
+    "say": "Leaves speckled with cream, and a bit smaller."
+   },
+   {
+    "name": "Albo Variegata",
+    "days": null,
+    "say": "Bold white patches, with slightly smaller leaves."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Penn State Extension, Monsteras as Houseplants",
+    "url": "https://extension.psu.edu/monsteras-as-houseplants",
+    "for": "light, water, height, support, gloves"
+   },
+   {
+    "title": "University of Wisconsin Extension, Monstera",
+    "url": "https://hort.extension.wisc.edu/articles/monstera-deliciosa/",
+    "for": "cold, winter water, new pots"
+   },
+   {
+    "title": "NC State Extension, Monstera deliciosa",
+    "url": "https://plants.ces.ncsu.edu/plants/monstera-deliciosa/",
+    "for": "zones, sap"
+   },
+   {
+    "title": "ASPCA, Swiss Cheese Plant",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/swiss-cheese-plant",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "peace-lily",
+  "name": "Peace lily",
+  "scientific": "Spathiphyllum",
+  "kind": "indoor",
+  "otherNames": [
+   "White sails",
+   "Spathe flower",
+   "Cuna de Moisés"
+  ],
+  "blurb": "White flowers indoors, and it droops to tell you when it's thirsty.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "It shows you when it needs water, then perks right back up.",
+  "sun": null,
+  "light": {
+   "level": "medium",
+   "note": "Lives in low light, but flowers in a brighter spot. No direct sun."
+  },
+  "water": null,
+  "indoorWater": {
+   "whenDryInches": null,
+   "summerDays": null,
+   "winterDays": null,
+   "note": "Keep the soil damp, not soggy. Water when the top starts to dry."
+  },
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": 36,
+  "height": 36,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "potted plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 40
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Pick a bright spot out of the sun",
+    "say": "Direct sun burns the leaves."
+   },
+   {
+    "do": "Keep it warm",
+    "say": "It doesn't like rooms below 60 degrees."
+   },
+   {
+    "do": "Water when the top starts to dry",
+    "say": "Use water that's not too cold and empty the saucer."
+   },
+   {
+    "do": "Don't panic if it flops",
+    "say": "A good drink usually has it upright again soon."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed it lightly in spring and summer",
+    "why": "A quarter of the normal amount every six to eight weeks.",
+    "fromDay": 45,
+    "every": 50,
+    "until": null
+   },
+   {
+    "id": "repot",
+    "title": "Go up one pot size",
+    "why": "When roots circle the top or poke out below.",
+    "fromDay": 365,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": null,
+  "mistakes": [
+   "Letting it sit in a saucer of water.",
+   "Too much plant food. Leaf edges turn brown.",
+   "Too dark a spot. You'll get leaves but no flowers."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Chewing it burns the mouth. Expect drooling and vomiting."
+  },
+  "people": "Don't eat it. It burns the mouth and throat, so keep it away from small children.",
+  "zones": [
+   11,
+   12
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade"
+  ],
+  "varieties": [
+   {
+    "name": "Little Angel",
+    "days": null,
+    "say": "Small, 12 to 15 inches tall."
+   },
+   {
+    "name": "Mauna Loa Supreme",
+    "days": null,
+    "say": "Medium, 2 to 3 feet tall."
+   },
+   {
+    "name": "Domino",
+    "days": null,
+    "say": "Leaves flecked with white."
+   },
+   {
+    "name": "Sensation",
+    "days": null,
+    "say": "The giant, up to 6 feet."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Clemson Extension, Peace Lily",
+    "url": "https://hgic.clemson.edu/factsheet/peace-lily/",
+    "for": "light, water, feeding, varieties, children"
+   },
+   {
+    "title": "NC State Extension, Spathiphyllum",
+    "url": "https://plants.ces.ncsu.edu/plants/spathiphyllum/",
+    "for": "height, cold, zones, mouth burning"
+   },
+   {
+    "title": "Iowa State University Extension, Easy Houseplants",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/easy-low-maintenance-houseplants",
+    "for": "drooping, light for flowers"
+   },
+   {
+    "title": "University of Florida Extension, Spathiphyllum Care",
+    "url": "https://edis.ifas.ufl.edu/ep477",
+    "for": "water, cold"
+   },
+   {
+    "title": "ASPCA, Peace Lily",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/peace-lily",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "zz-plant",
+  "name": "ZZ plant",
+  "scientific": "Zamioculcas zamiifolia",
+  "kind": "indoor",
+  "otherNames": [
+   "Zanzibar gem",
+   "Zuzu plant",
+   "Eternity plant"
+  ],
+  "blurb": "Shiny, slow and very hard to kill. Perfect for a dim room or a busy life.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "Can go weeks without water.",
+  "sun": null,
+  "light": {
+   "level": "low",
+   "note": "Fine in low light. Grows faster somewhere bright, out of direct sun."
+  },
+  "water": null,
+  "indoorWater": {
+   "whenDryInches": null,
+   "summerDays": [
+    14,
+    30
+   ],
+   "winterDays": [
+    30,
+    30
+   ],
+   "note": "Only water when the soil is completely dry."
+  },
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": 36,
+  "height": 36,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "potted plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": 50
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Put it where little else grows",
+    "say": "It handles low light well."
+   },
+   {
+    "do": "Use soil that drains fast",
+    "say": "Regular potting soil mixed with sand and perlite, the white bits sold for potting."
+   },
+   {
+    "do": "Let the soil dry out fully",
+    "say": "It stores water in its thick roots."
+   },
+   {
+    "do": "Empty the saucer",
+    "say": "Standing water rots it."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed it once or twice in summer",
+    "why": "It grows slowly and needs very little.",
+    "fromDay": 60,
+    "every": 90,
+    "until": null
+   },
+   {
+    "id": "turn",
+    "title": "Keep it out of cold",
+    "why": "Bring it in if it's outside and drops below 60 degrees.",
+    "fromDay": 150,
+    "every": 365,
+    "until": null
+   }
+  ],
+  "ready": null,
+  "mistakes": [
+   "Watering too often. This is what kills it.",
+   "Putting it in direct sun, which browns the leaves.",
+   "Expecting quick growth."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Chewing it can irritate the mouth and upset the stomach."
+  },
+  "people": "Don't eat it. Leaves can upset your stomach and sting your mouth.",
+  "zones": [
+   9,
+   10
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Raven",
+    "days": null,
+    "say": "New leaves turn almost black."
+   },
+   {
+    "name": "Zenzi",
+    "days": null,
+    "say": "A dwarf, 10 to 12 inches tall."
+   },
+   {
+    "name": "Chameleon",
+    "days": null,
+    "say": "New leaves are yellow, then turn green."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Clemson Extension, ZZ Plant",
+    "url": "https://hgic.clemson.edu/factsheet/zz-plant-zamioculcas-zamiifolia-indoor-care-growing-tips-plant-guide/",
+    "for": "how often to water, size, soil, varieties"
+   },
+   {
+    "title": "NC State Extension, Zamioculcas zamiifolia",
+    "url": "https://plants.ces.ncsu.edu/plants/zamioculcas-zamiifolia/",
+    "for": "winter water, light, zones, eating"
+   },
+   {
+    "title": "University of Florida Extension, ZZ Plant Care",
+    "url": "https://edis.ifas.ufl.edu/ep480",
+    "for": "cold"
+   },
+   {
+    "title": "ASPCA, Houseplants That Can Cause Trouble",
+    "url": "https://www.aspca.org/news/these-houseplants-can-cause-trouble-your-pets",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "aloe",
+  "name": "Aloe",
+  "scientific": "Aloe vera",
+  "kind": "indoor",
+  "otherNames": [
+   "Aloe vera",
+   "Sábila",
+   "Medicine plant",
+   "Kalabanda"
+  ],
+  "blurb": "A chunky plant for a sunny windowsill that likes to be left dry.",
+  "life": "perennial",
+  "difficulty": 1,
+  "difficultyWhy": "Sun and very little water. That's it.",
+  "sun": null,
+  "light": {
+   "level": "bright",
+   "note": "Put it near your sunniest window. Move it into strong sun slowly."
+  },
+  "water": null,
+  "indoorWater": {
+   "whenDryInches": null,
+   "summerDays": null,
+   "winterDays": null,
+   "note": "Let the soil dry out fully, then soak it. In winter give just a little."
+  },
+  "spacing": null,
+  "rowSpacing": null,
+  "spread": 24,
+  "height": 24,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "potted plant",
+  "frost": {
+   "type": "veryTender",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": null,
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": null,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Find your sunniest window",
+    "say": "It needs more light than most houseplants."
+   },
+   {
+    "do": "Use cactus soil",
+    "say": "It has to dry out fast."
+   },
+   {
+    "do": "Choose a pot with big holes",
+    "say": "Just a little wider than the roots."
+   },
+   {
+    "do": "Water deeply, then wait",
+    "say": "Don't water again until the soil is dry."
+   }
+  ],
+  "care": [
+   {
+    "id": "turn",
+    "title": "Turn the pot",
+    "why": "It leans toward the light.",
+    "fromDay": 14,
+    "every": 14,
+    "until": null
+   },
+   {
+    "id": "babies",
+    "title": "Move the baby plants",
+    "why": "Small ones grow around the base. Give them their own pots.",
+    "fromDay": 365,
+    "every": 365,
+    "until": null
+   },
+   {
+    "id": "repot",
+    "title": "Give it a new pot",
+    "why": "About every two years.",
+    "fromDay": 730,
+    "every": 730,
+    "until": null
+   }
+  ],
+  "ready": null,
+  "mistakes": [
+   "Watering too often. The roots rot.",
+   "A dark spot.",
+   "Leaving it outside when frost is coming."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Can cause vomiting, tiredness and diarrhea."
+  },
+  "people": "Don't eat the leaves. The yellow sap under the skin can cause cramps and irritate your skin.",
+  "zones": [
+   10,
+   12
+  ],
+  "goodFor": [
+   "beginner",
+   "pot",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Lace aloe",
+    "days": null,
+    "say": "A small cousin with white dots and pink flowers."
+   },
+   {
+    "name": "Tiger tooth aloe",
+    "days": null,
+    "say": "A small cousin with toothed leaves and red flowers."
+   }
+  ],
+  "sources": [
+   {
+    "title": "NC State Extension, Aloe vera",
+    "url": "https://plants.ces.ncsu.edu/plants/aloe-vera/",
+    "for": "water, size, zones, sap"
+   },
+   {
+    "title": "Penn State Extension, Aloe, a Hardy Houseplant",
+    "url": "https://extension.psu.edu/aloe-a-hardy-houseplant",
+    "for": "light, winter water, soil, new pots, baby plants"
+   },
+   {
+    "title": "ASPCA, Aloe",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/aloe",
+    "for": "pets"
+   }
+  ]
+ }
+]

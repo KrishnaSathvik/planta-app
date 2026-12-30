@@ -1,0 +1,2317 @@
+[
+ {
+  "id": "too-much-water",
+  "name": "Too much water",
+  "proper": "Overwatering",
+  "kind": "care",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "yellow",
+   "wilting",
+   "dropping",
+   "brown"
+  ],
+  "where": [
+   "lowLeaves",
+   "wholePlant",
+   "soil"
+  ],
+  "looks": "Lower and inner leaves turn yellow or droop, even though the soil is wet. Leaves may brown and fall if it goes on.",
+  "tellApart": "A thirsty plant droops in dry soil. This one droops in soil that is still damp when you push a finger in.",
+  "favors": [
+   "overwatered",
+   "wet",
+   "pot"
+  ],
+  "serious": 2,
+  "spreads": false,
+  "doNow": [
+   "Push a finger about 2 inches into the soil. If it is damp, stop watering for now.",
+   "Empty any water sitting in the saucer or tray.",
+   "From now on, water only when the soil below the surface feels dry."
+  ],
+  "dont": [
+   "Don't water just because it looks droopy. Check the soil first.",
+   "Don't water on a fixed schedule."
+  ],
+  "watch": "New leaves should come in green and firm once the soil has had time to dry.",
+  "checkAgainDays": 7,
+  "getHelp": "If it keeps drooping after the soil has dried a little, the roots may be rotting. Send photos of the plant and its roots to your county extension office.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Overwatered Indoor Plants",
+    "url": "https://extension.umd.edu/resource/overwatered-indoor-plants",
+    "for": "signs, cause, checking the pot"
+   },
+   {
+    "title": "University of Maryland Extension: Watering Indoor Plants",
+    "url": "https://extension.umd.edu/resource/watering-indoor-plants",
+    "for": "finger test, saucers"
+   },
+   {
+    "title": "University of Maryland Extension: Wilting of Vegetable Plants",
+    "url": "https://extension.umd.edu/resource/wilting-vegetable-plants",
+    "for": "wet soil outdoors, yellow and brown leaves"
+   },
+   {
+    "title": "University of Minnesota Extension: Watering the vegetable garden",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-the-vegetable-garden",
+    "for": "checking garden soil"
+   },
+   {
+    "title": "Iowa State University Extension: Diagnosing Houseplant Problems Related to Poor Culture",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/diagnosing-houseplant-problems-related-poor-culture",
+    "for": "checking the soil instead of a schedule"
+   }
+  ]
+ },
+ {
+  "id": "too-little-water",
+  "name": "Too little water",
+  "proper": "Drought stress",
+  "kind": "care",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "wilting",
+   "brown",
+   "yellow",
+   "dropping",
+   "slow"
+  ],
+  "where": [
+   "wholePlant",
+   "allLeaves"
+  ],
+  "looks": "The whole plant goes limp and the soil is dry below the surface. Leaf edges turn brown and crisp if it stays dry.",
+  "tellApart": "If it droops on a hot afternoon but the soil is damp and it perks up by evening, heat is more likely.",
+  "favors": [
+   "dry",
+   "hot",
+   "underwatered",
+   "pot",
+   "newlyPlanted"
+  ],
+  "serious": 2,
+  "spreads": false,
+  "doNow": [
+   "Check the soil 2 inches down. If it is dry there, water now, whatever the time of day.",
+   "Water slowly and deeply at the base so it soaks in.",
+   "In the garden, cover bare soil around the plant with straw or shredded leaves to hold the water in."
+  ],
+  "dont": [
+   "Don't give quick little sprinkles. They don't reach the roots.",
+   "Don't leave a pot standing in water to make up for it."
+  ],
+  "watch": "It should stand up again after a deep drink. Crisp brown parts stay brown, so look at the new leaves.",
+  "checkAgainDays": 2,
+  "getHelp": "If it stays limp the next day in damp soil, something else is wrong. Ask your county extension office or a Master Gardener helpline.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Wilting of Vegetable Plants",
+    "url": "https://extension.umd.edu/resource/wilting-vegetable-plants",
+    "for": "signs, deep watering"
+   },
+   {
+    "title": "University of Minnesota Extension: Watering the vegetable garden",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/watering-the-vegetable-garden",
+    "for": "soil check, water right away when wilting"
+   },
+   {
+    "title": "Iowa State University Extension: Diagnosing Houseplant Problems from Improper Environmental Conditions",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/diagnosing-houseplant-problems-improper-environmental-conditions",
+    "for": "brown tips and drooping indoors"
+   },
+   {
+    "title": "Iowa State University Extension: Managing the Garden in Extreme Heat",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/managing-garden-extreme-heat",
+    "for": "pots drying out, mulch"
+   }
+  ]
+ },
+ {
+  "id": "heat-stress",
+  "name": "Too hot",
+  "proper": "Heat stress",
+  "kind": "weather",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "wilting",
+   "curling",
+   "brown",
+   "noFruit"
+  ],
+  "where": [
+   "allLeaves",
+   "wholePlant"
+  ],
+  "looks": "Leaves droop in the hot part of the day and may scorch at the edges. Tomato leaves often roll upward.",
+  "tellApart": "With heat, the plant perks up by evening and the soil is damp. If it is still limp the next morning, check for dry or soggy soil.",
+  "favors": [
+   "hot",
+   "dry"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Check the soil at finger depth every day, and water in the morning if it is dry.",
+   "Move pots into the shade.",
+   "Hang a sheet or shade cloth several inches above plants you can't move.",
+   "Cover bare soil with mulch to keep the roots cooler."
+  ],
+  "dont": [
+   "Don't feed it during a heat wave.",
+   "Don't plant or move anything until it cools down.",
+   "Don't let the shade cover touch the leaves."
+  ],
+  "watch": "Leaves should lift again in the evening and look normal once the weather cools. Rolled tomato leaves do no harm.",
+  "checkAgainDays": 3,
+  "getHelp": "Ask a local expert if it stays limp overnight or whole stems start to die.",
+  "sources": [
+   {
+    "title": "Iowa State University Extension: Managing the Garden in Extreme Heat",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/managing-garden-extreme-heat",
+    "for": "signs, shade, watering, what to avoid"
+   },
+   {
+    "title": "University of Maryland Extension: Wilting of Vegetable Plants",
+    "url": "https://extension.umd.edu/resource/wilting-vegetable-plants",
+    "for": "perks up by evening"
+   },
+   {
+    "title": "University of Maryland Extension: Leaf Curling on Vegetables",
+    "url": "https://extension.umd.edu/resource/leaf-curling-vegetables",
+    "for": "rolled tomato leaves are harmless"
+   }
+  ]
+ },
+ {
+  "id": "cold-damage",
+  "name": "Cold or frost damage",
+  "proper": "Cold injury",
+  "kind": "weather",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "brown",
+   "pale",
+   "wilting",
+   "dropping"
+  ],
+  "where": [
+   "newLeaves",
+   "allLeaves",
+   "flower"
+  ],
+  "looks": "After a cold night, leaves or flowers turn brown, black or whitish and go limp. The softest new growth is usually hit first.",
+  "tellApart": "It shows up soon after a cold night, often on several plants at once. Diseases build up more slowly.",
+  "favors": [
+   "cold",
+   "newlyPlanted"
+  ],
+  "serious": 2,
+  "spreads": false,
+  "doNow": [
+   "Wait and watch before you cut anything. Many plants grow back.",
+   "Cover tender plants when another cold night is forecast.",
+   "Water if the soil is dry.",
+   "Replant warm weather crops like tomatoes, peppers and beans if they have collapsed."
+  ],
+  "dont": [
+   "Don't feed it to speed things up.",
+   "Don't prune until you can see which parts are dry and dead."
+  ],
+  "watch": "Look for fresh green growth over the next few weeks. Light damage is usually outgrown.",
+  "checkAgainDays": 7,
+  "getHelp": "Ask your county extension office if a fruit bush or a plant you've had for years shows no new growth after a few weeks.",
+  "sources": [
+   {
+    "title": "Iowa State University Extension: Cold and Freeze Damage to Garden Plants",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/cold-and-freeze-damage-garden-plants",
+    "for": "signs, waiting, no feeding, replanting"
+   },
+   {
+    "title": "University of Maryland Extension: Vegetable Seedlings or Transplant Leaves Yellowing, Turning White, or are Spotted or Scorched",
+    "url": "https://extension.umd.edu/resource/vegetable-seedlings-or-transplant-leaves-yellowing-turning-white-or-are-spotted-or-scorched",
+    "for": "pale leaves on young plants, covering, recovery"
+   }
+  ]
+ },
+ {
+  "id": "sunscald-fruit",
+  "name": "Sunburned fruit",
+  "proper": "Sunscald",
+  "kind": "weather",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "bell-pepper",
+   "hot-pepper",
+   "watermelon",
+   "zucchini"
+  ],
+  "signs": [
+   "fruitSpots",
+   "pale",
+   "rot"
+  ],
+  "where": [
+   "fruit"
+  ],
+  "looks": "A pale, papery or blistered patch on the side of the fruit that faces the sun. It can sink in and start to rot.",
+  "tellApart": "It is on the sunny side of the fruit. A dark patch on the very bottom is more likely bottom rot from uneven water.",
+  "favors": [
+   "hot"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Pick off the damaged fruit.",
+   "Keep as many healthy leaves as you can, since they shade the fruit.",
+   "Look for spots or chewed leaves, because leaf loss is often what lets the sun in."
+  ],
+  "dont": [
+   "Don't strip leaves off a fruiting plant in hot weather.",
+   "Don't let floppy stems sprawl open. A cage helps leaves cover the fruit."
+  ],
+  "watch": "New fruit growing under leaves should be clean.",
+  "checkAgainDays": 7,
+  "getHelp": "If the plant is losing lots of leaves and you can't tell why, show it to a Master Gardener.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Sunscald of Vegetables",
+    "url": "https://extension.umd.edu/resource/sunscald-vegetables",
+    "for": "signs, which plants, removing fruit"
+   },
+   {
+    "title": "Iowa State University Extension: Weather-Related Problems in the Vegetable Garden",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/weather-related-problems-vegetable-garden",
+    "for": "cause, cages"
+   }
+  ]
+ },
+ {
+  "id": "sunburn-new-plant",
+  "name": "Sunburn on a new plant",
+  "proper": "Sunscald on leaves",
+  "kind": "weather",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "pale",
+   "brown",
+   "spots"
+  ],
+  "where": [
+   "allLeaves"
+  ],
+  "looks": "White or tan papery patches on leaves that got the most sun, a few days after the plant moved outside or to a brighter spot.",
+  "tellApart": "Parts of the leaf that were shaded stay bright green. The patches don't spread to new leaves.",
+  "favors": [
+   "newlyPlanted",
+   "hot"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Give it some shade for a few days, then add more sun bit by bit.",
+   "Keep the soil evenly damp while it grows new leaves.",
+   "Next time, start with a few hours outside and build up over 10 to 14 days."
+  ],
+  "dont": [
+   "Don't pull the plant out. It usually grows past this.",
+   "Don't move plants straight from indoors into full sun and wind."
+  ],
+  "watch": "Damaged patches stay pale, but new leaves should be green and healthy.",
+  "checkAgainDays": 7,
+  "getHelp": "Ask for help if new leaves also come in with patches.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Sunscald on Vegetable Leaves",
+    "url": "https://extension.umd.edu/resource/sunscald-vegetable-leaves",
+    "for": "signs, waiting for new leaves"
+   },
+   {
+    "title": "University of Maryland Extension: Vegetable Seedlings or Transplant Leaves Yellowing, Turning White, or are Spotted or Scorched",
+    "url": "https://extension.umd.edu/resource/vegetable-seedlings-or-transplant-leaves-yellowing-turning-white-or-are-spotted-or-scorched",
+    "for": "healthy plants outgrow it"
+   },
+   {
+    "title": "Penn State Extension: Transplanting Annuals into the Garden",
+    "url": "https://extension.psu.edu/transplanting-annuals-into-the-garden",
+    "for": "easing plants outside over 10 to 14 days"
+   }
+  ]
+ },
+ {
+  "id": "too-little-light",
+  "name": "Not enough light",
+  "proper": "Low light",
+  "kind": "care",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "leggy",
+   "pale",
+   "slow",
+   "noFlowers",
+   "dropping"
+  ],
+  "where": [
+   "wholePlant"
+  ],
+  "looks": "Long, thin stems that lean toward the light, with faded leaves and few flowers.",
+  "tellApart": "Plants that lack food go yellow from the bottom up but don't stretch or lean.",
+  "favors": [
+   "shade"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Move it to a brighter spot, a little at a time.",
+   "For young plants under a lamp, bring the lamp closer.",
+   "Outside, trim back whatever is shading it if you can. Tomatoes, peppers and eggplant need at least six hours of sun."
+  ],
+  "dont": [
+   "Don't jump from a dim corner to strong sun in one go. Leaves can burn.",
+   "Don't feed it to make up for low light."
+  ],
+  "watch": "New growth should be shorter, sturdier and greener. Stretched stems won't shrink back.",
+  "checkAgainDays": 14,
+  "getHelp": "If it is in good light and still stretching or fading, ask a Master Gardener helpline.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Lighting for Indoor Plants",
+    "url": "https://extension.umd.edu/resource/lighting-indoor-plants",
+    "for": "signs indoors, moving plants"
+   },
+   {
+    "title": "University of Minnesota Extension: Tips for keeping seedlings healthy",
+    "url": "https://extension.umn.edu/yard-and-garden-news/tips-healthy-seedlings",
+    "for": "young plants stretching, lowering lamps"
+   },
+   {
+    "title": "Oregon State University Extension: Why vegetables drop blossoms",
+    "url": "https://extension.oregonstate.edu/news/why-vegetables-drop-blossoms",
+    "for": "six hours of sun for tomatoes, peppers and eggplant"
+   },
+   {
+    "title": "Iowa State University Extension: Diagnosing Houseplant Problems from Improper Environmental Conditions",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/diagnosing-houseplant-problems-improper-environmental-conditions",
+    "for": "moving to brighter light over several weeks"
+   }
+  ]
+ },
+ {
+  "id": "low-nitrogen",
+  "name": "Hungry plant",
+  "proper": "Low nitrogen",
+  "kind": "care",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "yellow",
+   "pale",
+   "slow",
+   "dropping"
+  ],
+  "where": [
+   "lowLeaves",
+   "wholePlant"
+  ],
+  "looks": "The oldest, lowest leaves fade to light green or yellow first, all over. Growth is slow and thin.",
+  "tellApart": "There are no spots or rings on the leaves. Soggy soil can look much the same, so check that first.",
+  "favors": [],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Check the soil is not soggy or bone dry.",
+   "If water is fine, give a regular vegetable plant food, following the label.",
+   "Before planting next time, mix compost into the soil."
+  ],
+  "dont": [
+   "Don't give more than the label says. Too much burns roots and means fewer fruits.",
+   "Don't feed a plant that is wilting from heat or dry soil."
+  ],
+  "watch": "New leaves should come in a deeper green. The oldest yellow leaves may still drop.",
+  "checkAgainDays": 14,
+  "getHelp": "A soil test tells you for sure. Your county extension office can say how to get one.",
+  "sources": [
+   {
+    "title": "Iowa State University Extension: Identifying Plant Nutrient Deficiencies: Nitrogen",
+    "url": "https://yardandgarden.extension.iastate.edu/identifying-plant-nutrient-deficiencies/older-leaves/effects-mostly-generalized/nitrogen",
+    "for": "signs, oldest leaves first"
+   },
+   {
+    "title": "University of Maryland Extension: Nutrient Deficiency of Vegetable Plants",
+    "url": "https://extension.umd.edu/resource/nutrient-deficiency-vegetable-plants",
+    "for": "feeding, compost, soil test"
+   },
+   {
+    "title": "University of Maryland Extension: Fertilizing Vegetable Gardens",
+    "url": "https://extension.umd.edu/resource/fertilizing-vegetable-gardens",
+    "for": "look-alikes, soil test, following the label"
+   }
+  ]
+ },
+ {
+  "id": "too-much-fertilizer",
+  "name": "Too much plant food",
+  "proper": "Fertilizer burn",
+  "kind": "care",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "brown",
+   "yellow",
+   "wilting",
+   "slow"
+  ],
+  "where": [
+   "allLeaves",
+   "soil"
+  ],
+  "looks": "Leaf tips and edges turn brown and look scorched after feeding. Pots may have a white crust on the soil or rim.",
+  "tellApart": "Dry soil also browns the edges. Think back to when you last fed it, and look for a white crust.",
+  "favors": [
+   "dry",
+   "hot",
+   "pot"
+  ],
+  "serious": 2,
+  "spreads": false,
+  "doNow": [
+   "Stop feeding.",
+   "For a pot with a drain hole, run plenty of clear water through the soil, let it drain, and repeat a few times.",
+   "In the garden, water well and brush any dry plant food off the leaves.",
+   "Small pots with a heavy crust do better in fresh potting mix."
+  ],
+  "dont": [
+   "Don't feed again to perk it up.",
+   "Don't let the pot sit in the water that drains out."
+  ],
+  "watch": "Brown edges stay brown. New leaves should come in without them.",
+  "checkAgainDays": 14,
+  "getHelp": "Ask a local expert if the stem goes soft at the soil or new leaves keep burning.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Fertilizer or Pesticide Burn on Vegetable Leaves",
+    "url": "https://extension.umd.edu/resource/fertilizer-or-pesticide-burn-vegetable-leaves",
+    "for": "signs outdoors, watering in, brushing off leaves"
+   },
+   {
+    "title": "University of Maryland Extension: Fertilizer Toxicity or High Soluble Salts in Indoor Plants",
+    "url": "https://extension.umd.edu/resource/fertilizer-toxicity-or-high-soluble-salts-indoor-plants",
+    "for": "white crust, rinsing pots, fresh soil"
+   }
+  ]
+ },
+ {
+  "id": "root-bound",
+  "name": "Outgrown its pot",
+  "proper": "Root bound",
+  "kind": "care",
+  "plants": [
+   "indoor"
+  ],
+  "signs": [
+   "wilting",
+   "brown"
+  ],
+  "where": [
+   "wholePlant",
+   "soil"
+  ],
+  "looks": "It dries out soon after watering, and leaf edges turn brown. Roots circle the inside of the pot or poke over the rim.",
+  "tellApart": "Slide it out of the pot and look. If you mostly see roots and hardly any soil, this is the likely cause.",
+  "favors": [
+   "pot"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Slide the plant out and look at the roots.",
+   "Move it to a pot that is a bit bigger and has a drain hole.",
+   "Loosen the circling roots gently with your fingers before replanting.",
+   "Water until it runs out the bottom."
+  ],
+  "dont": [
+   "Don't just water more often. Water runs past packed roots without soaking in.",
+   "Don't pick a pot that is far too big. Extra soil stays wet for too long."
+  ],
+  "watch": "It should stay perky for longer between waterings.",
+  "checkAgainDays": 14,
+  "getHelp": "If roots are brown and mushy instead of firm, treat it as root rot and ask a local expert.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Pot-Bound Indoor Plants",
+    "url": "https://extension.umd.edu/resource/pot-bound-indoor-plants",
+    "for": "signs, repotting, loosening roots"
+   },
+   {
+    "title": "Iowa State University Extension: Diagnosing Houseplant Problems from Improper Environmental Conditions",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/diagnosing-houseplant-problems-improper-environmental-conditions",
+    "for": "drooping when the root ball is dry"
+   },
+   {
+    "title": "Iowa State University Extension: Root Rots of Houseplants",
+    "url": "https://yardandgarden.extension.iastate.edu/article/2014/02-14/rootrot.html",
+    "for": "what healthy and rotten roots look like"
+   },
+   {
+    "title": "Iowa State University Extension: Diagnosing Houseplant Problems Related to Poor Culture",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/diagnosing-houseplant-problems-related-poor-culture",
+    "for": "not using a pot that is too large"
+   }
+  ]
+ },
+ {
+  "id": "root-rot",
+  "name": "Rotting roots",
+  "proper": "Root rot",
+  "kind": "disease",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "wilting",
+   "yellow",
+   "rot",
+   "slow"
+  ],
+  "where": [
+   "wholePlant",
+   "lowLeaves",
+   "soil"
+  ],
+  "looks": "The plant wilts even though the soil is wet, and lower leaves may go first. Roots are brown and soft instead of firm and pale.",
+  "tellApart": "It looks just like thirst from above. Feel the soil and check the roots before you water.",
+  "favors": [
+   "wet",
+   "overwatered",
+   "pot"
+  ],
+  "serious": 3,
+  "spreads": true,
+  "doNow": [
+   "Stop watering until the soil has dried a little.",
+   "For a pot, slide the plant out and check the roots, then move it to fresh, loose potting mix.",
+   "In the garden, pull back thick mulch so the soil can dry."
+  ],
+  "dont": [
+   "Don't add water until you've felt the soil.",
+   "Don't move soil from this spot to other plants.",
+   "Don't use the same tools on other plants without cleaning them."
+  ],
+  "watch": "A plant with some firm roots left may put out new growth. If it keeps going downhill, it is kinder to let it go.",
+  "checkAgainDays": 5,
+  "getHelp": "Take or send a sample to your state's plant clinic before treating it. Several kinds of rot look alike.",
+  "sources": [
+   {
+    "title": "University of Wisconsin Extension: Root Rots in the Garden",
+    "url": "https://hort.extension.wisc.edu/articles/root-rots-garden/",
+    "for": "signs, drying out, clean tools, diagnosis first"
+   },
+   {
+    "title": "Iowa State University Extension: Root Rots of Houseplants",
+    "url": "https://yardandgarden.extension.iastate.edu/article/2014/02-14/rootrot.html",
+    "for": "signs in pots, checking roots, loose potting mix"
+   }
+  ]
+ },
+ {
+  "id": "settling-in",
+  "name": "Settling in",
+  "proper": "Transplant shock",
+  "kind": "care",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "wilting",
+   "slow"
+  ],
+  "where": [
+   "wholePlant"
+  ],
+  "looks": "A plant droops or stands still for a while after you plant it. Its roots were disturbed and can't drink enough yet.",
+  "tellApart": "It starts right after planting. If a plant that was growing well suddenly droops, look for another cause.",
+  "favors": [
+   "newlyPlanted",
+   "hot",
+   "dry"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Check the soil often and keep it damp, not soggy.",
+   "Give it some shade if the sun is strong.",
+   "Spread a thin layer of mulch around it."
+  ],
+  "dont": [
+   "Don't dig it up to check the roots.",
+   "Don't plant in the middle of a hot, sunny day. Late afternoon or a cloudy day is easier on it."
+  ],
+  "watch": "Fresh new leaves mean the roots have taken hold.",
+  "checkAgainDays": 5,
+  "getHelp": "Ask a Master Gardener helpline if it is still limp after a week in damp soil.",
+  "sources": [
+   {
+    "title": "Penn State Extension: Transplanting Annuals into the Garden",
+    "url": "https://extension.psu.edu/transplanting-annuals-into-the-garden",
+    "for": "why it happens, mulch, soil check, timing"
+   },
+   {
+    "title": "University of Minnesota Extension: Planting the vegetable garden",
+    "url": "https://extension.umn.edu/planting-and-growing-guides/planting-vegetable-garden",
+    "for": "planting on cool cloudy days, easing plants outside"
+   }
+  ]
+ },
+ {
+  "id": "flowers-falling",
+  "name": "Flowers falling off",
+  "proper": "Blossom drop",
+  "kind": "weather",
+  "plants": [
+   "tomato",
+   "bell-pepper",
+   "hot-pepper",
+   "bush-beans",
+   "eggplant"
+  ],
+  "signs": [
+   "dropping",
+   "noFruit",
+   "noFlowers"
+  ],
+  "where": [
+   "flower"
+  ],
+  "looks": "The plant looks healthy, but flowers dry up and fall without making fruit.",
+  "tellApart": "It comes with very hot days, warm nights or a cold snap. If the plant is huge and leafy, too much plant food is more likely.",
+  "favors": [
+   "hot",
+   "cold",
+   "dry"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Water deeply about once a week in dry weather.",
+   "Give peppers and tomatoes some shade in the late afternoon if you can.",
+   "Keep picking what is ripe so the plant keeps going."
+  ],
+  "dont": [
+   "Don't feed it to bring back the flowers.",
+   "Don't pull it out. It often starts again when the weather eases."
+  ],
+  "watch": "New flowers should start holding on once days and nights are milder.",
+  "checkAgainDays": 14,
+  "getHelp": "If flowers still drop after a couple of weeks of mild weather, ask your county extension office.",
+  "sources": [
+   {
+    "title": "Iowa State University Extension: Weather-Related Problems in the Vegetable Garden",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/weather-related-problems-vegetable-garden",
+    "for": "signs, plants, weekly deep watering"
+   },
+   {
+    "title": "University of Maryland Extension: Poor Blossom and Fruit Set of Vegetables",
+    "url": "https://extension.umd.edu/resource/poor-blossom-and-fruit-set-vegetables",
+    "for": "temperatures by plant, afternoon shade, picking often"
+   },
+   {
+    "title": "University of Minnesota Extension: How excessive heat affects the vegetable garden",
+    "url": "https://extension.umn.edu/yard-and-garden-news/heatwave-makes-vegetables-misbehave",
+    "for": "waiting out the heat"
+   },
+   {
+    "title": "Oregon State University Extension: Why vegetables drop blossoms",
+    "url": "https://extension.oregonstate.edu/news/why-vegetables-drop-blossoms",
+    "for": "too much plant food as another cause"
+   }
+  ]
+ },
+ {
+  "id": "few-bees",
+  "name": "Flowers but no fruit",
+  "proper": "Poor pollination",
+  "kind": "weather",
+  "plants": [
+   "zucchini",
+   "cucumber",
+   "pumpkin",
+   "watermelon"
+  ],
+  "signs": [
+   "noFruit",
+   "dropping",
+   "rot"
+  ],
+  "where": [
+   "flower",
+   "fruit"
+  ],
+  "looks": "Lots of flowers but little fruit, or tiny fruit that is lopsided, shrivels and falls off.",
+  "tellApart": "Early flowers are mostly male and never make fruit. Female flowers have a tiny fruit just behind the petals.",
+  "favors": [
+   "cold",
+   "wet",
+   "hot"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Look for flowers with a tiny fruit behind them. If there are none yet, just wait.",
+   "Use a small paintbrush to move the yellow dust from a male flower to the center of a female flower.",
+   "Pick off misshapen fruit so the plant makes more flowers."
+  ],
+  "dont": [
+   "Don't spray for bugs while the plant is flowering. It can kill bees.",
+   "Don't worry about the first flowers dropping. That is normal."
+  ],
+  "watch": "Fruit usually starts to come within a few weeks, as more female flowers open and the weather suits bees.",
+  "checkAgainDays": 10,
+  "getHelp": "Ask a local expert if both kinds of flowers are open, you've moved the pollen yourself and fruit still fails.",
+  "sources": [
+   {
+    "title": "Iowa State University Extension: My squash plants are blooming heavily, but aren't producing many fruit. Why?",
+    "url": "https://yardandgarden.extension.iastate.edu/faq/my-squash-plants-are-blooming-heavily-arent-producing-many-fruit-why",
+    "for": "male flowers first, waiting a few weeks"
+   },
+   {
+    "title": "Oregon State University Extension: Mother Nature may need help to pollinate squash and cucumbers",
+    "url": "https://extension.oregonstate.edu/news/mother-nature-may-need-help-pollinate-squash-cucumbers",
+    "for": "telling flowers apart, using a paintbrush"
+   },
+   {
+    "title": "University of Maryland Extension: Pollination Problems of Vegetables",
+    "url": "https://extension.umd.edu/resource/pollination-problems-vegetables",
+    "for": "signs, plants, no spraying in bloom"
+   },
+   {
+    "title": "University of Minnesota Extension: How excessive heat affects the vegetable garden",
+    "url": "https://extension.umn.edu/yard-and-garden-news/heatwave-makes-vegetables-misbehave",
+    "for": "heat, small fruit that rots"
+   },
+   {
+    "title": "Iowa State University Extension: Weather-Related Problems in the Vegetable Garden",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/weather-related-problems-vegetable-garden",
+    "for": "removing misshapen fruit"
+   }
+  ]
+ },
+ {
+  "id": "all-leaves-no-fruit",
+  "name": "All leaves, no fruit",
+  "proper": "Too much nitrogen",
+  "kind": "care",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "bell-pepper",
+   "hot-pepper",
+   "cucumber",
+   "zucchini",
+   "pumpkin",
+   "watermelon"
+  ],
+  "signs": [
+   "noFruit",
+   "noFlowers"
+  ],
+  "where": [
+   "wholePlant"
+  ],
+  "looks": "A big, dark green, bushy plant with hardly any flowers or fruit.",
+  "tellApart": "If there are plenty of flowers that fall off, heat or a lack of bees is more likely.",
+  "favors": [],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Stop feeding for now.",
+   "Check it gets at least six hours of sun, since shade can do the same thing.",
+   "If you feed again later, follow the label and don't go over it."
+  ],
+  "dont": [
+   "Don't add more plant food to push it to fruit.",
+   "Don't take a big leafy plant as a sign it needs more."
+  ],
+  "watch": "Flowers should appear as the extra food gets used up. It takes patience.",
+  "checkAgainDays": 14,
+  "getHelp": "A soil test shows what is already in the ground. Your county extension office can help you get one.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: How excessive heat affects the vegetable garden",
+    "url": "https://extension.umn.edu/yard-and-garden-news/heatwave-makes-vegetables-misbehave",
+    "for": "lush vines with little fruit"
+   },
+   {
+    "title": "Oregon State University Extension: Why vegetables drop blossoms",
+    "url": "https://extension.oregonstate.edu/news/why-vegetables-drop-blossoms",
+    "for": "leafy growth instead of flowers, six hours of sun"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Tomatoes",
+    "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes",
+    "for": "tall lush tomato plants, low sun"
+   },
+   {
+    "title": "University of Maryland Extension: Fertilizing Vegetable Gardens",
+    "url": "https://extension.umd.edu/resource/fertilizing-vegetable-gardens",
+    "for": "following the label"
+   }
+  ]
+ },
+ {
+  "id": "fruit-splitting",
+  "name": "Fruit splitting",
+  "proper": "Fruit cracking",
+  "kind": "weather",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "bell-pepper",
+   "hot-pepper",
+   "watermelon",
+   "cucumber",
+   "eggplant",
+   "cabbage"
+  ],
+  "signs": [
+   "fruitSplit"
+  ],
+  "where": [
+   "fruit"
+  ],
+  "looks": "Cracks run down from the stem or in rings around the top of the fruit. Cabbage heads can split open too.",
+  "tellApart": "The rest of the plant looks fine, and it often shows up right after heavy rain.",
+  "favors": [
+   "wet",
+   "dry",
+   "hot"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Pick split fruit now and use it soon.",
+   "When a lot of rain is coming, pick fruit that is nearly ripe.",
+   "Water deeply and evenly, and mulch so the soil doesn't swing from dry to soaked."
+  ],
+  "dont": [
+   "Don't let the soil dry out and then flood it.",
+   "Don't leave split fruit on the plant."
+  ],
+  "watch": "New fruit should ripen whole if the soil stays evenly damp. Some big tomato types split more than others.",
+  "checkAgainDays": 7,
+  "getHelp": "You don't usually need help with this. Ask if cracked fruit also has dark or fuzzy patches.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Cracking of Vegetables",
+    "url": "https://extension.umd.edu/resource/cracking-vegetables",
+    "for": "plants, causes, picking before full ripeness, mulch"
+   },
+   {
+    "title": "Iowa State University Extension: Weather-Related Problems in the Vegetable Garden",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/weather-related-problems-vegetable-garden",
+    "for": "rain after a dry spell, cracked fruit is usable"
+   }
+  ]
+ },
+ {
+  "id": "blossom-end-rot",
+  "name": "Dark patch on the bottom of fruit",
+  "proper": "Blossom end rot",
+  "kind": "care",
+  "plants": [
+   "tomato",
+   "bell-pepper",
+   "hot-pepper",
+   "eggplant",
+   "zucchini",
+   "pumpkin",
+   "watermelon"
+  ],
+  "signs": [
+   "fruitSpots",
+   "rot"
+  ],
+  "where": [
+   "fruit"
+  ],
+  "looks": "A dark, sunken, leathery patch on the end of the fruit away from the stem. The first fruits get it most.",
+  "tellApart": "It is always at the bottom. A pale patch on the sunny side is sunburn.",
+  "favors": [
+   "dry",
+   "underwatered"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Pick off the affected fruit.",
+   "Water deeply about once a week when it doesn't rain, so the soil stays evenly damp.",
+   "Spread mulch around the plant."
+  ],
+  "dont": [
+   "Don't let the soil swing between dry and soaked.",
+   "Don't give extra plant food. Too much can make it worse."
+  ],
+  "watch": "Later fruit should be clean once watering is steady. It isn't catching.",
+  "checkAgainDays": 10,
+  "getHelp": "If it keeps happening with steady water, ask your county extension office about a soil test.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Blossom End Rot on Vegetables",
+    "url": "https://extension.umd.edu/resource/blossom-end-rot-vegetables",
+    "for": "signs, plants, watering, mulch, soil test range"
+   },
+   {
+    "title": "Iowa State University Extension: Weather-Related Problems in the Vegetable Garden",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/weather-related-problems-vegetable-garden",
+    "for": "cause, even moisture"
+   }
+  ]
+ },
+ {
+  "id": "dry-air",
+  "name": "Brown tips from dry air",
+  "proper": "Low humidity",
+  "kind": "care",
+  "plants": [
+   "indoor"
+  ],
+  "signs": [
+   "brown"
+  ],
+  "where": [
+   "allLeaves"
+  ],
+  "looks": "The tips and edges of leaves turn brown and crisp, while the rest of the leaf stays green. It is common in winter.",
+  "tellApart": "Letting the soil dry out too long, too much plant food and some tap water can also do this. Spider plants are touchy about tap water.",
+  "favors": [
+   "dry"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Group plants together, or use a humidifier near them.",
+   "Set the pot on a tray of pebbles and water, with the pot above the water line.",
+   "Keep it away from heat vents and drafts.",
+   "Snip off the brown tips if they bother you."
+  ],
+  "dont": [
+   "Don't water more than it needs to make up for dry air.",
+   "Don't let it dry out for long stretches either."
+  ],
+  "watch": "Brown tips won't turn green again. New leaves should stay green to the end.",
+  "checkAgainDays": 14,
+  "getHelp": "Ask a Master Gardener helpline if browning spreads into the middle of leaves.",
+  "sources": [
+   {
+    "title": "Iowa State University Extension: Why does my houseplant have brown leaf tips and edges?",
+    "url": "https://yardandgarden.extension.iastate.edu/faq/why-does-my-houseplant-have-brown-leaf-tips-and-edges",
+    "for": "causes, raising humidity, trimming, tap water"
+   },
+   {
+    "title": "Iowa State University Extension: Diagnosing Houseplant Problems from Improper Environmental Conditions",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/diagnosing-houseplant-problems-improper-environmental-conditions",
+    "for": "vents and drafts"
+   }
+  ]
+ },
+ {
+  "id": "shooting-up",
+  "name": "Shooting up and turning bitter",
+  "proper": "Bolting",
+  "kind": "weather",
+  "plants": [
+   "leaf-lettuce",
+   "spinach",
+   "cilantro",
+   "broccoli"
+  ],
+  "signs": [
+   "leggy"
+  ],
+  "where": [
+   "wholePlant",
+   "flower"
+  ],
+  "looks": "A tall stalk rises from the middle and starts to flower. Lettuce and spinach leaves turn bitter.",
+  "tellApart": "Plants short of light also get tall, but they stay thin and lean, with no flower stalk.",
+  "favors": [
+   "hot",
+   "dry",
+   "crowded"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Pick what you can today and taste a leaf first.",
+   "Keep the soil damp and mulched to slow down the ones that haven't started.",
+   "Plan the next sowing for cooler weather in spring or fall."
+  ],
+  "dont": [
+   "Don't wait for it to go back to normal. It won't.",
+   "Don't crowd the next batch."
+  ],
+  "watch": "Once a stalk is up, that plant is nearly done. Check the others each day in warm weather.",
+  "checkAgainDays": 3,
+  "getHelp": "You don't need help with this one. A Master Gardener can suggest kinds that stand heat better where you live.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Flower Stalks Form or Bolting of Vegetables",
+    "url": "https://extension.umd.edu/resource/flower-stalks-form-or-bolting-vegetables",
+    "for": "plants, causes, spacing, cool season sowing"
+   },
+   {
+    "title": "University of Minnesota Extension: Growing cool-season crops",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/non-pest-issues-in-cool-season-crops",
+    "for": "heat, bitterness, watering and mulch"
+   }
+  ]
+ },
+ {
+  "id": "purple-young-plants",
+  "name": "Purple leaves on young plants",
+  "proper": "Low phosphorus from cold soil",
+  "kind": "care",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "broccoli",
+   "cabbage",
+   "kale"
+  ],
+  "signs": [
+   "purple"
+  ],
+  "where": [
+   "underLeaves",
+   "stem"
+  ],
+  "looks": "Young plants show purple under the leaves and on the stems, mostly in cool spring soil.",
+  "tellApart": "Frost leaves brown, black or whitish patches. This is an even purple tint on a plant that should be green.",
+  "favors": [
+   "cold",
+   "newlyPlanted"
+  ],
+  "serious": 1,
+  "spreads": false,
+  "doNow": [
+   "Wait for the soil to warm up. Roots can take in food again as they grow.",
+   "Cover young plants on cold nights.",
+   "If it lasts after warm weather comes, give a balanced plant food, following the label."
+  ],
+  "dont": [
+   "Don't keep young plants in small pots for too long before planting.",
+   "Don't overfeed to fix the color."
+  ],
+  "watch": "New leaves should come in green once the roots settle and the days warm up.",
+  "checkAgainDays": 14,
+  "getHelp": "Ask your county extension office about a soil test if it doesn't clear in warm weather.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Nutrient Deficiency of Vegetable Plants",
+    "url": "https://extension.umd.edu/resource/nutrient-deficiency-vegetable-plants",
+    "for": "cool soil, small roots, plant food"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Tomatoes",
+    "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes",
+    "for": "where the color shows, usually recovers"
+   },
+   {
+    "title": "University of Maryland Extension: Vegetable Seedlings or Transplant Leaves Yellowing, Turning White, or are Spotted or Scorched",
+    "url": "https://extension.umd.edu/resource/vegetable-seedlings-or-transplant-leaves-yellowing-turning-white-or-are-spotted-or-scorched",
+    "for": "covering young plants in cold"
+   }
+  ]
+ },
+ {
+  "id": "septoria",
+  "name": "Leaf spot",
+  "proper": "Septoria leaf spot",
+  "kind": "disease",
+  "plants": [
+   "tomato",
+   "cherry-tomato"
+  ],
+  "signs": [
+   "spots",
+   "yellow",
+   "brown"
+  ],
+  "where": [
+   "lowLeaves"
+  ],
+  "looks": "Many small round spots with dark edges and gray middles. They start on the lowest leaves, often as the first fruit forms.",
+  "tellApart": "Early blight makes bigger brown patches with rings like a target. You can have both at once.",
+  "favors": [
+   "wet",
+   "crowded"
+  ],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Take off the spotted leaves on a dry day and put them in the trash.",
+   "Water at the base and keep the leaves dry.",
+   "Mulch under the plant so rain can't splash soil onto it.",
+   "Once it is fruiting, remove the lowest few leaf stems so air can move."
+  ],
+  "dont": [
+   "Don't touch the plants while they are wet.",
+   "Don't put the leaves in a regular compost pile."
+  ],
+  "watch": "Old spots stay. You want the leaves higher up to stay clean over the next week or two.",
+  "checkAgainDays": 7,
+  "getHelp": "If spots climb fast after you clean it up, show photos to a Master Gardener or your county extension office.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Septoria Leaf Spot of Tomatoes",
+    "url": "https://extension.umd.edu/resource/septoria-leaf-spot-tomatoes",
+    "for": "signs, timing, removing leaves, mulch"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Tomatoes",
+    "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes",
+    "for": "wet weather, often comes with early blight"
+   },
+   {
+    "title": "University of Maryland Extension: Bacterial Diseases of Tomato",
+    "url": "https://extension.umd.edu/resource/bacterial-spot-or-bacterial-speck-tomatoes-and-peppers",
+    "for": "staying away from wet plants"
+   }
+  ]
+ },
+ {
+  "id": "early-blight",
+  "name": "Brown target spots",
+  "proper": "Early blight",
+  "kind": "disease",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "potato",
+   "eggplant",
+   "bell-pepper",
+   "hot-pepper"
+  ],
+  "signs": [
+   "spots",
+   "yellow",
+   "brown",
+   "fruitSpots",
+   "dropping"
+  ],
+  "where": [
+   "lowLeaves",
+   "stem",
+   "fruit"
+  ],
+  "looks": "Brown spots with rings like a target and yellow around them. The oldest, lowest leaves go first.",
+  "tellApart": "Leaf spot makes smaller spots with gray middles. Late blight makes big, wet looking patches and moves much faster.",
+  "favors": [
+   "wet",
+   "humid",
+   "crowded"
+  ],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Take off spotted leaves, but no more than a third of the plant.",
+   "Wash your hands and tools afterward.",
+   "Water at the base and mulch the soil.",
+   "Tie up floppy stems so air can move."
+  ],
+  "dont": [
+   "Don't wet the leaves when you water.",
+   "Don't plant tomatoes, potatoes or peppers in the same spot for the next two years."
+  ],
+  "watch": "Plants can carry on fruiting with some spots. The top leaves should stay mostly clean.",
+  "checkAgainDays": 7,
+  "getHelp": "If big wet looking patches appear or the plant fails within days, get help right away. It could be late blight.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: Early blight in tomato and potato",
+    "url": "https://extension.umn.edu/disease-management/early-blight-tomato-and-potato",
+    "for": "signs, plants, how much to remove, two year break"
+   },
+   {
+    "title": "University of Maryland Extension: Early Blight of Tomatoes",
+    "url": "https://extension.umd.edu/resource/early-blight-tomatoes",
+    "for": "signs, spread, mulch, watering at the base"
+   }
+  ]
+ },
+ {
+  "id": "late-blight",
+  "name": "Fast spreading blight",
+  "proper": "Late blight",
+  "kind": "disease",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "potato"
+  ],
+  "signs": [
+   "spots",
+   "brown",
+   "fruitSpots",
+   "rot"
+  ],
+  "where": [
+   "allLeaves",
+   "stem",
+   "fruit",
+   "underLeaves"
+  ],
+  "looks": "Large, dark, wet looking patches on leaves and stems, sometimes with white fuzz underneath. Tomatoes get greasy brown patches.",
+  "tellApart": "It moves in days, not weeks, and can hit any part of the plant. Leaf spot and early blight start low and creep up.",
+  "favors": [
+   "cold",
+   "wet",
+   "humid"
+  ],
+  "serious": 3,
+  "spreads": true,
+  "doNow": [
+   "Take clear photos and contact your county extension office today to confirm it.",
+   "If the plant is badly hit, pull it out and seal it in a large plastic bag.",
+   "Leave the bag in the sun for a week, then put it in the trash.",
+   "Check nearby tomatoes and potatoes every day."
+  ],
+  "dont": [
+   "Don't compost any of it.",
+   "Don't leave sick plants standing. It rides the wind to other gardens.",
+   "Don't can fruit or store potatoes from a sick plant."
+  ],
+  "watch": "There is no cure once it shows. Success means the plants nearby stay clean.",
+  "checkAgainDays": 1,
+  "getHelp": "Always get this one checked, today. Local experts track it because it can spread to gardens and farms miles away.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Late Blight of Tomato and Potato",
+    "url": "https://extension.umd.edu/resource/late-blight-tomato-and-potato",
+    "for": "signs, cool wet weather, removing and bagging, reporting"
+   },
+   {
+    "title": "Penn State Extension: Tomato-Potato Late Blight in the Home Garden",
+    "url": "https://extension.psu.edu/tomato-potato-late-blight-in-the-home-garden",
+    "for": "speed, wind spread, daily checks, canning, contacting extension"
+   }
+  ]
+ },
+ {
+  "id": "powdery-mildew",
+  "name": "White powder on leaves",
+  "proper": "Powdery mildew",
+  "kind": "disease",
+  "plants": [
+   "cucumber",
+   "zucchini",
+   "pumpkin",
+   "peas",
+   "bush-beans",
+   "okra",
+   "beet",
+   "zinnia"
+  ],
+  "signs": [
+   "powder",
+   "yellow",
+   "curling",
+   "dropping"
+  ],
+  "where": [
+   "lowLeaves",
+   "allLeaves",
+   "stem"
+  ],
+  "looks": "White patches that look like flour, usually on older leaves first. Leaves can yellow and dry up later.",
+  "tellApart": "Some zucchini have silvery marks that are part of the leaf, with no powder. Downy mildew makes yellow patches with gray fuzz only underneath.",
+  "favors": [
+   "humid",
+   "shade",
+   "crowded",
+   "dry"
+  ],
+  "serious": 1,
+  "spreads": true,
+  "doNow": [
+   "Cut off the worst leaves and throw them away.",
+   "Thin crowded growth so air and sun get in.",
+   "Clear away old leaves at the end of the season."
+  ],
+  "dont": [
+   "Don't give extra plant food. Soft new growth catches it more easily.",
+   "Don't pull out a plant that is still growing and fruiting well."
+  ],
+  "watch": "The plant can keep going with some powder on it. New leaves should be mostly green.",
+  "checkAgainDays": 10,
+  "getHelp": "Ask a local expert if it covers young plants or stops them growing.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Powdery Mildew on Vegetables",
+    "url": "https://extension.umd.edu/resource/powdery-mildew-vegetables",
+    "for": "signs, plants, older leaves first, clearing debris"
+   },
+   {
+    "title": "University of Minnesota Extension: Powdery mildew in the flower garden",
+    "url": "https://extension.umn.edu/plant-diseases/powdery-mildew-flower-garden",
+    "for": "zinnias, shade and airflow, living with mild cases"
+   },
+   {
+    "title": "University of California IPM: Powdery Mildew on Vegetables",
+    "url": "https://ipm.ucanr.edu/home-and-landscape/powdery-mildew-on-vegetables/",
+    "for": "shade, spacing, extra plant food"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Squash",
+    "url": "https://extension.umd.edu/resource/key-common-problems-squash",
+    "for": "silvery zucchini leaves are normal"
+   }
+  ]
+ },
+ {
+  "id": "downy-mildew",
+  "name": "Yellow patches with fuzz underneath",
+  "proper": "Downy mildew",
+  "kind": "disease",
+  "plants": [
+   "cucumber",
+   "zucchini",
+   "pumpkin",
+   "watermelon",
+   "spinach",
+   "basil"
+  ],
+  "signs": [
+   "yellow",
+   "spots",
+   "brown"
+  ],
+  "where": [
+   "lowLeaves",
+   "underLeaves"
+  ],
+  "looks": "Yellow or tan patches on top of the leaf, often with straight edges along the veins. In damp weather there is gray fuzz underneath.",
+  "tellApart": "Powdery mildew is white and shows on top of the leaf. Turn a leaf over to tell them apart.",
+  "favors": [
+   "wet",
+   "humid",
+   "crowded"
+  ],
+  "serious": 3,
+  "spreads": true,
+  "doNow": [
+   "Turn leaves over and check for gray fuzz.",
+   "On basil, pull out sick plants now and throw them away.",
+   "On other plants, take off and throw away badly hit leaves, or the whole plant if it is failing.",
+   "Water at the base, early in the day."
+  ],
+  "dont": [
+   "Don't handle the plants while they are wet.",
+   "Don't water over the leaves in the evening."
+  ],
+  "watch": "It spreads fast in warm, wet weather, so look every day or two. You want new leaves to stay clean on both sides.",
+  "checkAgainDays": 2,
+  "getHelp": "Send photos to your county extension office soon. They can tell you if it is going around near you.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Downy Mildew of Vegetables",
+    "url": "https://extension.umd.edu/resource/downy-mildew-vegetables",
+    "for": "signs, plants, removing leaves, watering"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Squash",
+    "url": "https://extension.umd.edu/resource/key-common-problems-squash",
+    "for": "straight edged spots, older leaves, fast spread"
+   },
+   {
+    "title": "University of Minnesota Extension: Basil downy mildew",
+    "url": "https://extension.umn.edu/disease-management/basil-downy-mildew",
+    "for": "basil signs, removing plants, watering early"
+   }
+  ]
+ },
+ {
+  "id": "bacterial-spot",
+  "name": "Small dark specks",
+  "proper": "Bacterial spot or speck",
+  "kind": "disease",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "bell-pepper",
+   "hot-pepper"
+  ],
+  "signs": [
+   "spots",
+   "yellow",
+   "dropping",
+   "fruitSpots",
+   "brown"
+  ],
+  "where": [
+   "allLeaves",
+   "underLeaves",
+   "fruit"
+  ],
+  "looks": "Tiny dark spots on leaves, some with yellow around them, and small raised or scabby dots on the fruit.",
+  "tellApart": "Leaf spot on tomatoes has gray middles and starts on the lowest leaves. These specks are smaller, stay dark and can mark the fruit too.",
+  "favors": [
+   "wet",
+   "humid"
+  ],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Stay out of the plants until the leaves are dry.",
+   "Water at the base only.",
+   "Mulch and give plants some room.",
+   "Pull out plants that are badly hit and throw them away."
+  ],
+  "dont": [
+   "Don't pick or prune while leaves are wet. That is how it moves around.",
+   "Don't save seed from sick plants."
+  ],
+  "watch": "Dry weather slows it down. New leaves should come in clean.",
+  "checkAgainDays": 7,
+  "getHelp": "It is hard to tell from other leaf spots by eye. A plant clinic or Master Gardener can check a leaf for you.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Bacterial Diseases of Tomato",
+    "url": "https://extension.umd.edu/resource/bacterial-spot-or-bacterial-speck-tomatoes-and-peppers",
+    "for": "signs, spread by water and hands, mulch, removing plants, carried on seed"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Tomatoes",
+    "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes",
+    "for": "spots with yellow edges"
+   }
+  ]
+ },
+ {
+  "id": "damping-off",
+  "name": "Baby plants falling over",
+  "proper": "Damping off",
+  "kind": "disease",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "wilting",
+   "rot",
+   "brown"
+  ],
+  "where": [
+   "stem",
+   "soil",
+   "wholePlant"
+  ],
+  "looks": "Young sprouts flop over because the stem goes thin and soft right at the soil. Some seeds never come up.",
+  "tellApart": "Stretched sprouts lean toward the light but their stems aren't soft. Stems cut clean through at the soil point to a cutworm.",
+  "favors": [
+   "overwatered",
+   "wet",
+   "cold",
+   "crowded",
+   "shade"
+  ],
+  "serious": 3,
+  "spreads": true,
+  "doNow": [
+   "Take out the fallen sprouts right away and throw them out.",
+   "Let the surface dry a little between waterings.",
+   "Give the rest more light, warmth and moving air.",
+   "If most are gone, start again with new potting mix and clean trays."
+  ],
+  "dont": [
+   "Don't reuse the old mix.",
+   "Don't start seeds in garden soil or compost.",
+   "Don't feed sprouts until they have a few real leaves."
+  ],
+  "watch": "Fallen sprouts rarely recover. The ones left should stand firm over the next few days.",
+  "checkAgainDays": 2,
+  "getHelp": "If it happens in every tray, ask your state's plant clinic what is behind it.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: How to prevent seedling damping off",
+    "url": "https://extension.umn.edu/solve-problem/how-prevent-seedling-damping",
+    "for": "signs, causes, new mix, light, warmth, holding off food"
+   },
+   {
+    "title": "Penn State Extension: Safeguard Your Seedlings from Damping-Off",
+    "url": "https://extension.psu.edu/safeguard-your-seedlings-from-damping-off",
+    "for": "removing sprouts, not sowing too thickly"
+   },
+   {
+    "title": "University of Minnesota Extension: Tips for keeping seedlings healthy",
+    "url": "https://extension.umn.edu/yard-and-garden-news/tips-healthy-seedlings",
+    "for": "sprouts rarely survive, stretched sprouts"
+   },
+   {
+    "title": "University of Maryland Extension: Vegetable Seedlings or Transplants are Damaged, Eaten, or Fall Over",
+    "url": "https://extension.umd.edu/resource/vegetable-seedlings-or-transplants-are-damaged-eaten-or-fall-over",
+    "for": "cut stems, drying the top of the mix"
+   }
+  ]
+ },
+ {
+  "id": "wilt-disease",
+  "name": "Wilting from the bottom up",
+  "proper": "Fusarium or verticillium wilt",
+  "kind": "disease",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "potato",
+   "eggplant",
+   "bell-pepper",
+   "hot-pepper",
+   "strawberry"
+  ],
+  "signs": [
+   "yellow",
+   "wilting",
+   "brown",
+   "slow",
+   "dropping"
+  ],
+  "where": [
+   "lowLeaves",
+   "stem",
+   "wholePlant"
+  ],
+  "looks": "Lower leaves turn yellow, often on just one side, then the plant wilts by day and may perk up at night. The inside of a lower stem is brown.",
+  "tellApart": "A thirsty plant recovers after water. This one keeps getting worse in damp soil.",
+  "favors": [],
+  "serious": 2,
+  "spreads": false,
+  "doNow": [
+   "Check the soil first, in case it is only thirsty or too wet.",
+   "Cut a low stem lengthwise and look for brown streaks near the skin.",
+   "If you see them, pull the plant out and throw it away.",
+   "Next time, pick a kind labeled as resistant and plant it somewhere else, or in a pot with fresh mix."
+  ],
+  "dont": [
+   "Don't put tomatoes or their relatives back in that spot for at least three years.",
+   "Don't move soil from there to other beds."
+  ],
+  "watch": "There is no cure. It lives in the soil and doesn't jump from leaf to leaf, so other plants may be fine.",
+  "checkAgainDays": 7,
+  "getHelp": "Many things cause wilting. Show a cut stem to your county extension office before you give up on the plant.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Fusarium Wilt of Tomatoes in a Home Garden",
+    "url": "https://extension.umd.edu/resource/fusarium-wilt-tomatoes-home-garden",
+    "for": "one sided yellowing, stem check, no cure, resistant kinds, other spots"
+   },
+   {
+    "title": "University of Maryland Extension: Verticillium Wilt of Vegetables",
+    "url": "https://extension.umd.edu/resource/verticillium-wilt-vegetables",
+    "for": "plants, signs, three year break"
+   }
+  ]
+ },
+ {
+  "id": "aphids",
+  "name": "Tiny bugs on new growth",
+  "proper": "Aphids",
+  "kind": "pest",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "bugs",
+   "sticky",
+   "curling",
+   "yellow",
+   "slow"
+  ],
+  "where": [
+   "newLeaves",
+   "underLeaves",
+   "stem"
+  ],
+  "looks": "Crowds of tiny, soft, pear shaped bugs on fresh tips and under leaves. Leaves may curl and feel sticky.",
+  "tellApart": "Whiteflies fly up when you touch the plant. Aphids mostly stay put.",
+  "favors": [
+   "dry"
+  ],
+  "serious": 1,
+  "spreads": true,
+  "doNow": [
+   "Knock them off with a strong spray of water from the hose, and check again in a few days.",
+   "Look under the leaves and wipe or pinch off small groups.",
+   "Leave ladybugs and their young alone. They eat aphids."
+  ],
+  "dont": [
+   "Don't reach for bug spray first. It also kills the insects that help you.",
+   "Don't panic. Most plants shrug them off."
+  ],
+  "watch": "Numbers should drop within a week or two as you rinse and helpful insects move in.",
+  "checkAgainDays": 4,
+  "getHelp": "Ask a local expert if new leaves come in blotchy and twisted, since some aphids carry plant viruses.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: Aphids in home yards and gardens",
+    "url": "https://extension.umn.edu/yard-and-garden-insects/aphids",
+    "for": "signs, little harm, water spray, helpful insects, viruses, dry seasons"
+   },
+   {
+    "title": "University of Minnesota Extension: Managing insects on indoor plants",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/insects-on-indoor-plants",
+    "for": "indoor plants, wiping off"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Tomatoes",
+    "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes",
+    "for": "curled young leaves, ladybugs"
+   }
+  ]
+ },
+ {
+  "id": "spider-mites",
+  "name": "Fine webs and pale dots",
+  "proper": "Spider mites",
+  "kind": "pest",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "webs",
+   "spots",
+   "pale",
+   "yellow",
+   "brown"
+  ],
+  "where": [
+   "underLeaves",
+   "allLeaves"
+  ],
+  "looks": "Leaves look dusty or covered in pale pinpricks, with fine webs underneath. The mites look like moving specks.",
+  "tellApart": "Tap a leaf over white paper. If tiny dots start to crawl, mites are likely.",
+  "favors": [
+   "hot",
+   "dry",
+   "underwatered",
+   "crowded"
+  ],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Rinse the undersides of leaves with a strong spray of water, or wipe them with a damp cloth.",
+   "Cut off the worst leaves and throw them away.",
+   "Keep the plant well watered.",
+   "Move an indoor plant away from the others."
+  ],
+  "dont": [
+   "Don't use a general bug spray. It can make mites worse.",
+   "Don't let the plant dry out or give it extra plant food."
+  ],
+  "watch": "Marked leaves stay marked. New leaves should be clean and webs should not come back.",
+  "checkAgainDays": 4,
+  "getHelp": "Ask your county extension office if webs keep coming back after a couple of weeks of rinsing.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Mites in Home Gardens",
+    "url": "https://extension.umd.edu/resource/mites-home-gardens",
+    "for": "signs, paper test, rinsing, sprays that backfire, hot dry weather"
+   },
+   {
+    "title": "University of Minnesota Extension: Managing insects on indoor plants",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/insects-on-indoor-plants",
+    "for": "indoor signs, keeping plants apart"
+   }
+  ]
+ },
+ {
+  "id": "whiteflies",
+  "name": "Tiny white flies",
+  "proper": "Whiteflies",
+  "kind": "pest",
+  "plants": [
+   "any"
+  ],
+  "signs": [
+   "bugs",
+   "sticky",
+   "yellow",
+   "dropping",
+   "wilting",
+   "slow"
+  ],
+  "where": [
+   "underLeaves"
+  ],
+  "looks": "A puff of tiny white insects flies up when you brush the plant. Leaves turn yellow and may feel sticky.",
+  "tellApart": "Aphids also leave leaves sticky but don't take off in a cloud.",
+  "favors": [
+   "hot",
+   "dry"
+  ],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Spray the undersides of the leaves with water to knock them off.",
+   "Take off badly covered leaves and throw them away.",
+   "Hang a yellow sticky card near indoor plants to catch the adults.",
+   "Move an indoor plant away from the others."
+  ],
+  "dont": [
+   "Don't bring a new plant home without tapping it to see if anything flies up.",
+   "Don't use a general bug spray. It kills the insects that eat whiteflies."
+  ],
+  "watch": "Fewer should fly up each time you check. Outdoors, helpful insects often catch up later in the season.",
+  "checkAgainDays": 5,
+  "getHelp": "Ask a local expert if the plant keeps wilting or losing leaves.",
+  "sources": [
+   {
+    "title": "University of California IPM: Whiteflies",
+    "url": "https://ipm.ucanr.edu/home-and-landscape/whiteflies/",
+    "for": "signs, water, removing leaves, hot dry weather, protecting helpful insects"
+   },
+   {
+    "title": "University of Maryland Extension: Whiteflies - Vegetables",
+    "url": "https://extension.umd.edu/resource/whiteflies-vegetables",
+    "for": "signs, tapping new plants, sticky traps"
+   },
+   {
+    "title": "University of Minnesota Extension: Managing insects on indoor plants",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/insects-on-indoor-plants",
+    "for": "indoor plants, keeping apart"
+   }
+  ]
+ },
+ {
+  "id": "hornworm",
+  "name": "Big green caterpillar",
+  "proper": "Tomato or tobacco hornworm",
+  "kind": "pest",
+  "plants": [
+   "tomato",
+   "cherry-tomato",
+   "eggplant",
+   "bell-pepper",
+   "hot-pepper",
+   "potato"
+  ],
+  "signs": [
+   "holes",
+   "bugs"
+  ],
+  "where": [
+   "newLeaves",
+   "stem",
+   "fruit"
+  ],
+  "looks": "Whole leaves vanish near the top in a short time, with dark droppings below. The caterpillar is fat, green and up to 4 inches long.",
+  "tellApart": "Deer also strip the tops of plants but leave torn, jagged stems. Look for dark droppings on the leaves to tell it is a caterpillar.",
+  "favors": [],
+  "serious": 3,
+  "spreads": false,
+  "doNow": [
+   "Look closely along the stems above any dark droppings. They hide well.",
+   "Pull them off by hand and drop them in soapy water. They grip hard.",
+   "If one has white bits like grains of rice on its back, leave it. Tiny wasps are already dealing with it."
+  ],
+  "dont": [
+   "Don't spray the whole plant. Picking them off is usually enough.",
+   "Don't kill the ones carrying white cocoons."
+  ],
+  "watch": "No fresh droppings and no new bare stems. Check every day or two for a week.",
+  "checkAgainDays": 2,
+  "getHelp": "Ask for help only if leaves keep disappearing and you can't find what is eating them.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Tobacco and Tomato Hornworm on Vegetables",
+    "url": "https://extension.umd.edu/resource/tobacco-or-tomato-hornworm-vegetables",
+    "for": "signs, plants, picking, wasp cocoons, sprays rarely needed"
+   },
+   {
+    "title": "Iowa State University Extension: Managing Tomato Diseases, Disorders, and Pests",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/managing-tomato-diseases-disorders-and-pests",
+    "for": "deer damage"
+   }
+  ]
+ },
+ {
+  "id": "cabbage-worms",
+  "name": "Green caterpillars on cabbage and kale",
+  "proper": "Imported cabbageworm and cabbage looper",
+  "kind": "pest",
+  "plants": [
+   "cabbage",
+   "broccoli",
+   "kale",
+   "radish"
+  ],
+  "signs": [
+   "holes",
+   "bugs"
+  ],
+  "where": [
+   "allLeaves"
+  ],
+  "looks": "Ragged holes between the big veins, with dark green droppings. Small green caterpillars sit along the middle of the leaf.",
+  "tellApart": "White butterflies around the plants are a good clue. Flea beetles make much smaller, round holes.",
+  "favors": [],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Look on both sides of each leaf and pick caterpillars off into soapy water.",
+   "Rub off any small yellow or white eggs.",
+   "Cover the plants with a light garden cloth so butterflies can't lay more.",
+   "Soak picked heads in salty water before cooking. Any worms float up."
+  ],
+  "dont": [
+   "Don't cover plants without checking for caterpillars first.",
+   "Don't worry about a few holes on a big plant."
+  ],
+  "watch": "New leaves in the middle should be whole. Look at least once a week.",
+  "checkAgainDays": 4,
+  "getHelp": "Ask a local expert if young plants are losing a lot of leaf or heads won't form.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: Caterpillars on cole crops",
+    "url": "https://extension.umn.edu/yard-and-garden-insects/caterpillars-cole-crops",
+    "for": "signs, plants, picking, covers, weekly checks"
+   },
+   {
+    "title": "University of Maryland Extension: Imported Cabbageworm on Vegetables",
+    "url": "https://extension.umd.edu/resource/imported-cabbageworm-vegetables",
+    "for": "butterflies, droppings, salty water soak"
+   }
+  ]
+ },
+ {
+  "id": "flea-beetles",
+  "name": "Lots of tiny holes",
+  "proper": "Flea beetles",
+  "kind": "pest",
+  "plants": [
+   "eggplant",
+   "radish",
+   "cabbage",
+   "broccoli",
+   "kale",
+   "corn",
+   "spinach",
+   "beet",
+   "potato",
+   "sweet-potato",
+   "tomato",
+   "cherry-tomato",
+   "bell-pepper",
+   "hot-pepper"
+  ],
+  "signs": [
+   "holes",
+   "bugs"
+  ],
+  "where": [
+   "allLeaves",
+   "newLeaves"
+  ],
+  "looks": "Leaves look peppered with tiny round holes. Shiny black or brown specks jump away when you touch the plant.",
+  "tellApart": "Caterpillars and slugs leave bigger, ragged holes, and they don't jump.",
+  "favors": [
+   "hot",
+   "dry",
+   "newlyPlanted"
+  ],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Cover young plants with a light garden cloth and pin the edges down.",
+   "Keep them watered so they can outgrow the damage.",
+   "Take the cloth off plants that need bees once they flower."
+  ],
+  "dont": [
+   "Don't leave old plant scraps around. The beetles spend winter there.",
+   "Don't give up on older plants with a few holes."
+  ],
+  "watch": "New leaves should have fewer holes. Young eggplants need the most watching.",
+  "checkAgainDays": 5,
+  "getHelp": "Ask your county extension office if young plants stop growing or lose most of their leaves.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Flea Beetles on Vegetables",
+    "url": "https://extension.umd.edu/resource/flea-beetles-vegetables",
+    "for": "signs, plants, covers, cleanup, hot dry spring, eggplant"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Tomatoes",
+    "url": "https://extension.umd.edu/resource/key-common-problems-tomatoes",
+    "for": "cover until flowering"
+   }
+  ]
+ },
+ {
+  "id": "vine-borer",
+  "name": "Squash vine suddenly wilts",
+  "proper": "Squash vine borer",
+  "kind": "pest",
+  "plants": [
+   "zucchini",
+   "pumpkin"
+  ],
+  "signs": [
+   "wilting",
+   "rot"
+  ],
+  "where": [
+   "stem",
+   "wholePlant"
+  ],
+  "looks": "One runner or the whole plant wilts fast. Near the base there is a hole with stuff like wet sawdust, and the stem feels mushy.",
+  "tellApart": "Look at the lowest 8 inches of stem. No hole and no sawdust points to thirst or a disease instead.",
+  "favors": [],
+  "serious": 3,
+  "spreads": false,
+  "doNow": [
+   "Check the base of the stem for a hole and sawdust.",
+   "If you find one, slit the stem lengthwise from the hole, only halfway through, and take out the pale grub.",
+   "Mound damp soil over the cut so new roots can grow.",
+   "If the vine is dead, seal it in a bag and put it in the trash."
+  ],
+  "dont": [
+   "Don't cut right through the stem.",
+   "Don't leave dead vines on the ground. The grubs move into the soil."
+  ],
+  "watch": "If it worked, the vine should perk up and grow new leaves. Some plants don't make it.",
+  "checkAgainDays": 3,
+  "getHelp": "Send photos of the stem to a Master Gardener if it wilts and you can't find a hole.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Squash Vine Borer on Vegetables",
+    "url": "https://extension.umd.edu/resource/squash-vine-borer-vegetables",
+    "for": "signs, plants, cutting out the grub, mounding soil, bagging vines"
+   },
+   {
+    "title": "University of Maryland Extension: Key to Common Problems of Squash",
+    "url": "https://extension.umd.edu/resource/key-common-problems-squash",
+    "for": "lowest 8 inches, other wilting causes"
+   }
+  ]
+ },
+ {
+  "id": "squash-bugs",
+  "name": "Flat brown bugs on squash",
+  "proper": "Squash bugs",
+  "kind": "pest",
+  "plants": [
+   "zucchini",
+   "pumpkin",
+   "cucumber",
+   "watermelon"
+  ],
+  "signs": [
+   "bugs",
+   "spots",
+   "yellow",
+   "brown",
+   "wilting"
+  ],
+  "where": [
+   "underLeaves",
+   "allLeaves"
+  ],
+  "looks": "Small pale dots on leaves that later turn yellow, brown and tattered. Shiny bronze eggs sit in tidy groups under the leaves.",
+  "tellApart": "Vine borers wilt the plant from a hole in the stem. With squash bugs you'll see eggs or bugs on the leaves.",
+  "favors": [],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Turn leaves over and tear off the bits with eggs. Put them in the trash.",
+   "Drop young bugs into soapy water.",
+   "Lay a board near the plant overnight. In the morning, lift it and get rid of the bugs hiding there."
+  ],
+  "dont": [
+   "Don't leave deep mulch right around the plant if there are lots of bugs. They hide in it.",
+   "Don't leave old vines in the garden after the season."
+  ],
+  "watch": "Fewer eggs each time you look, and new leaves without dots.",
+  "checkAgainDays": 3,
+  "getHelp": "Ask a local expert if leaves keep yellowing and dying even though you check often.",
+  "sources": [
+   {
+    "title": "University of Maryland Extension: Squash Bug on Vegetables",
+    "url": "https://extension.umd.edu/resource/squash-bug-vegetables",
+    "for": "signs, plants, eggs, board trap, mulch, cleanup"
+   },
+   {
+    "title": "University of Minnesota Extension: Squash bugs",
+    "url": "https://extension.umn.edu/yard-and-garden-insects/squash-bugs",
+    "for": "flat brown adults, yellow spots, wilting, board trap"
+   }
+  ]
+ },
+ {
+  "id": "slugs",
+  "name": "Holes and slimy trails",
+  "proper": "Slugs",
+  "kind": "pest",
+  "plants": [
+   "leaf-lettuce",
+   "cabbage",
+   "strawberry",
+   "basil",
+   "bush-beans",
+   "tomato",
+   "cherry-tomato"
+  ],
+  "signs": [
+   "holes",
+   "bugs"
+  ],
+  "where": [
+   "allLeaves",
+   "fruit"
+  ],
+  "looks": "Uneven holes in leaves or fruit, with shiny dried trails nearby. You rarely see them by day.",
+  "tellApart": "No trail and dark droppings means a caterpillar. Go out with a flashlight after dark to be sure.",
+  "favors": [
+   "wet",
+   "shade",
+   "cold"
+  ],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Go out in the evening with a flashlight and pick them off into soapy water.",
+   "Lay a board or damp newspaper on the soil overnight, then clear the slugs under it each morning.",
+   "Water in the morning so the bed is dry by night.",
+   "Move stones, boards and thick mulch away from the plants."
+  ],
+  "dont": [
+   "Don't water in the evening.",
+   "Don't let leaves lie on wet soil."
+  ],
+  "watch": "Fewer slugs under the board each morning and no new holes.",
+  "checkAgainDays": 3,
+  "getHelp": "Ask a Master Gardener if young plants keep vanishing overnight.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: Slugs in home gardens",
+    "url": "https://extension.umn.edu/yard-and-garden-insects/slugs",
+    "for": "signs, plants, damp shade, hand picking, boards, morning watering"
+   }
+  ]
+ },
+ {
+  "id": "potato-beetle",
+  "name": "Striped beetles on potatoes",
+  "proper": "Colorado potato beetle",
+  "kind": "pest",
+  "plants": [
+   "potato",
+   "eggplant"
+  ],
+  "signs": [
+   "holes",
+   "bugs"
+  ],
+  "where": [
+   "allLeaves",
+   "underLeaves"
+  ],
+  "looks": "Round yellow beetles with black stripes, and plump red or pink young ones with black dots. They can strip leaves bare.",
+  "tellApart": "Flea beetles only make tiny round holes. These beetles and their young eat away whole leaves.",
+  "favors": [],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Pick off beetles and their young and drop them in soapy water.",
+   "Look under the leaves and crush the bright orange egg groups.",
+   "Keep checking after the plants flower. That is when potatoes need their leaves most.",
+   "Pull nearby nightshade weeds."
+  ],
+  "dont": [
+   "Don't plant potatoes in the same spot next year.",
+   "Don't leave old potato plants lying around after harvest."
+  ],
+  "watch": "Less chewing on new leaves. Potatoes can lose some leaf before they flower and still do well.",
+  "checkAgainDays": 3,
+  "getHelp": "Ask your county extension office if a third of the leaves are gone or picking can't keep up.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: Colorado potato beetle",
+    "url": "https://extension.umn.edu/yard-and-garden-insects/colorado-potato-beetle",
+    "for": "signs, plants, how much leaf loss is fine, picking, eggs, cleanup"
+   }
+  ]
+ },
+ {
+  "id": "japanese-beetles",
+  "name": "Leaves turned to lace",
+  "proper": "Japanese beetles",
+  "kind": "pest",
+  "plants": [
+   "raspberry",
+   "basil",
+   "bush-beans",
+   "corn",
+   "okra",
+   "marigold"
+  ],
+  "signs": [
+   "holes",
+   "bugs",
+   "brown"
+  ],
+  "where": [
+   "allLeaves",
+   "flower"
+  ],
+  "looks": "Leaves are eaten between the veins until they look like lace. The beetles are shiny green with copper backs.",
+  "tellApart": "Caterpillars leave bigger, ragged holes. Here the thin veins are left behind like a net.",
+  "favors": [],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Knock them into a bowl of soapy water in the morning or evening, when they are slow.",
+   "Check every day while they are around.",
+   "Cover plants with fine netting, but not while they need bees."
+  ],
+  "dont": [
+   "Don't hang a beetle trap. It draws in more than it catches.",
+   "Don't spray plants that are in flower."
+  ],
+  "watch": "Fewer beetles each morning. Healthy, established plants cope with some lacy leaves.",
+  "checkAgainDays": 2,
+  "getHelp": "Ask a local expert if young plants are losing most of their leaves.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: Japanese beetles in yards and gardens",
+    "url": "https://extension.umn.edu/yard-and-garden-insects/japanese-beetles",
+    "for": "signs, plants, hand picking, netting, no traps"
+   },
+   {
+    "title": "University of Maryland Extension: Japanese Beetles on Vegetables",
+    "url": "https://extension.umd.edu/resource/japanese-beetles-vegetables",
+    "for": "vegetables and berries, no traps"
+   }
+  ]
+ },
+ {
+  "id": "fungus-gnats",
+  "name": "Little flies around the pot",
+  "proper": "Fungus gnats",
+  "kind": "pest",
+  "plants": [
+   "indoor"
+  ],
+  "signs": [
+   "bugs",
+   "yellow",
+   "wilting",
+   "slow"
+  ],
+  "where": [
+   "soil"
+  ],
+  "looks": "Tiny dark flies lift off when you tap the pot or water it. They are mostly a nuisance.",
+  "tellApart": "Whiteflies are white and sit under leaves. These are dark and stay near the soil or the window.",
+  "favors": [
+   "overwatered",
+   "wet",
+   "pot"
+  ],
+  "serious": 1,
+  "spreads": true,
+  "doNow": [
+   "Let the top inch or two of soil dry before you water again.",
+   "Put a yellow sticky card near the soil to catch the adults.",
+   "Clear dead leaves off the soil.",
+   "Try watering from a tray below for 15 to 30 minutes, then pour off the rest."
+  ],
+  "dont": [
+   "Don't keep the soil wet all the time.",
+   "Don't let the plant dry out so far that it wilts."
+  ],
+  "watch": "Fewer flies each week as the soil stays drier on top.",
+  "checkAgainDays": 7,
+  "getHelp": "Ask a Master Gardener helpline if the plant itself is yellowing or drooping. Soggy roots may be the real trouble.",
+  "sources": [
+   {
+    "title": "University of Minnesota Extension: How to treat pesky fungus gnats in houseplants",
+    "url": "https://extension.umn.edu/yard-and-garden-news/how-treat-pesky-fungus-gnats-houseplants",
+    "for": "signs, drying soil, sticky cards, watering from below"
+   },
+   {
+    "title": "University of Minnesota Extension: Managing insects on indoor plants",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/insects-on-indoor-plants",
+    "for": "mostly a nuisance, not letting the plant wilt"
+   }
+  ]
+ },
+ {
+  "id": "mealybugs",
+  "name": "White cottony fluff",
+  "proper": "Mealybugs",
+  "kind": "pest",
+  "plants": [
+   "indoor"
+  ],
+  "signs": [
+   "bugs",
+   "sticky",
+   "powder",
+   "yellow",
+   "slow",
+   "wilting"
+  ],
+  "where": [
+   "stem",
+   "underLeaves"
+  ],
+  "looks": "White fluff like bits of cotton where leaves meet stems and under leaves. The plant may feel sticky.",
+  "tellApart": "White powder that spreads flat across a leaf is mildew. This comes off in small tufts with a bug inside.",
+  "favors": [],
+  "serious": 2,
+  "spreads": true,
+  "doNow": [
+   "Move the plant away from your others today.",
+   "Dab each white tuft with a cotton swab dipped in rubbing alcohol.",
+   "Rinse the plant with lukewarm water.",
+   "Check around the drain holes too, since they hide there."
+  ],
+  "dont": [
+   "Don't put it back with your other plants until you've seen none for a couple of weeks.",
+   "Don't hang on to a badly covered plant unless it is special to you."
+  ],
+  "watch": "It takes a few rounds. Look once a week until no new fluff appears.",
+  "checkAgainDays": 7,
+  "getHelp": "Ask a local expert if they keep coming back or the plant is wilting with fluff in the soil.",
+  "sources": [
+   {
+    "title": "University of Wisconsin Extension: Mealybugs",
+    "url": "https://hort.extension.wisc.edu/articles/mealybugs/",
+    "for": "signs, where they hide, drain holes, roots"
+   },
+   {
+    "title": "Iowa State University Extension: How do I control mealybugs on a houseplant?",
+    "url": "https://yardandgarden.extension.iastate.edu/faq/how-do-i-control-mealybugs-houseplant",
+    "for": "swab, lukewarm water, throwing out bad cases"
+   },
+   {
+    "title": "University of Minnesota Extension: Managing insects on indoor plants",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/yard-and-garden-insects/insects-on-indoor-plants",
+    "for": "keeping plants apart, leaf joints"
+   }
+  ]
+ }
+]

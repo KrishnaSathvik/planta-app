@@ -1,0 +1,6321 @@
+[
+ {
+  "id": "tomato",
+  "name": "Tomato",
+  "scientific": "Solanum lycopersicum",
+  "kind": "vegetable",
+  "otherNames": [
+   "Tomate",
+   "Jitomate",
+   "Tamatar",
+   "Love apple"
+  ],
+  "blurb": "A big summer plant that gives a lot if you keep it watered and tied up.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Needs steady water and a stake.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Keep it steady. Going from dry to soaked splits the fruit."
+  },
+  "indoorWater": null,
+  "spacing": 24,
+  "rowSpacing": 36,
+  "spread": 30,
+  "height": 60,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "tender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": null,
+   "indoorsWeeks": [
+    6,
+    8
+   ],
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 95,
+  "days": [
+   65,
+   80
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   6,
+   14
+  ],
+  "pickWeeks": 6,
+  "yield": {
+   "pounds": 8,
+   "per": "plant"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm weather",
+    "say": "Plant a week or more after your last frost, on a cloudy day or in the late afternoon."
+   },
+   {
+    "do": "Get them used to outdoors",
+    "say": "Set the plants outside for a couple of hours, then a little longer each day for a week or two."
+   },
+   {
+    "do": "Bury some of the stem",
+    "say": "Lay the lower stem in a shallow trench, three or four inches deep. It grows roots and makes a stronger plant."
+   },
+   {
+    "do": "Add the stake now",
+    "say": "Put in a stake or cage on planting day so you don't hurt the roots later."
+   },
+   {
+    "do": "Water at the soil",
+    "say": "Soak the ground slowly and keep the leaves dry."
+   }
+  ],
+  "care": [
+   {
+    "id": "stake",
+    "title": "Tie them to the stake",
+    "why": "It keeps the stems from flopping and the fruit off the ground.",
+    "fromDay": 14,
+    "every": 10,
+    "until": null
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil damp and stops weeds.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed once fruit starts to swell",
+    "why": "Feeding earlier gives you lots of leaves and late fruit.",
+    "fromDay": 40,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Full color all over",
+    "Still firm, not hard"
+   ],
+   "how": "Hold the stem and twist the fruit off. Pick everything before the first frost.",
+   "keep": "On the counter for 4 to 7 days."
+  },
+  "mistakes": [
+   "Planting before the soil is warm.",
+   "Letting it dry out, then flooding it.",
+   "Too much plant food, which gives leaves and not fruit."
+  ],
+  "goodWith": [
+   {
+    "id": "basil",
+    "why": "Can mean fewer thrips, tiny bugs that feed on tomatoes."
+   },
+   {
+    "id": "marigold",
+    "why": "Can mean fewer thrips, tiny bugs that feed on tomatoes."
+   }
+  ],
+  "keepApart": [
+   {
+    "id": "potato",
+    "why": "They catch the same diseases."
+   }
+  ],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "The leaves, stems and green fruit. Ripe fruit is fine."
+  },
+  "people": "Eat only the fruit. The leaves and stems can upset your stomach.",
+  "zones": null,
+  "goodFor": [
+   "pot",
+   "bees"
+  ],
+  "varieties": [
+   {
+    "name": "Oregon Spring",
+    "days": 52,
+    "say": "One of the fastest, good for short summers."
+   },
+   {
+    "name": "Early Cascade",
+    "days": 65,
+    "say": "Ripens a bit ahead of most."
+   },
+   {
+    "name": "Celebrity",
+    "days": 70,
+    "say": "Takes a little longer than the quick ones."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days to picking"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "days, sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "how long picking lasts"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "Utah State University Extension, Pocket Gardener",
+    "url": "https://extension.usu.edu/fscreate/files/2023-26-staff/USU-Pocket-Gardener.pdf",
+    "for": "spacing"
+   },
+   {
+    "title": "University of Minnesota Extension, tomatoes",
+    "url": "https://extension.umn.edu/node/2141",
+    "for": "planting, stakes, feeding, height"
+   },
+   {
+    "title": "NC State Extension plant toolbox, tomato",
+    "url": "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/",
+    "for": "size, sun, safety for people"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "Utah State University Extension, tomatoes",
+    "url": "https://extension.usu.edu/yardandgarden/research/tomatoes-in-the-garden",
+    "for": "soil warmth, heat limit"
+   },
+   {
+    "title": "University of Maryland Extension, poor blossom and fruit set",
+    "url": "https://extension.umd.edu/resource/poor-blossom-and-fruit-set-vegetables",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-062, vegetables in containers",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-062.pdf",
+    "for": "pot size"
+   },
+   {
+    "title": "University of Maine Extension, planting chart",
+    "url": "https://extension.umaine.edu/gardening/?p=8170",
+    "for": "harvest per plant"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "University of Minnesota Extension, companion planting",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens",
+    "for": "good neighbors"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "keep apart"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, tomato plant",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tomato-plant",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "cherry-tomato",
+  "name": "Cherry tomato",
+  "scientific": "Solanum lycopersicum var. cerasiforme",
+  "kind": "vegetable",
+  "otherNames": [
+   "Tomate cherry",
+   "Grape tomato",
+   "Jitomate cherry"
+  ],
+  "blurb": "Easier than big tomatoes, with handfuls of sweet fruit for weeks.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Forgiving, but it grows tall and needs support.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "One good soak is better than a little every day."
+  },
+  "indoorWater": null,
+  "spacing": 24,
+  "rowSpacing": 36,
+  "spread": 30,
+  "height": 60,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "tender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": null,
+   "indoorsWeeks": [
+    6,
+    8
+   ],
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 95,
+  "days": [
+   55,
+   75
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   6,
+   14
+  ],
+  "pickWeeks": 6,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm weather",
+    "say": "Plant a week or more after your last frost."
+   },
+   {
+    "do": "Get them used to outdoors",
+    "say": "Set the plants outside for a couple of hours, then a little longer each day for a week or two."
+   },
+   {
+    "do": "Bury some of the stem",
+    "say": "Lay the lower stem in a shallow trench, three or four inches deep. It grows roots and makes a stronger plant."
+   },
+   {
+    "do": "Use a tall cage",
+    "say": "Most kinds keep growing until frost. Put the cage in on planting day."
+   },
+   {
+    "do": "Water at the soil",
+    "say": "Soak the ground slowly and keep the leaves dry."
+   }
+  ],
+  "care": [
+   {
+    "id": "stake",
+    "title": "Tuck stems into the cage",
+    "why": "Long stems snap or sprawl if you leave them.",
+    "fromDay": 14,
+    "every": 10,
+    "until": null
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil damp and stops weeds.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed once fruit starts to swell",
+    "why": "Feeding earlier gives you lots of leaves and late fruit.",
+    "fromDay": 40,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Full color all over",
+    "Comes off with a light tug"
+   ],
+   "how": "Pick one at a time and leave the green ones to ripen. Look again every day or two.",
+   "keep": "On the counter for 4 to 7 days."
+  },
+  "mistakes": [
+   "A cage that is too small.",
+   "Letting it dry out, then flooding it, which splits the fruit.",
+   "Planting before the soil is warm."
+  ],
+  "goodWith": [
+   {
+    "id": "basil",
+    "why": "Can mean fewer thrips, tiny bugs that feed on tomatoes."
+   },
+   {
+    "id": "marigold",
+    "why": "Can mean fewer thrips, tiny bugs that feed on tomatoes."
+   }
+  ],
+  "keepApart": [
+   {
+    "id": "potato",
+    "why": "They catch the same diseases."
+   }
+  ],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "The leaves, stems and green fruit. Ripe fruit is fine."
+  },
+  "people": "Eat only the fruit. The leaves and stems can upset your stomach.",
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "bees"
+  ],
+  "varieties": [
+   {
+    "name": "Sungold",
+    "days": 57,
+    "say": "Golden orange, and slow to split."
+   },
+   {
+    "name": "Sweet Million",
+    "days": 60,
+    "say": "Tall and strong, and slow to split."
+   },
+   {
+    "name": "Husky Red Cherry",
+    "days": 65,
+    "say": "A short plant that keeps fruiting all season."
+   },
+   {
+    "name": "Super Sweet 100",
+    "days": 70,
+    "say": "Small red fruit all summer. Can split after rain."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Nebraska Extension G1864, choosing tomatoes",
+    "url": "https://extensionpubs.unl.edu/publication/g1864/na/html/view",
+    "for": "days, varieties"
+   },
+   {
+    "title": "Clemson HGIC, crops ranked by difficulty",
+    "url": "https://hgic.clemson.edu/factsheet/vegetable-and-herb-crops-ranked-by-difficulty-for-home-gardeners/",
+    "for": "how hard it is"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "how long picking lasts"
+   },
+   {
+    "title": "Utah State University Extension, Pocket Gardener",
+    "url": "https://extension.usu.edu/fscreate/files/2023-26-staff/USU-Pocket-Gardener.pdf",
+    "for": "spacing"
+   },
+   {
+    "title": "University of Minnesota Extension, tomatoes",
+    "url": "https://extension.umn.edu/node/2141",
+    "for": "planting, stakes, feeding"
+   },
+   {
+    "title": "NC State Extension plant toolbox, tomato",
+    "url": "https://plants.ces.ncsu.edu/plants/solanum-lycopersicum/",
+    "for": "size, sun, safety for people"
+   },
+   {
+    "title": "University of Florida IFAS, cherry tomatoes",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/edibles/vegetables/cherry-tomatoes/",
+    "for": "pot size, support, picking"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "Utah State University Extension, tomatoes",
+    "url": "https://extension.usu.edu/yardandgarden/research/tomatoes-in-the-garden",
+    "for": "soil warmth, heat limit"
+   },
+   {
+    "title": "University of Maryland Extension, poor blossom and fruit set",
+    "url": "https://extension.umd.edu/resource/poor-blossom-and-fruit-set-vegetables",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "keeping"
+   },
+   {
+    "title": "University of Minnesota Extension, companion planting",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens",
+    "for": "good neighbors"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "keep apart"
+   },
+   {
+    "title": "ASPCA, tomato plant",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/tomato-plant",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "bell-pepper",
+  "name": "Bell pepper",
+  "scientific": "Capsicum annuum",
+  "kind": "vegetable",
+  "otherNames": [
+   "Sweet pepper",
+   "Pimiento",
+   "Pimentón",
+   "Morrón",
+   "Shimla mirch"
+  ],
+  "blurb": "A tidy plant that sulks in the cold and pays off in late summer.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Slow to start and needs real warmth.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Uneven water makes flowers drop."
+  },
+  "indoorWater": null,
+  "spacing": 18,
+  "rowSpacing": 30,
+  "spread": 24,
+  "height": 36,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    31
+   ],
+   "sow": null,
+   "indoorsWeeks": [
+    8,
+    10
+   ],
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 90,
+  "days": [
+   60,
+   80
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   10,
+   20
+  ],
+  "pickWeeks": 13,
+  "yield": {
+   "pounds": 1.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm nights",
+    "say": "Plant two weeks after your last frost, once nights stay above 50°F."
+   },
+   {
+    "do": "Get them used to outdoors",
+    "say": "Give them a couple of hours outside, then a bit more each day for a week or two."
+   },
+   {
+    "do": "Plant at the same depth",
+    "say": "Keep the stem at the same level as it was in the pot. Space them 18 inches apart."
+   },
+   {
+    "do": "Soak the soil",
+    "say": "Water well right after planting, and keep the leaves dry."
+   },
+   {
+    "do": "Cover the soil once it's warm",
+    "say": "Three or four inches of straw keeps it damp."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Go easy on plant food",
+    "why": "Too much gives a leafy plant and late peppers.",
+    "fromDay": 30,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "water",
+    "title": "Check the soil is damp",
+    "why": "Dry soil in hot weather makes flowers drop.",
+    "fromDay": 7,
+    "every": 3,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Full size with firm walls",
+    "Green, or wait for full color"
+   ],
+   "how": "Cut the stem with scissors. Pulling can break the branch.",
+   "keep": "In the fridge for 2 to 3 weeks."
+  },
+  "mistakes": [
+   "Planting out while nights are still cold.",
+   "Too much plant food.",
+   "Watering a little every day."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Gypsy",
+    "days": 60,
+    "say": "Yellow, and quicker than most."
+   },
+   {
+    "name": "Big Bertha",
+    "days": 72,
+    "say": "Ready in about ten weeks."
+   },
+   {
+    "name": "Yolo Wonder",
+    "days": 75,
+    "say": "Takes a bit longer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days, spacing"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "sprouting time, when to plant out"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, how long picking lasts"
+   },
+   {
+    "title": "Utah State University Extension, peppers",
+    "url": "https://extension.usu.edu/yardandgarden/research/peppers-in-the-garden",
+    "for": "soil warmth, weeks indoors, heat limit"
+   },
+   {
+    "title": "University of Minnesota Extension, peppers",
+    "url": "https://extension.umn.edu/node/2131",
+    "for": "planting, care, picking, heat limit"
+   },
+   {
+    "title": "NC State Extension plant toolbox, sweet pepper",
+    "url": "https://plants.ces.ncsu.edu/plants/capsicum-annuum-grossum-group/",
+    "for": "size"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "Clemson HGIC, planning a garden",
+    "url": "https://hgic.clemson.edu/factsheet/planning-a-garden/",
+    "for": "days"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "harvest per foot"
+   }
+  ]
+ },
+ {
+  "id": "hot-pepper",
+  "name": "Hot pepper",
+  "scientific": "Capsicum annuum",
+  "kind": "vegetable",
+  "otherNames": [
+   "Chili pepper",
+   "Chile",
+   "Jalapeño",
+   "Mirchi",
+   "Ají"
+  ],
+  "blurb": "Tough little plants that handle heat and cold better than bell peppers.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Easy once it's warm, slow before that.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Let it soak in, then wait until the top of the soil dries."
+  },
+  "indoorWater": null,
+  "spacing": 18,
+  "rowSpacing": 30,
+  "spread": 18,
+  "height": 36,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    31
+   ],
+   "sow": null,
+   "indoorsWeeks": [
+    8,
+    10
+   ],
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 90,
+  "days": [
+   70,
+   80
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   10,
+   20
+  ],
+  "pickWeeks": 13,
+  "yield": null,
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm nights",
+    "say": "Plant two weeks after your last frost, once nights stay above 50°F."
+   },
+   {
+    "do": "Get them used to outdoors",
+    "say": "Give them a couple of hours outside, then a bit more each day for a week or two."
+   },
+   {
+    "do": "Plant at the same depth",
+    "say": "Keep the stem at the same level as it was in the pot. Space them 18 inches apart."
+   },
+   {
+    "do": "Soak the soil",
+    "say": "Water well right after planting, and keep the leaves dry."
+   },
+   {
+    "do": "Cover the soil once it's warm",
+    "say": "Three or four inches of straw keeps it damp."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Go easy on plant food",
+    "why": "Too much gives a leafy plant and late peppers.",
+    "fromDay": 30,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "water",
+    "title": "Check the soil is damp",
+    "why": "Dry soil in hot weather makes flowers drop.",
+    "fromDay": 7,
+    "every": 3,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Full size and shiny",
+    "Green is fine, or wait for full color"
+   ],
+   "how": "Wear gloves and cut the stem with scissors.",
+   "keep": "In the fridge for 2 to 3 weeks."
+  },
+  "mistakes": [
+   "Planting out while nights are still cold.",
+   "Rubbing your eyes after picking.",
+   "Too much plant food."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": "The juice burns skin and eyes. Wear gloves and wash your hands well.",
+  "zones": null,
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Long Red Slim Cayenne",
+    "days": 72,
+    "say": "Long, thin and red."
+   },
+   {
+    "name": "Jalapeño",
+    "days": 75,
+    "say": "Ready when it turns a dark, blackish green."
+   },
+   {
+    "name": "Thai Hot",
+    "days": 75,
+    "say": "A hot one for a warm summer."
+   },
+   {
+    "name": "Anaheim Chili",
+    "days": 79,
+    "say": "Takes a bit longer than the others."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days, spacing"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "sprouting time, when to plant out"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, how long picking lasts"
+   },
+   {
+    "title": "Utah State University Extension, peppers",
+    "url": "https://extension.usu.edu/yardandgarden/research/peppers-in-the-garden",
+    "for": "soil warmth, weeks indoors, heat limit"
+   },
+   {
+    "title": "University of Minnesota Extension, peppers",
+    "url": "https://extension.umn.edu/node/2131",
+    "for": "planting, care, picking, heat limit"
+   },
+   {
+    "title": "NC State Extension plant toolbox, hot pepper",
+    "url": "https://plants.ces.ncsu.edu/plants/capsicum-annuum-longum-group/",
+    "for": "size"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "cucumber",
+  "name": "Cucumber",
+  "scientific": "Cucumis sativus",
+  "kind": "vegetable",
+  "otherNames": [
+   "Pepino",
+   "Kheera",
+   "Gherkin",
+   "Huang gua"
+  ],
+  "blurb": "Fast and generous, as long as it's warm and never thirsty.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Grows fast but gets sick leaves easily.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Give it more while fruit is growing. Dry spells make it bitter."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": 48,
+  "spread": 60,
+  "height": 12,
+  "seedDepth": 0.5,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "seedOutdoors",
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": [
+    7,
+    42
+   ],
+   "indoorsWeeks": [
+    3,
+    4
+   ],
+   "soilF": 70,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 90,
+  "days": [
+   50,
+   65
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   6,
+   10
+  ],
+  "pickWeeks": 4,
+  "yield": {
+   "pounds": 1.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm soil",
+    "say": "Cold soil rots the seeds. Wait until it's about 70°F."
+   },
+   {
+    "do": "Put up a support",
+    "say": "A trellis three or four feet tall saves space and grows straighter fruit."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "Push them half an inch deep, two inches apart."
+   },
+   {
+    "do": "Thin them out",
+    "say": "Snip extras so one plant stands every 12 inches."
+   },
+   {
+    "do": "Water at the soil",
+    "say": "Soak it well and keep the leaves dry."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Snip off the extra seedlings",
+    "why": "Crowded plants give less fruit.",
+    "fromDay": 14,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "trellis",
+    "title": "Guide vines up the support",
+    "why": "Fruit stays clean and easy to spot.",
+    "fromDay": 21,
+    "every": 7,
+    "until": 60
+   },
+   {
+    "id": "pick",
+    "title": "Check for ready cucumbers",
+    "why": "One big old one left on the vine slows the rest.",
+    "fromDay": 50,
+    "every": 2,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "6 to 10 inches long for slicing",
+    "2 to 6 inches for pickles",
+    "Green, with no yellow"
+   ],
+   "how": "Cut the stem when the leaves are dry. Pick often.",
+   "keep": "In the fridge for about a week."
+  },
+  "mistakes": [
+   "Planting in cold soil.",
+   "Letting fruit get big and yellow.",
+   "Wetting the leaves when you water."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "pot",
+   "fast",
+   "bees"
+  ],
+  "varieties": [
+   {
+    "name": "Bush Pickle",
+    "days": 45,
+    "say": "Quick and compact, for pickles."
+   },
+   {
+    "name": "Sweet Success",
+    "days": 55,
+    "say": "A quick one for slicing."
+   },
+   {
+    "name": "Salad Bush",
+    "days": 57,
+    "say": "A short plant for small spaces."
+   },
+   {
+    "name": "Marketmore 76",
+    "days": 58,
+    "say": "For slicing."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Clemson HGIC, planning a garden",
+    "url": "https://hgic.clemson.edu/factsheet/planning-a-garden/",
+    "for": "days, spacing"
+   },
+   {
+    "title": "Iowa State University Extension, fall vegetables",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/fall-planting-vegetables",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, picking time, planting dates"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "University of Minnesota Extension, cucumbers",
+    "url": "https://extension.umn.edu/node/3706",
+    "for": "soil warmth, planting, care"
+   },
+   {
+    "title": "Utah State University Extension, Pocket Gardener",
+    "url": "https://extension.usu.edu/fscreate/files/2023-26-staff/USU-Pocket-Gardener.pdf",
+    "for": "spacing"
+   },
+   {
+    "title": "NC State Extension plant toolbox, cucumber",
+    "url": "https://plants.ces.ncsu.edu/plants/cucumis-sativus/",
+    "for": "size"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Minnesota Extension, heat and vegetables",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/how-excessive-heat-affects-the-vegetable-garden",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, cucumber",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cucumber",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "zucchini",
+  "name": "Zucchini",
+  "scientific": "Cucurbita pepo",
+  "kind": "vegetable",
+  "otherNames": [
+   "Courgette",
+   "Summer squash",
+   "Calabacín",
+   "Calabacita"
+  ],
+  "blurb": "One or two plants can feed a family, so start small.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Easy to grow, but it's big and bugs love it.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Water the soil, not the leaves."
+  },
+  "indoorWater": null,
+  "spacing": 36,
+  "rowSpacing": 48,
+  "spread": 36,
+  "height": 36,
+  "seedDepth": 0.5,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "seedOutdoors",
+   "plant"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    7,
+    28
+   ],
+   "sow": [
+    7,
+    42
+   ],
+   "indoorsWeeks": [
+    3,
+    4
+   ],
+   "soilF": 70,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 90,
+  "days": [
+   45,
+   60
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   3,
+   12
+  ],
+  "pickWeeks": 6,
+  "yield": {
+   "pounds": 2.5,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm soil",
+    "say": "Wait until it's about 70°F, a week or more after your last frost."
+   },
+   {
+    "do": "Give it room",
+    "say": "Each plant needs about three feet on every side."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "Put three or four seeds half an inch deep in one spot."
+   },
+   {
+    "do": "Keep the best one",
+    "say": "When they're up, snip the weaker ones."
+   },
+   {
+    "do": "Water at the soil",
+    "say": "Soak it well once a week, more if it's sandy."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Snip off the extra seedlings",
+    "why": "One strong plant does better than three weak ones.",
+    "fromDay": 14,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed when it starts to spread",
+    "why": "This is when it grows fastest.",
+    "fromDay": 30,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "pick",
+    "title": "Check for ready zucchini",
+    "why": "They get huge in a few days, and big ones slow the plant.",
+    "fromDay": 45,
+    "every": 2,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "7 to 8 inches long",
+    "Shiny skin that feels tender"
+   ],
+   "how": "Cut the stem with a knife. Look every day or two.",
+   "keep": "In the fridge for about 4 days."
+  },
+  "mistakes": [
+   "Planting too many.",
+   "Letting them turn into giants.",
+   "Worrying when the first flowers fall off. Those are the male ones."
+  ],
+  "goodWith": [
+   {
+    "id": "nasturtium",
+    "why": "Can mean fewer squash bugs."
+   },
+   {
+    "id": "marigold",
+    "why": "Planted with nasturtium, can mean less bug damage."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "fast",
+   "bees"
+  ],
+  "varieties": [
+   {
+    "name": "Zucchini Elite",
+    "days": 48,
+    "say": "Green and quick."
+   },
+   {
+    "name": "Gold Rush",
+    "days": 50,
+    "say": "Bright yellow, so it's easy to spot."
+   },
+   {
+    "name": "Black Jack",
+    "days": 55,
+    "say": "A green one."
+   }
+  ],
+  "sources": [
+   {
+    "title": "K-State Research and Extension MF315, planting guide",
+    "url": "https://bookstore.ksre.ksu.edu/download/vegetable-garden-planting-guide-revised_MF315",
+    "for": "days"
+   },
+   {
+    "title": "Clemson HGIC, planning a garden",
+    "url": "https://hgic.clemson.edu/factsheet/planning-a-garden/",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "spacing, sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, picking time, planting dates"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors"
+   },
+   {
+    "title": "University of Minnesota Extension, summer squash",
+    "url": "https://extension.umn.edu/node/5586",
+    "for": "soil warmth, planting, care, keeping"
+   },
+   {
+    "title": "NC State Extension plant toolbox, squash and pumpkin",
+    "url": "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/",
+    "for": "size"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Minnesota Extension, heat and vegetables",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/how-excessive-heat-affects-the-vegetable-garden",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Colorado State University Extension, vegetables in containers",
+    "url": "https://extension.colostate.edu/resource/vegetable-gardening-in-containers",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, how much to grow",
+    "url": "https://hgic.clemson.edu/factsheet/how-much-to-grow-planning-for-year-round-garden-productivity/",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking"
+   },
+   {
+    "title": "University of Minnesota Extension, companion planting",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens",
+    "for": "good neighbors"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, zucchini",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/zucchini-squash",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "bush-beans",
+  "name": "Green beans (bush)",
+  "scientific": "Phaseolus vulgaris",
+  "kind": "vegetable",
+  "otherNames": [
+   "Snap beans",
+   "String beans",
+   "Ejotes",
+   "Judías verdes",
+   "Habichuelas tiernas"
+  ],
+  "blurb": "Push a seed in warm soil and pick beans about eight weeks later.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Quick, no support needed, and few problems.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 1.5,
+   "note": "Most important while it's flowering and filling pods."
+  },
+  "indoorWater": null,
+  "spacing": 3,
+  "rowSpacing": 24,
+  "spread": null,
+  "height": 24,
+  "seedDepth": 1,
+  "pot": {
+   "ok": true,
+   "gallons": 2
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "tender",
+   "out": null,
+   "sow": [
+    7,
+    42
+   ],
+   "indoorsWeeks": null,
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 70
+  },
+  "autumnPlanted": null,
+  "heatF": 95,
+  "days": [
+   50,
+   60
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   6,
+   14
+  ],
+  "pickWeeks": 2,
+  "yield": {
+   "pounds": 0.5,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm soil",
+    "say": "Cold, wet soil rots the seeds. Wait at least a week after your last frost."
+   },
+   {
+    "do": "Plant right in the garden",
+    "say": "Push seeds one inch deep, three inches apart."
+   },
+   {
+    "do": "Space the rows",
+    "say": "Leave about two feet between rows so you can reach in."
+   },
+   {
+    "do": "Plant some more later",
+    "say": "Plant a few more every two weeks for beans all summer."
+   }
+  ],
+  "care": [
+   {
+    "id": "weed",
+    "title": "Pull small weeds gently",
+    "why": "Bean roots sit near the surface.",
+    "fromDay": 14,
+    "every": 10,
+    "until": 45
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil damp and stops weeds.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "pick",
+    "title": "Pick every few days",
+    "why": "Old pods get stringy.",
+    "fromDay": 50,
+    "every": 3,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Pods are full length and snap cleanly",
+    "You can't see the beans bulging inside"
+   ],
+   "how": "Hold the plant with one hand and snap the pod off with the other.",
+   "keep": "In the fridge for a few days."
+  },
+  "mistakes": [
+   "Planting in cold soil.",
+   "Waiting until the pods are fat and tough.",
+   "Digging deep close to the plants."
+  ],
+  "goodWith": [],
+  "keepApart": [
+   {
+    "id": "onion",
+    "why": "Onions can hold back bean growth."
+   },
+   {
+    "id": "garlic",
+    "why": "It can hold back bean growth, like onions do."
+   }
+  ],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": "Plain beans are fine as a small treat."
+  },
+  "people": "Cook beans before eating. Raw ones can make you sick.",
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "fast",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Strike",
+    "days": 45,
+    "say": "One of the fastest."
+   },
+   {
+    "name": "Jade",
+    "days": 53,
+    "say": "Ready a little sooner than most."
+   },
+   {
+    "name": "Blue Lake",
+    "days": 58,
+    "say": "Takes a few days longer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days, spacing, depth, late planting dates"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "picking time, planting dates"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, beans",
+    "url": "https://extension.umn.edu/node/5636",
+    "for": "planting, height, care"
+   },
+   {
+    "title": "Purdue Extension HO-66-W, fall vegetables",
+    "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-66-w.html",
+    "for": "late planting"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Minnesota Extension, heat and vegetables",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/how-excessive-heat-affects-the-vegetable-garden",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "NC State Extension plant toolbox, green beans",
+    "url": "https://plants.ces.ncsu.edu/plants/phaseolus-vulgaris/common-name/green-beans/",
+    "for": "safety for people"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "keep apart"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   },
+   {
+    "title": "University of Maine Extension, planting chart",
+    "url": "https://extension.umaine.edu/gardening/?p=8170",
+    "for": "harvest per foot"
+   }
+  ]
+ },
+ {
+  "id": "peas",
+  "name": "Peas",
+  "scientific": "Pisum sativum",
+  "kind": "vegetable",
+  "otherNames": [
+   "Garden peas",
+   "Snap peas",
+   "Snow peas",
+   "Chícharos",
+   "Guisantes",
+   "Matar"
+  ],
+  "blurb": "One of the first things you can plant, and sweet straight off the vine.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Likes the cold and needs little care.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 0.5,
+   "inchesHigh": 1.0,
+   "note": "Spring rain is often enough. Give more once it flowers."
+  },
+  "indoorWater": null,
+  "spacing": 2,
+  "rowSpacing": 24,
+  "spread": null,
+  "height": 30,
+  "seedDepth": 1,
+  "pot": {
+   "ok": true,
+   "gallons": 3
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "hardy",
+   "out": null,
+   "sow": [
+    -42,
+    -14
+   ],
+   "indoorsWeeks": null,
+   "soilF": 40,
+   "survivesF": 28
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 85,
+  "days": [
+   60,
+   75
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   6,
+   15
+  ],
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 0.3,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Start early",
+    "say": "Plant as soon as you can dig, even weeks before your last frost."
+   },
+   {
+    "do": "Put up a support",
+    "say": "Tall kinds need string or netting about five feet high. Short kinds can hold each other up."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "One inch deep and two inches apart."
+   },
+   {
+    "do": "Plant again a week later",
+    "say": "A second and third round keeps peas coming."
+   },
+   {
+    "do": "Watch for late frost",
+    "say": "Once there are flowers, cover them on frosty nights."
+   }
+  ],
+  "care": [
+   {
+    "id": "trellis",
+    "title": "Help them find the support",
+    "why": "They climb on their own once they grab on.",
+    "fromDay": 21,
+    "every": 7,
+    "until": 45
+   },
+   {
+    "id": "weed",
+    "title": "Pull small weeds by hand",
+    "why": "Pea roots are shallow, so don't dig.",
+    "fromDay": 14,
+    "every": 10,
+    "until": 45
+   },
+   {
+    "id": "pick",
+    "title": "Check pods every day",
+    "why": "Peas go from sweet to starchy in a day or two.",
+    "fromDay": 60,
+    "every": 1,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Shelling peas: pods look full and still green",
+    "Snap peas: plump and juicy",
+    "Snow peas: long and flat"
+   ],
+   "how": "Hold the vine with one hand and pull the pod with the other.",
+   "keep": "Best the same day. In the fridge for about a week."
+  },
+  "mistakes": [
+   "Planting too late, so heat stops them.",
+   "Leaving pods on too long.",
+   "No support for tall kinds."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": "Plain peas are fine as a small treat."
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Patriot",
+    "days": 58,
+    "say": "The quickest of these. For shelling."
+   },
+   {
+    "name": "Lincoln",
+    "days": 67,
+    "say": "For shelling. Takes a bit longer."
+   },
+   {
+    "name": "Oregon Sugar Pod II",
+    "days": 68,
+    "say": "A flat snow pea. Eat the whole pod."
+   },
+   {
+    "name": "Sugar Snap",
+    "days": 70,
+    "say": "Plump and crunchy. Eat the whole pod."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days, spacing, depth"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "sprouting time, soil, planting dates"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "picking time, planting dates"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, how much to grow",
+    "url": "https://hgic.clemson.edu/factsheet/how-much-to-grow-planning-for-year-round-garden-productivity/",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, peas",
+    "url": "https://extension.umn.edu/node/5026",
+    "for": "planting, heat limit, height, care"
+   },
+   {
+    "title": "Purdue Extension HO-66-W, fall vegetables",
+    "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-66-w.html",
+    "for": "how hardy it is"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-062, vegetables in containers",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-062.pdf",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, containers for vegetables",
+    "url": "https://extension.umd.edu/resource/types-containers-growing-vegetables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "leaf-lettuce",
+  "name": "Leaf lettuce",
+  "scientific": "Lactuca sativa",
+  "kind": "vegetable",
+  "otherNames": [
+   "Lechuga",
+   "Loose leaf lettuce",
+   "Salad greens"
+  ],
+  "blurb": "Pick a few leaves for dinner and the plant keeps making more.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Fast and forgiving in cool weather.",
+  "sun": {
+   "least": 4,
+   "best": 6,
+   "note": "Fine with some shade."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Keep it evenly damp so the leaves stay soft."
+  },
+  "indoorWater": null,
+  "spacing": 8,
+  "rowSpacing": 18,
+  "spread": 10,
+  "height": 12,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 1
+  },
+  "ways": [
+   "seedOutdoors",
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "halfHardy",
+   "out": [
+    -28,
+    -7
+   ],
+   "sow": [
+    -28,
+    14
+   ],
+   "indoorsWeeks": [
+    4,
+    5
+   ],
+   "soilF": 35,
+   "survivesF": 28
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 40
+  },
+  "autumnPlanted": null,
+  "heatF": 75,
+  "days": [
+   40,
+   60
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   4,
+   10
+  ],
+  "pickWeeks": 3,
+  "yield": {
+   "pounds": 0.4,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Start while it's cool",
+    "say": "Plant as soon as the soil can be dug in spring."
+   },
+   {
+    "do": "Barely cover the seeds",
+    "say": "A light dusting of soil, about a quarter inch, is enough."
+   },
+   {
+    "do": "Keep the soil damp",
+    "say": "Water gently until you see green."
+   },
+   {
+    "do": "Thin them out",
+    "say": "Snip extras so plants stand about 8 inches apart. Eat what you cut."
+   },
+   {
+    "do": "Plant a little at a time",
+    "say": "A short row every week or two beats one long row."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Snip out the extras",
+    "why": "Crowded plants stay small.",
+    "fromDay": 14,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed when 4 inches tall",
+    "why": "A light feed keeps leaves coming.",
+    "fromDay": 25,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "pick",
+    "title": "Pick the outer leaves",
+    "why": "The middle keeps growing.",
+    "fromDay": 35,
+    "every": 4,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Plants are 4 to 6 inches tall",
+    "Leaves are big enough to use"
+   ],
+   "how": "Pick the outer leaves and leave the small middle ones.",
+   "keep": "Dry, in a bag in the coldest part of the fridge, up to 4 weeks."
+  },
+  "mistakes": [
+   "Planting for midsummer, when heat turns it bitter.",
+   "Burying the seeds too deep.",
+   "Waiting too long to pick."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "fast",
+   "shade"
+  ],
+  "varieties": [
+   {
+    "name": "Oakleaf",
+    "days": 45,
+    "say": "One of the quickest you can grow."
+   },
+   {
+    "name": "Red Sails",
+    "days": 45,
+    "say": "Red leaves for color in the bowl."
+   },
+   {
+    "name": "Green Ice",
+    "days": 45,
+    "say": "A quick green one."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Minnesota Extension, planting for fall",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-vegetables-in-midsummer-for-fall-harvest",
+    "for": "days"
+   },
+   {
+    "title": "Iowa State University Extension, fall vegetables",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/fall-planting-vegetables",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting dates, height, picking time"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "University of Minnesota Extension, lettuce",
+    "url": "https://extension.umn.edu/node/5896",
+    "for": "planting, heat limit, care"
+   },
+   {
+    "title": "Utah State University Extension, Pocket Gardener",
+    "url": "https://extension.usu.edu/fscreate/files/2023-26-staff/USU-Pocket-Gardener.pdf",
+    "for": "spacing"
+   },
+   {
+    "title": "NC State Extension plant toolbox, leaf lettuce",
+    "url": "https://plants.ces.ncsu.edu/plants/lactuca-sativa/common-name/leaf-lettuce/",
+    "for": "size"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Purdue Extension HO-66-W, fall vegetables",
+    "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-66-w.html",
+    "for": "late planting"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-062, vegetables in containers",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-062.pdf",
+    "for": "pot size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "spinach",
+  "name": "Spinach",
+  "scientific": "Spinacia oleracea",
+  "kind": "vegetable",
+  "otherNames": [
+   "Espinaca",
+   "Palak"
+  ],
+  "blurb": "Loves cold weather and gives sweet leaves in spring and fall.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Easy in the cold, but seeds can be slow and heat ends it.",
+  "sun": {
+   "least": 4,
+   "best": 6,
+   "note": "Fine with some shade."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Damp soil helps it last longer in spring."
+  },
+  "indoorWater": null,
+  "spacing": 4,
+  "rowSpacing": 12,
+  "spread": 8,
+  "height": 12,
+  "seedDepth": 0.5,
+  "pot": {
+   "ok": true,
+   "gallons": 1
+  },
+  "ways": [
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -42,
+    -21
+   ],
+   "sow": [
+    -42,
+    -14
+   ],
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": 35,
+   "survivesF": 20
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 45
+  },
+  "autumnPlanted": null,
+  "heatF": 75,
+  "days": [
+   40,
+   50
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   6,
+   14
+  ],
+  "pickWeeks": 6,
+  "yield": {
+   "pounds": 0.5,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Start very early",
+    "say": "Plant as soon as the soil can be dug, even weeks before your last frost."
+   },
+   {
+    "do": "Use fresh seeds",
+    "say": "Old spinach seeds often don't come up."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "Half an inch deep, in rows about a foot apart."
+   },
+   {
+    "do": "Thin them out",
+    "say": "Snip extras so plants stand about 4 inches apart."
+   },
+   {
+    "do": "Plant again in late summer",
+    "say": "The fall crop is easier because the days get shorter and cooler."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Snip out the extras",
+    "why": "Each plant needs a little room to fill out.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil cool and damp.",
+    "fromDay": 28,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "pick",
+    "title": "Pick the outer leaves",
+    "why": "The plant grows new ones.",
+    "fromDay": 40,
+    "every": 5,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Leaves are 3 to 6 inches long",
+    "Dark green"
+   ],
+   "how": "Pick the outer leaves. If a plant starts to shoot up, pick everything.",
+   "keep": "In a bag in the fridge for a week or two."
+  },
+  "mistakes": [
+   "Planting too late in spring.",
+   "Letting it dry out.",
+   "Waiting after it starts to shoot up."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "pot",
+   "fast",
+   "shade"
+  ],
+  "varieties": [
+   {
+    "name": "Skookum",
+    "days": 41,
+    "say": "Quick and good for spring."
+   },
+   {
+    "name": "Melody",
+    "days": 43,
+    "say": "Nearly as quick."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "Clemson HGIC, planning a garden",
+    "url": "https://hgic.clemson.edu/factsheet/planning-a-garden/",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, sprouting time"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting dates, height, picking time"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, spinach",
+    "url": "https://extension.umn.edu/node/5866",
+    "for": "planting, heat limit, care"
+   },
+   {
+    "title": "NC State Extension plant toolbox, spinach",
+    "url": "https://plants.ces.ncsu.edu/plants/spinacia-oleracea/",
+    "for": "size, coldest air"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Maryland Extension, planting calendar",
+    "url": "https://extension.umd.edu/resource/vegetable-planting-calendar",
+    "for": "fall planting"
+   },
+   {
+    "title": "Purdue Extension HO-66-W, fall vegetables",
+    "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-66-w.html",
+    "for": "how hardy it is"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-062, vegetables in containers",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-062.pdf",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "kale",
+  "name": "Kale",
+  "scientific": "Brassica oleracea",
+  "kind": "vegetable",
+  "otherNames": [
+   "Col rizada",
+   "Borecole",
+   "Leaf cabbage"
+  ],
+  "blurb": "Tough, long lasting, and even sweeter after a frost.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Handles cold and forgives missed care.",
+  "sun": {
+   "least": 4,
+   "best": 6,
+   "note": "Fine with some shade."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Water deeply and keep the soil from drying out."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": 24,
+  "spread": 24,
+  "height": 24,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "seedOutdoors",
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -28,
+    -14
+   ],
+   "sow": [
+    -28,
+    0
+   ],
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": 40,
+   "survivesF": 20
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 56
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   50,
+   65
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   6,
+   8
+  ],
+  "pickWeeks": 8,
+  "yield": {
+   "pounds": 0.7,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Plant while it's cool",
+    "say": "Early spring works, and late summer is even better."
+   },
+   {
+    "do": "Give them room",
+    "say": "Space plants about a foot apart."
+   },
+   {
+    "do": "Cover the seeds lightly",
+    "say": "If you use seeds, go a quarter inch deep and thin them later."
+   },
+   {
+    "do": "Keep bugs off",
+    "say": "A light fabric cover for the first weeks keeps worms away."
+   },
+   {
+    "do": "Water well",
+    "say": "About an inch a week, more in sandy soil."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed when 4 inches tall",
+    "why": "It helps the plant make lots of leaves.",
+    "fromDay": 28,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "worms",
+    "title": "Look under the leaves",
+    "why": "Green worms can eat a lot in a few days.",
+    "fromDay": 14,
+    "every": 7,
+    "until": null
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil cool and damp.",
+    "fromDay": 28,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "pick",
+    "title": "Pick the lowest leaves",
+    "why": "The top keeps growing.",
+    "fromDay": 50,
+    "every": 7,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Leaves are about the size of your hand"
+   ],
+   "how": "Pick a few of the lowest leaves from each plant and leave the top.",
+   "keep": "In a bag in the fridge for up to 2 weeks."
+  },
+  "mistakes": [
+   "Leaving old spring leaves on into hot weather, when they turn bitter.",
+   "Not checking for green worms.",
+   "Stripping a plant bare."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "shade",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Red Russian",
+    "days": 40,
+    "say": "Red stems and very good in the cold."
+   },
+   {
+    "name": "Winterbor",
+    "days": 52,
+    "say": "Holds up well to frost."
+   },
+   {
+    "name": "Vates",
+    "days": 55,
+    "say": "Stays green in cold weather."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "K-State Research and Extension MF315, planting guide",
+    "url": "https://bookstore.ksre.ksu.edu/download/vegetable-garden-planting-guide-revised_MF315",
+    "for": "days, sprouting time"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting dates, height, picking time"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, how much to grow",
+    "url": "https://hgic.clemson.edu/factsheet/how-much-to-grow-planning-for-year-round-garden-productivity/",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, kale",
+    "url": "https://extension.umn.edu/node/4786",
+    "for": "planting, spacing, care"
+   },
+   {
+    "title": "NC State Extension plant toolbox, kale",
+    "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-kale-group/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun for leafy crops"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Minnesota Extension, planting for fall",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/planting-vegetables-in-midsummer-for-fall-harvest",
+    "for": "coldest air"
+   },
+   {
+    "title": "Colorado State University Extension, vegetables in containers",
+    "url": "https://extension.colostate.edu/resource/vegetable-gardening-in-containers",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "University of Arkansas Extension FSA6069, kale",
+    "url": "https://www.uaex.uada.edu/publications/PDF/FSA-6069.pdf",
+    "for": "varieties"
+   },
+   {
+    "title": "Clemson HGIC, crops ranked by difficulty",
+    "url": "https://hgic.clemson.edu/factsheet/vegetable-and-herb-crops-ranked-by-difficulty-for-home-gardeners/",
+    "for": "how hard it is"
+   }
+  ]
+ },
+ {
+  "id": "broccoli",
+  "name": "Broccoli",
+  "scientific": "Brassica oleracea",
+  "kind": "vegetable",
+  "otherNames": [
+   "Brócoli",
+   "Brécol",
+   "Calabrese"
+  ],
+  "blurb": "One big head, then weeks of small side shoots.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Easy in cool weather, but timing and worms matter.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Dry spells give small, bitter heads."
+  },
+  "indoorWater": null,
+  "spacing": 18,
+  "rowSpacing": 30,
+  "spread": 24,
+  "height": 36,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -28,
+    -14
+   ],
+   "sow": null,
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": 40,
+   "survivesF": 26
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 70
+  },
+  "autumnPlanted": null,
+  "heatF": 86,
+  "days": [
+   60,
+   80
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   3,
+   10
+  ],
+  "pickWeeks": 6,
+  "yield": {
+   "pounds": 0.5,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Plant while it's cool",
+    "say": "Put small plants out 2 to 4 weeks before your last frost."
+   },
+   {
+    "do": "Get them used to outdoors",
+    "say": "Give them a couple of hours outside, then more each day for about a week."
+   },
+   {
+    "do": "Give them room",
+    "say": "Space plants about 18 inches apart, no deeper than they sat in the pot."
+   },
+   {
+    "do": "Keep bugs off",
+    "say": "A light fabric cover for the first weeks keeps worms away."
+   },
+   {
+    "do": "Keep it watered",
+    "say": "At least an inch a week, more in sandy soil."
+   }
+  ],
+  "care": [
+   {
+    "id": "worms",
+    "title": "Look under the leaves",
+    "why": "Green worms can eat a young plant quickly.",
+    "fromDay": 7,
+    "every": 7,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed when 4 inches tall",
+    "why": "A bigger plant makes a bigger head.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil cool and damp.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "pick",
+    "title": "Check the head often",
+    "why": "It can go from ready to flowering in days.",
+    "fromDay": 55,
+    "every": 2,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The head is 3 to 6 inches wide",
+    "The buds are still tight and green"
+   ],
+   "how": "Cut the head with about 6 inches of stem. Leave the plant, because side shoots follow.",
+   "keep": "In the fridge for up to a week."
+  },
+  "mistakes": [
+   "Planting too late, so heads form in the heat.",
+   "Waiting until the yellow flowers open.",
+   "Pulling the plant after the first head."
+  ],
+  "goodWith": [
+   {
+    "id": "thyme",
+    "why": "Can mean less damage from green cabbage worms."
+   },
+   {
+    "id": "onion",
+    "why": "Can mean less damage from green cabbage worms."
+   },
+   {
+    "id": "nasturtium",
+    "why": "Can mean less damage from green cabbage worms."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Packman",
+    "days": 55,
+    "say": "A quick one, good for spring."
+   },
+   {
+    "name": "Green Comet",
+    "days": 55,
+    "say": "Another quick one for spring."
+   },
+   {
+    "name": "Premium Crop",
+    "days": 65,
+    "say": "Takes longer, good for fall."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "days, planting dates, sprouting time, spacing"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, picking time, fall planting"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, how much to grow",
+    "url": "https://hgic.clemson.edu/factsheet/how-much-to-grow-planning-for-year-round-garden-productivity/",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, broccoli",
+    "url": "https://extension.umn.edu/node/6336",
+    "for": "planting, heat limit, care"
+   },
+   {
+    "title": "NC State Extension plant toolbox, broccoli",
+    "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cauliflower-broccoli-group/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "coldest air"
+   },
+   {
+    "title": "Colorado State University Extension, vegetables in containers",
+    "url": "https://extension.colostate.edu/resource/vegetable-gardening-in-containers",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "University of Minnesota Extension, companion planting",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens",
+    "for": "good neighbors"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "cabbage",
+  "name": "Cabbage",
+  "scientific": "Brassica oleracea",
+  "kind": "vegetable",
+  "otherNames": [
+   "Repollo",
+   "Col",
+   "Patta gobi"
+  ],
+  "blurb": "Slow and steady, with one solid head from each plant.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Simple, but it needs time, space and a watch for worms.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Keep it even. A sudden soaking can split the head."
+  },
+  "indoorWater": null,
+  "spacing": 18,
+  "rowSpacing": 24,
+  "spread": 18,
+  "height": 18,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -28,
+    -14
+   ],
+   "sow": null,
+   "indoorsWeeks": [
+    4,
+    6
+   ],
+   "soilF": 40,
+   "survivesF": 24
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 70
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   60,
+   90
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   3,
+   10
+  ],
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 2,
+   "per": "plant"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Plant while it's cool",
+    "say": "Put small plants out 2 to 4 weeks before your last frost."
+   },
+   {
+    "do": "Get them used to outdoors",
+    "say": "Give them a couple of hours outside, then more each day for about a week."
+   },
+   {
+    "do": "Give them room",
+    "say": "Space plants about 18 inches apart, no deeper than they sat in the pot."
+   },
+   {
+    "do": "Keep bugs off",
+    "say": "A light fabric cover for the first weeks keeps worms away."
+   },
+   {
+    "do": "Protect the middle",
+    "say": "The head grows from the center, so be gentle with it."
+   }
+  ],
+  "care": [
+   {
+    "id": "worms",
+    "title": "Look under the leaves",
+    "why": "Green worms eat into the head.",
+    "fromDay": 7,
+    "every": 7,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed when 4 inches tall",
+    "why": "Big outer leaves make a big head.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil cool and damp.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The head feels hard when you squeeze it"
+   ],
+   "how": "Cut it off at the base with a sharp knife, just above the loose outer leaves.",
+   "keep": "In the fridge for a month or more."
+  },
+  "mistakes": [
+   "Leaving a hard head out in the rain until it splits.",
+   "Planting too late in spring.",
+   "Not checking for green worms."
+  ],
+  "goodWith": [
+   {
+    "id": "onion",
+    "why": "Can mean fewer green cabbage worms."
+   },
+   {
+    "id": "marigold",
+    "why": "Can mean fewer green cabbage worms."
+   },
+   {
+    "id": "nasturtium",
+    "why": "Can mean fewer green cabbage worms."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [],
+  "varieties": [
+   {
+    "name": "Golden Acre",
+    "days": 58,
+    "say": "One of the quickest."
+   },
+   {
+    "name": "Ruby Ball",
+    "days": 70,
+    "say": "A red one."
+   },
+   {
+    "name": "Savoy Ace",
+    "days": 78,
+    "say": "Crinkly leaves."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "University of Minnesota Extension, cabbage",
+    "url": "https://extension.umn.edu/node/2466",
+    "for": "days, weeks indoors, spacing, care"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, sprouting time, spacing"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, fall planting"
+   },
+   {
+    "title": "Cornell Cooperative Extension, spacing and expected yield",
+    "url": "https://dlc.cce.cornell.edu/pluginfile.php/376627/mod_resource/content/1/Recommended%20Spacing%20and%20Expected%20Yield%20for%20Garden%20Vegetables%20in%20NY.pdf",
+    "for": "harvest per plant"
+   },
+   {
+    "title": "NC State Extension plant toolbox, cabbage",
+    "url": "https://plants.ces.ncsu.edu/plants/brassica-oleracea-cabbage-group/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "coldest air"
+   },
+   {
+    "title": "Colorado State University Extension, vegetables in containers",
+    "url": "https://extension.colostate.edu/resource/vegetable-gardening-in-containers",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "University of Minnesota Extension, companion planting",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens",
+    "for": "good neighbors"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "carrot",
+  "name": "Carrot",
+  "scientific": "Daucus carota",
+  "kind": "vegetable",
+  "otherNames": [
+   "Zanahoria",
+   "Gajar"
+  ],
+  "blurb": "Slow to come up, then easy. The fun is in the pulling.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Seeds are tiny and slow, and stones make crooked roots.",
+  "sun": {
+   "least": 5,
+   "best": 8,
+   "note": "5 or 6 hours is enough."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Going from dry to soaked cracks the roots."
+  },
+  "indoorWater": null,
+  "spacing": 3,
+  "rowSpacing": 12,
+  "spread": 3,
+  "height": 12,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 2
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "halfHardy",
+   "out": null,
+   "sow": [
+    -14,
+    21
+   ],
+   "indoorsWeeks": null,
+   "soilF": 40,
+   "survivesF": 28
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 84
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   60,
+   85
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   10,
+   21
+  ],
+  "pickWeeks": 3,
+  "yield": {
+   "pounds": 0.9,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Loosen the soil",
+    "say": "Dig deep and pick out stones. Hard soil makes crooked carrots."
+   },
+   {
+    "do": "Plant where they'll stay",
+    "say": "Carrots don't like being moved, so skip pots of seedlings."
+   },
+   {
+    "do": "Barely cover the seeds",
+    "say": "About a quarter inch deep."
+   },
+   {
+    "do": "Keep the top damp",
+    "say": "They can take three weeks to come up. Mist the soil so it doesn't crust."
+   },
+   {
+    "do": "Mark the row with radishes",
+    "say": "A few radish seeds come up first and show you where the row is."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Snip extras to 3 inches apart",
+    "why": "Crowded carrots stay skinny.",
+    "fromDay": 35,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "weed",
+    "title": "Pull weeds while they're small",
+    "why": "Carrots are slow and lose out to weeds.",
+    "fromDay": 21,
+    "every": 10,
+    "until": null
+   },
+   {
+    "id": "cover",
+    "title": "Cover any tops that show",
+    "why": "Sun turns the tops green.",
+    "fromDay": 50,
+    "every": 14,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The top is about three quarters of an inch wide"
+   ],
+   "how": "Water the day before, loosen the soil with a fork, then pull.",
+   "keep": "Cut off the tops and keep them cold in a bag. They last for months."
+  },
+  "mistakes": [
+   "Letting the soil dry out before they come up.",
+   "Skipping the thinning.",
+   "Growing in hard or stony soil."
+  ],
+  "goodWith": [
+   {
+    "id": "radish",
+    "why": "Comes up fast and marks the row."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": "Carrots are fine as a small treat."
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Scarlet Nantes",
+    "days": 68,
+    "say": "The quickest of these."
+   },
+   {
+    "name": "Thumbalina",
+    "days": 70,
+    "say": "Ready in about ten weeks."
+   },
+   {
+    "name": "Danvers Half Long",
+    "days": 73,
+    "say": "Takes a few days longer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Iowa State University Extension, fall vegetables",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/fall-planting-vegetables",
+    "for": "days"
+   },
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days, depth, spacing"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, sprouting time"
+   },
+   {
+    "title": "University of Maryland Extension, planting calendar",
+    "url": "https://extension.umd.edu/resource/vegetable-planting-calendar",
+    "for": "planting dates"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, picking time, fall planting"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, how much to grow",
+    "url": "https://hgic.clemson.edu/factsheet/how-much-to-grow-planning-for-year-round-garden-productivity/",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, carrots",
+    "url": "https://extension.umn.edu/node/2461",
+    "for": "planting, sprouting time, care"
+   },
+   {
+    "title": "Utah State University Extension, Pocket Gardener",
+    "url": "https://extension.usu.edu/fscreate/files/2023-26-staff/USU-Pocket-Gardener.pdf",
+    "for": "spacing"
+   },
+   {
+    "title": "NC State Extension plant toolbox, carrot",
+    "url": "https://plants.ces.ncsu.edu/plants/daucus-carota-subsp-sativus/common-name/carrots/",
+    "for": "size"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, plant list for dogs",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "radish",
+  "name": "Radish",
+  "scientific": "Raphanus sativus",
+  "kind": "vegetable",
+  "otherNames": [
+   "Rábano",
+   "Mooli"
+  ],
+  "blurb": "The fastest thing in the garden, ready in about a month.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "Up in days and hard to get wrong.",
+  "sun": {
+   "least": 5,
+   "best": 8,
+   "note": "5 or 6 hours is enough."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 0.5,
+   "inchesHigh": 1.0,
+   "note": "Even water keeps them mild and stops cracks."
+  },
+  "indoorWater": null,
+  "spacing": 2,
+  "rowSpacing": 12,
+  "spread": null,
+  "height": 6,
+  "seedDepth": 0.5,
+  "pot": {
+   "ok": true,
+   "gallons": 1
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "hardy",
+   "out": null,
+   "sow": [
+    -28,
+    14
+   ],
+   "indoorsWeeks": null,
+   "soilF": 40,
+   "survivesF": 28
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 25
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   25,
+   35
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   3,
+   10
+  ],
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 0.4,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Plant while it's cool",
+    "say": "Early spring and early fall are best."
+   },
+   {
+    "do": "Loosen the soil",
+    "say": "Break it up at least 6 inches deep."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "Half an inch deep and one inch apart."
+   },
+   {
+    "do": "Thin them out",
+    "say": "Pull extras so they stand two inches apart."
+   },
+   {
+    "do": "Plant a few each week",
+    "say": "They're all ready at once, so small rows work best."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Pull extras to 2 inches apart",
+    "why": "Crowded radishes are all leaf and no root.",
+    "fromDay": 10,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "water",
+    "title": "Keep the soil damp",
+    "why": "Dry soil makes them hot and tough.",
+    "fromDay": 3,
+    "every": 3,
+    "until": 30
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The top shows above the soil",
+    "Just under an inch wide"
+   ],
+   "how": "Pull the whole plant by the leaves.",
+   "keep": "Cut off the leaves. In the fridge for a week or two."
+  },
+  "mistakes": [
+   "Leaving them in too long, so they turn woody.",
+   "Planting for hot weather.",
+   "Skipping the thinning."
+  ],
+  "goodWith": [
+   {
+    "id": "carrot",
+    "why": "Radishes mark the row while carrots are slow to come up."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "pot",
+   "fast",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Easter Egg",
+    "days": 25,
+    "say": "The fastest of these."
+   },
+   {
+    "name": "Champion",
+    "days": 28,
+    "say": "Another very quick one."
+   },
+   {
+    "name": "Icicle",
+    "days": 30,
+    "say": "A white one."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "University of Minnesota Extension, radishes",
+    "url": "https://extension.umn.edu/node/6296",
+    "for": "planting, spacing, care"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, planting dates"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Purdue Extension HO-66-W, fall vegetables",
+    "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-66-w.html",
+    "for": "late planting, how hardy it is"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-062, vegetables in containers",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-062.pdf",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "University of Minnesota Extension, carrots",
+    "url": "https://extension.umn.edu/node/2461",
+    "for": "good neighbors"
+   },
+   {
+    "title": "Clemson HGIC, crops ranked by difficulty",
+    "url": "https://hgic.clemson.edu/factsheet/vegetable-and-herb-crops-ranked-by-difficulty-for-home-gardeners/",
+    "for": "how hard it is"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "beet",
+  "name": "Beet",
+  "scientific": "Beta vulgaris",
+  "kind": "vegetable",
+  "otherNames": [
+   "Beetroot",
+   "Remolacha",
+   "Betabel",
+   "Chukandar"
+  ],
+  "blurb": "Two crops in one: sweet roots and tasty green tops.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Easy once they're up, but they need thinning.",
+  "sun": {
+   "least": 5,
+   "best": 8,
+   "note": "5 or 6 hours is enough."
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "The first six weeks matter most."
+  },
+  "indoorWater": null,
+  "spacing": 3,
+  "rowSpacing": 12,
+  "spread": null,
+  "height": 18,
+  "seedDepth": 0.5,
+  "pot": {
+   "ok": true,
+   "gallons": 4
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "halfHardy",
+   "out": null,
+   "sow": [
+    -21,
+    14
+   ],
+   "indoorsWeeks": null,
+   "soilF": 40,
+   "survivesF": 28
+  },
+  "fall": {
+   "ok": true,
+   "lastDaysBeforeFrost": 56
+  },
+  "autumnPlanted": null,
+  "heatF": 85,
+  "days": [
+   50,
+   65
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   7,
+   14
+  ],
+  "pickWeeks": 4,
+  "yield": {
+   "pounds": 1.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Start in cool weather",
+    "say": "Plant 2 or 3 weeks before your last frost."
+   },
+   {
+    "do": "Loosen the soil",
+    "say": "Soft soil gives round roots."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "Half an inch deep, in rows about a foot apart."
+   },
+   {
+    "do": "Keep the soil damp",
+    "say": "They take a week or two to come up."
+   },
+   {
+    "do": "Thin them out",
+    "say": "Leave one plant every 3 inches. The ones you pull are good to eat."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Thin to 3 inches apart",
+    "why": "Crowded beets make leaves and no root.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "weed",
+    "title": "Pull weeds by hand",
+    "why": "Beets lose out to weeds when small.",
+    "fromDay": 21,
+    "every": 10,
+    "until": 60
+   },
+   {
+    "id": "feed",
+    "title": "Feed once, about six weeks in",
+    "why": "It helps the roots fill out.",
+    "fromDay": 50,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Roots are about 2 inches wide"
+   ],
+   "how": "Loosen the soil with a fork and pull by the leaves.",
+   "keep": "Cut off the leaves. In a bag in the fridge for about 2 weeks."
+  },
+  "mistakes": [
+   "Skipping the thinning.",
+   "Letting them get huge and tough.",
+   "Letting the soil dry out in hot weather."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Golden Beet",
+    "days": 55,
+    "say": "A yellow one, and the quickest here."
+   },
+   {
+    "name": "Cylindra",
+    "days": 60,
+    "say": "Ready in about two months."
+   },
+   {
+    "name": "Detroit Dark Red",
+    "days": 63,
+    "say": "A dark red one."
+   }
+  ],
+  "sources": [
+   {
+    "title": "K-State Research and Extension MF315, planting guide",
+    "url": "https://bookstore.ksre.ksu.edu/download/vegetable-garden-planting-guide-revised_MF315",
+    "for": "days"
+   },
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days, spacing"
+   },
+   {
+    "title": "Utah State University Extension, beets",
+    "url": "https://extension.usu.edu/yardandgarden/research/beets-in-the-garden.php",
+    "for": "planting dates, sprouting time, heat limit, care"
+   },
+   {
+    "title": "Utah State University Extension, Pocket Gardener",
+    "url": "https://extension.usu.edu/fscreate/files/2023-26-staff/USU-Pocket-Gardener.pdf",
+    "for": "spacing"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, picking time, fall planting"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, containers for vegetables",
+    "url": "https://extension.umd.edu/resource/types-containers-growing-vegetables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, plant list for dogs",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, plant list for cats",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/cats-plant-list",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "onion",
+  "name": "Onion",
+  "scientific": "Allium cepa",
+  "kind": "vegetable",
+  "otherNames": [
+   "Cebolla",
+   "Pyaz",
+   "Bulb onion"
+  ],
+  "blurb": "Push small bulbs in the soil in spring and lift big ones in summer.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Little work, but a long wait and lots of weeding.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 1.5,
+   "note": "The roots are shallow, so water often until the tops fall over."
+  },
+  "indoorWater": null,
+  "spacing": 4,
+  "rowSpacing": 12,
+  "spread": 8,
+  "height": 18,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": null
+  },
+  "ways": [
+   "plant",
+   "seedIndoors",
+   "seedOutdoors"
+  ],
+  "plantWord": "sets",
+  "frost": {
+   "type": "hardy",
+   "out": [
+    -28,
+    -14
+   ],
+   "sow": [
+    -28,
+    -14
+   ],
+   "indoorsWeeks": [
+    10,
+    12
+   ],
+   "soilF": 35,
+   "survivesF": 28
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   90,
+   120
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   7,
+   12
+  ],
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 1.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Pick the right kind",
+    "say": "In the North buy long day onions, in the South short day ones. The label will say."
+   },
+   {
+    "do": "Plant early",
+    "say": "Put them in 2 to 4 weeks before your last frost."
+   },
+   {
+    "do": "Push in the sets",
+    "say": "These are tiny onions. Set them 1 or 2 inches deep, pointed end up."
+   },
+   {
+    "do": "Space them out",
+    "say": "Leave 4 inches between onions if you want big ones."
+   },
+   {
+    "do": "Keep weeds away",
+    "say": "Onions have thin leaves and can't shade weeds out."
+   }
+  ],
+  "care": [
+   {
+    "id": "weed",
+    "title": "Pull weeds while they're small",
+    "why": "Weeds steal light and water from onions.",
+    "fromDay": 14,
+    "every": 10,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed once they're growing",
+    "why": "More leaves now means bigger onions later.",
+    "fromDay": 28,
+    "every": 21,
+    "until": 50
+   },
+   {
+    "id": "stop",
+    "title": "Stop watering when tops fall",
+    "why": "Dry soil helps the skins form.",
+    "fromDay": 95,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "More than half of the tops have fallen over"
+   ],
+   "how": "Lift them with a fork on a dry day. Let them dry somewhere warm and airy for 2 to 4 weeks.",
+   "keep": "Once dry, in a cool, dry place in a mesh bag."
+  },
+  "mistakes": [
+   "Buying a kind that doesn't suit where you live.",
+   "Letting weeds take over.",
+   "Storing them before they're fully dry."
+  ],
+  "goodWith": [
+   {
+    "id": "broccoli",
+    "why": "Can mean less damage from green cabbage worms."
+   },
+   {
+    "id": "cabbage",
+    "why": "Can mean fewer green cabbage worms."
+   }
+  ],
+  "keepApart": [
+   {
+    "id": "bush-beans",
+    "why": "Onions can hold back bean growth."
+   }
+  ],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Every part, raw or cooked. Cats are at the most risk."
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [],
+  "varieties": [
+   {
+    "name": "Walla Walla",
+    "days": 90,
+    "say": "Quicker than most."
+   },
+   {
+    "name": "Fiesta",
+    "days": 100,
+    "say": "Ready in the middle of the pack."
+   },
+   {
+    "name": "Utah Yellow Sweet Spanish",
+    "days": 110,
+    "say": "A yellow one for a longer season."
+   }
+  ],
+  "sources": [
+   {
+    "title": "K-State Research and Extension MF315, planting guide",
+    "url": "https://bookstore.ksre.ksu.edu/download/vegetable-garden-planting-guide-revised_MF315",
+    "for": "days"
+   },
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, sprouting time, set depth"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, onions",
+    "url": "https://extension.umn.edu/node/4761",
+    "for": "planting, weeks indoors, spacing, drying"
+   },
+   {
+    "title": "NC State Extension plant toolbox, onion",
+    "url": "https://plants.ces.ncsu.edu/plants/allium-cepa/common-name/onions/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "University of Minnesota Extension, companion planting",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/companion-planting-in-home-gardens",
+    "for": "good neighbors"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "keep apart"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, people foods to avoid",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, plant list for dogs",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "garlic",
+  "name": "Garlic",
+  "scientific": "Allium sativum",
+  "kind": "vegetable",
+  "otherNames": [
+   "Ajo",
+   "Lahsun",
+   "Suan"
+  ],
+  "blurb": "Plant it in fall, forget it all winter, dig it up in early summer.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Very little work, but it takes about nine months.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 1.5,
+   "note": "Start in spring. Stop about two weeks before you dig."
+  },
+  "indoorWater": null,
+  "spacing": 4,
+  "rowSpacing": 12,
+  "spread": null,
+  "height": 12,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": 3
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "cloves",
+  "frost": {
+   "type": "hardy",
+   "out": null,
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": null,
+   "survivesF": null
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": {
+   "daysBeforeFirstFrost": [
+    -14,
+    14
+   ]
+  },
+  "heatF": null,
+  "days": [
+   240,
+   270
+  ],
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 0.7,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy garlic meant for planting",
+    "say": "Garlic from the store often does poorly."
+   },
+   {
+    "do": "Split the bulb",
+    "say": "Break it into cloves a day or two before. Use the biggest and leave the skins on."
+   },
+   {
+    "do": "Plant around first frost",
+    "say": "Set cloves 2 or 3 inches deep, pointed end up, 4 inches apart."
+   },
+   {
+    "do": "Tuck them in",
+    "say": "Cover the bed with 3 or 4 inches of straw or leaves for winter."
+   },
+   {
+    "do": "Wait for spring",
+    "say": "Green tips usually show when it warms up."
+   }
+  ],
+  "care": [
+   {
+    "id": "weed",
+    "title": "Pull weeds early",
+    "why": "Garlic can't compete with them.",
+    "fromDay": 150,
+    "every": 14,
+    "until": 240
+   },
+   {
+    "id": "feed",
+    "title": "Feed when green tips show",
+    "why": "Stop by early May so the bulbs can form.",
+    "fromDay": 160,
+    "every": 21,
+    "until": 185
+   },
+   {
+    "id": "scape",
+    "title": "Snap off the curly stems",
+    "why": "Only some kinds make them. It gives bigger bulbs, and they taste great.",
+    "fromDay": 225,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The lower leaves are brown",
+    "About half the upper leaves are still green"
+   ],
+   "how": "Lift with a fork, don't pull. Dry the whole plants somewhere warm and airy for 3 or 4 weeks.",
+   "keep": "Once dry, in a cool, dry, airy place for 6 to 8 months."
+  },
+  "mistakes": [
+   "Planting in spring, which gives small bulbs.",
+   "Leaving it in the ground until the bulbs split open.",
+   "Watering right up to the end."
+  ],
+  "goodWith": [],
+  "keepApart": [
+   {
+    "id": "bush-beans",
+    "why": "It can hold back bean growth, like onions do."
+   }
+  ],
+  "pets": {
+   "dogs": "toxic",
+   "cats": "toxic",
+   "note": "Every part, raw or cooked. Cats are at the most risk."
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "pot",
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Rocambole",
+    "days": null,
+    "say": "Makes curly stems you can eat. Good for cold winters."
+   },
+   {
+    "name": "Porcelain",
+    "days": null,
+    "say": "Makes curly stems you can eat. Best planted in fall."
+   },
+   {
+    "name": "Artichoke",
+    "days": null,
+    "say": "A soft neck kind. Keeps well and braids."
+   },
+   {
+    "name": "Silverskin",
+    "days": null,
+    "say": "A soft neck kind. Keeps well and braids."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Maryland Extension, garlic",
+    "url": "https://extension.umd.edu/resource/garlic",
+    "for": "days, harvest per foot, spacing"
+   },
+   {
+    "title": "University of Nebraska Extension G2221, garlic",
+    "url": "https://extensionpubs.unl.edu/publication/g2221/2013/html/view",
+    "for": "time to harvest, spacing, kinds"
+   },
+   {
+    "title": "University of Minnesota Extension, garlic",
+    "url": "https://extension.umn.edu/node/9156",
+    "for": "planting time, care, picking, kinds"
+   },
+   {
+    "title": "Utah State University Extension, garlic",
+    "url": "https://extension.usu.edu/yardandgarden/research/garlic-in-the-garden",
+    "for": "spacing, keeping"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting time, height"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting time"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Maryland Extension, containers for vegetables",
+    "url": "https://extension.umd.edu/resource/types-containers-growing-vegetables",
+    "for": "pot size"
+   },
+   {
+    "title": "Utah State University Extension, Pocket Gardener",
+    "url": "https://extension.usu.edu/fscreate/files/2023-26-staff/USU-Pocket-Gardener.pdf",
+    "for": "spacing"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "keeping"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "keep apart"
+   },
+   {
+    "title": "ASPCA, plant list for dogs",
+    "url": "https://www.aspca.org/pet-care/animal-poison-control/dogs-plant-list",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   },
+   {
+    "title": "ASPCA, people foods to avoid",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "potato",
+  "name": "Potato",
+  "scientific": "Solanum tuberosum",
+  "kind": "vegetable",
+  "otherNames": [
+   "Papa",
+   "Patata",
+   "Aloo",
+   "Irish potato",
+   "White potato"
+  ],
+  "blurb": "Bury a piece of potato and dig up treasure in summer.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Simple, but you need to keep piling up soil.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Keep it even while potatoes form. Ease off as the leaves turn yellow."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": 30,
+  "spread": null,
+  "height": 24,
+  "seedDepth": null,
+  "pot": {
+   "ok": true,
+   "gallons": 30
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "seed potatoes",
+  "frost": {
+   "type": "halfHardy",
+   "out": [
+    -21,
+    14
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": 45,
+   "survivesF": 30
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   90,
+   120
+  ],
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 1.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy seed potatoes",
+    "say": "Store potatoes may be treated or carry disease."
+   },
+   {
+    "do": "Cut the big ones",
+    "say": "Each piece needs at least one eye, the little dent where it sprouts. Let the cuts dry for a few days."
+   },
+   {
+    "do": "Plant them",
+    "say": "Set pieces about 4 inches deep and a foot apart, cut side down."
+   },
+   {
+    "do": "Pile up soil as they grow",
+    "say": "When stems are about a foot tall, pull soil up around them."
+   },
+   {
+    "do": "Water every week",
+    "say": "Uneven water makes knobby or hollow potatoes."
+   }
+  ],
+  "care": [
+   {
+    "id": "hill",
+    "title": "Pile soil around the stems",
+    "why": "Potatoes that see light turn green and bad to eat.",
+    "fromDay": 28,
+    "every": 14,
+    "until": 60
+   },
+   {
+    "id": "feed",
+    "title": "Feed about four weeks in",
+    "why": "Potatoes are hungry plants.",
+    "fromDay": 28,
+    "every": 14,
+    "until": 45
+   },
+   {
+    "id": "beetles",
+    "title": "Look for striped beetles",
+    "why": "They can strip the leaves.",
+    "fromDay": 28,
+    "every": 7,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Small new potatoes: about 8 weeks after planting",
+    "Big ones for keeping: the plant has died back"
+   ],
+   "how": "Dig on a dry day with a fork, starting well away from the stem.",
+   "keep": "Somewhere dark, cool and airy for 2 to 4 months."
+  },
+  "mistakes": [
+   "Planting potatoes from the store.",
+   "Not piling up soil, so they turn green.",
+   "Digging before the skins toughen up."
+  ],
+  "goodWith": [],
+  "keepApart": [
+   {
+    "id": "tomato",
+    "why": "They catch the same diseases."
+   },
+   {
+    "id": "cherry-tomato",
+    "why": "They catch the same diseases."
+   },
+   {
+    "id": "eggplant",
+    "why": "The same beetles eat both."
+   }
+  ],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": "Raw potato may be a problem. Plain cooked potato is fine in small amounts."
+  },
+  "people": "Cut off green parts and sprouts, and don't eat very green potatoes. They're poisonous.",
+  "zones": null,
+  "goodFor": [],
+  "varieties": [
+   {
+    "name": "Yukon Gold",
+    "days": null,
+    "say": "Ready early. Good for almost anything."
+   },
+   {
+    "name": "Red Norland",
+    "days": null,
+    "say": "Ready early, with red skin."
+   },
+   {
+    "name": "Kennebec",
+    "days": null,
+    "say": "Takes longer to finish."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Iowa State University Extension, potatoes",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-potatoes-home-garden",
+    "for": "days, spacing, varieties"
+   },
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days, spacing, depth"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, soil"
+   },
+   {
+    "title": "Utah State University Extension, potatoes",
+    "url": "https://extension.usu.edu/yardandgarden/research/potatoes-in-the-garden.php",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, potatoes",
+    "url": "https://extension.umn.edu/node/5006",
+    "for": "planting, piling up soil, feeding, safety for people"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Cornell University, sunlight for vegetables",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2020-archive/sunlight-key-great-vegetables",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Nebraska Extension G1343, fall gardening",
+    "url": "https://extensionpubs.unl.edu/publication/g1343/2006/html/view",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, containers for vegetables",
+    "url": "https://extension.umd.edu/resource/types-containers-growing-vegetables",
+    "for": "pot size"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "digging and keeping"
+   },
+   {
+    "title": "Clemson HGIC, crops ranked by difficulty",
+    "url": "https://hgic.clemson.edu/factsheet/vegetable-and-herb-crops-ranked-by-difficulty-for-home-gardeners/",
+    "for": "keep apart"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "keep apart"
+   },
+   {
+    "title": "University of Minnesota Extension, eggplant",
+    "url": "https://extension.umn.edu/node/2451",
+    "for": "keep apart"
+   },
+   {
+    "title": "ASPCA, vegetable garden safety",
+    "url": "https://www.aspca.org/news/pets-and-produce-top-tips-vegetable-garden-safety",
+    "for": "pets"
+   }
+  ]
+ },
+ {
+  "id": "sweet-potato",
+  "name": "Sweet potato",
+  "scientific": "Ipomoea batatas",
+  "kind": "vegetable",
+  "otherNames": [
+   "Camote",
+   "Batata",
+   "Boniato",
+   "Shakarkandi",
+   "Yam"
+  ],
+  "blurb": "Loves heat, covers the ground, and hides a big harvest.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Easy in a long, hot summer.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 1.5,
+   "note": "Most important right after planting. Ease off near the end."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": 36,
+  "spread": 48,
+  "height": 12,
+  "seedDepth": null,
+  "pot": {
+   "ok": false,
+   "gallons": null
+  },
+  "ways": [
+   "plant"
+  ],
+  "plantWord": "slips",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    42
+   ],
+   "sow": null,
+   "indoorsWeeks": null,
+   "soilF": 65,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   90,
+   120
+  ],
+  "daysFrom": "plant",
+  "sproutDays": null,
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 1.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Buy slips",
+    "say": "These are little rooted stems sold in late spring."
+   },
+   {
+    "do": "Wait for real warmth",
+    "say": "Plant at least two weeks after your last frost, when the soil is 65°F."
+   },
+   {
+    "do": "Loosen the soil",
+    "say": "Heavy clay makes small, odd shapes. A low ridge of soil helps."
+   },
+   {
+    "do": "Plant deep",
+    "say": "Set slips 3 or 4 inches deep and a foot apart."
+   },
+   {
+    "do": "Water often at first",
+    "say": "They look sad for a few days, then take off."
+   }
+  ],
+  "care": [
+   {
+    "id": "water",
+    "title": "Keep new slips damp",
+    "why": "They need to grow roots.",
+    "fromDay": 1,
+    "every": 2,
+    "until": 14
+   },
+   {
+    "id": "weed",
+    "title": "Weed until vines cover the soil",
+    "why": "After that they shade weeds out.",
+    "fromDay": 14,
+    "every": 10,
+    "until": 45
+   },
+   {
+    "id": "feed",
+    "title": "Feed before the vines spread",
+    "why": "It's hard to reach the soil later.",
+    "fromDay": 30,
+    "every": null,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "About three months have passed",
+    "The biggest roots are over 3 inches wide"
+   ],
+   "how": "Dig before frost. Go gently, because the skin tears easily.",
+   "keep": "Leave them in a warm room for 2 weeks, then somewhere cool for months. Never in the fridge."
+  },
+  "mistakes": [
+   "Planting in cold soil.",
+   "Leaving them in the ground until frost.",
+   "Putting them in the fridge."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "safe",
+   "cats": "safe",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "lowCare"
+  ],
+  "varieties": [
+   {
+    "name": "Beauregard",
+    "days": 90,
+    "say": "The fastest, and it keeps well."
+   },
+   {
+    "name": "Vardaman",
+    "days": 100,
+    "say": "A short, bushy one for small gardens."
+   },
+   {
+    "name": "Jewel",
+    "days": 120,
+    "say": "Big harvests, but takes longer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Clemson HGIC, sweet potato",
+    "url": "https://hgic.clemson.edu/factsheet/sweet-potato/",
+    "for": "days, soil warmth, planting, varieties, care"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting dates, height"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "University of Maryland Extension, planting calendar",
+    "url": "https://extension.umd.edu/resource/vegetable-planting-calendar",
+    "for": "planting dates"
+   },
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "spacing"
+   },
+   {
+    "title": "NC State Extension plant toolbox, sweet potato",
+    "url": "https://plants.ces.ncsu.edu/plants/ipomoea-batatas/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "digging and keeping"
+   },
+   {
+    "title": "ASPCA, sweet potato vine",
+    "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/sweet-potato-vine",
+    "for": "pets"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pots"
+   }
+  ]
+ },
+ {
+  "id": "corn",
+  "name": "Sweet corn",
+  "scientific": "Zea mays",
+  "kind": "vegetable",
+  "otherNames": [
+   "Maize",
+   "Maíz",
+   "Elote",
+   "Choclo",
+   "Bhutta"
+  ],
+  "blurb": "Needs space and food, but nothing beats an ear picked minutes ago.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Needs a block of plants, plenty of water and food.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.5,
+   "inchesHigh": 2.5,
+   "note": "Most important when the tassels and silks show."
+  },
+  "indoorWater": null,
+  "spacing": 10,
+  "rowSpacing": 30,
+  "spread": 18,
+  "height": 72,
+  "seedDepth": 1,
+  "pot": {
+   "ok": false,
+   "gallons": null
+  },
+  "ways": [
+   "seedOutdoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "tender",
+   "out": null,
+   "sow": [
+    7,
+    42
+   ],
+   "indoorsWeeks": null,
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 95,
+  "days": [
+   65,
+   90
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   5,
+   10
+  ],
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 0.8,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm soil",
+    "say": "Plant a week or more after your last frost, when the soil is about 60°F."
+   },
+   {
+    "do": "Plant a square, not a line",
+    "say": "Use at least four short rows. Wind carries pollen between them, and that fills the ears."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "One inch deep, about 10 inches apart."
+   },
+   {
+    "do": "Grow just one kind",
+    "say": "Two kinds close together can both turn out starchy."
+   },
+   {
+    "do": "Feed and water well",
+    "say": "Corn is hungry and thirsty."
+   }
+  ],
+  "care": [
+   {
+    "id": "weed",
+    "title": "Pull weeds while it's short",
+    "why": "Corn shades them out once it's tall.",
+    "fromDay": 14,
+    "every": 10,
+    "until": 45
+   },
+   {
+    "id": "feed",
+    "title": "Feed at one foot tall",
+    "why": "It grows very fast after this.",
+    "fromDay": 30,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "water",
+    "title": "Soak it when silks show",
+    "why": "Dry soil now leaves gaps in the ears.",
+    "fromDay": 50,
+    "every": 4,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The silks are brown and dry",
+    "A kernel squirts milky juice when you press it"
+   ],
+   "how": "Hold the stalk, pull the ear down and twist.",
+   "keep": "Best the same day. In the fridge for a few days."
+  },
+  "mistakes": [
+   "Planting one long row, which leaves ears half empty.",
+   "Letting it dry out when silks show.",
+   "Picking days before you eat it."
+  ],
+  "goodWith": [
+   {
+    "id": "pumpkin",
+    "why": "The big leaves shade out weeds under the corn."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [],
+  "varieties": [
+   {
+    "name": "Earlivee",
+    "days": 63,
+    "say": "One of the fastest."
+   },
+   {
+    "name": "Sugar Buns",
+    "days": 72,
+    "say": "Sweet, and stays sweet longer after picking."
+   },
+   {
+    "name": "Incredible",
+    "days": 85,
+    "say": "Also stays sweet after picking, but takes longer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "K-State Research and Extension MF315, planting guide",
+    "url": "https://bookstore.ksre.ksu.edu/download/vegetable-garden-planting-guide-revised_MF315",
+    "for": "days"
+   },
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, sprouting time"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting dates, height, picking time"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "University of Minnesota Extension, sweet corn",
+    "url": "https://extension.umn.edu/node/6596",
+    "for": "planting, soil warmth, spacing, care, picking"
+   },
+   {
+    "title": "NC State Extension plant toolbox, corn",
+    "url": "https://plants.ces.ncsu.edu/plants/zea-mays/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "Cornell University, heat and garden vegetables",
+    "url": "https://blogs.cornell.edu/fruition/2025/07/08/heat",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pots"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "good neighbors"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "eggplant",
+  "name": "Eggplant",
+  "scientific": "Solanum melongena",
+  "kind": "vegetable",
+  "otherNames": [
+   "Berenjena",
+   "Aubergine",
+   "Brinjal",
+   "Baingan"
+  ],
+  "blurb": "A handsome plant that shines when summer is at its hottest.",
+  "life": "annual",
+  "difficulty": 2,
+  "difficultyWhy": "Hates the cold and needs a long, warm summer.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Uneven water makes the fruit bitter."
+  },
+  "indoorWater": null,
+  "spacing": 18,
+  "rowSpacing": 30,
+  "spread": 24,
+  "height": 36,
+  "seedDepth": 0.25,
+  "pot": {
+   "ok": true,
+   "gallons": 5
+  },
+  "ways": [
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    28
+   ],
+   "sow": null,
+   "indoorsWeeks": [
+    8,
+    10
+   ],
+   "soilF": null,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 90,
+  "days": [
+   60,
+   80
+  ],
+  "daysFrom": "plant",
+  "sproutDays": [
+   7,
+   14
+  ],
+  "pickWeeks": 13,
+  "yield": {
+   "pounds": 1.1,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for warm nights",
+    "say": "Plant 2 or 3 weeks after your last frost, once nights stay above 50°F."
+   },
+   {
+    "do": "Get them used to outdoors",
+    "say": "Give them a couple of hours outside, then more each day for a week or two."
+   },
+   {
+    "do": "Add a stake now",
+    "say": "Heavy fruit can tip the plant over."
+   },
+   {
+    "do": "Give them room",
+    "say": "Space them 18 inches apart, at the same depth as in the pot."
+   },
+   {
+    "do": "Water at the soil",
+    "say": "Soak it well once a week."
+   }
+  ],
+  "care": [
+   {
+    "id": "bugs",
+    "title": "Look for tiny holes in leaves",
+    "why": "Small jumping beetles love young eggplants.",
+    "fromDay": 7,
+    "every": 7,
+    "until": 60
+   },
+   {
+    "id": "mulch",
+    "title": "Cover the soil with straw",
+    "why": "Three or four inches of straw keeps the soil cool and damp.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "stake",
+    "title": "Tie it to the stake",
+    "why": "It holds up the weight of the fruit.",
+    "fromDay": 30,
+    "every": 14,
+    "until": null
+   },
+   {
+    "id": "pick",
+    "title": "Check for shiny fruit",
+    "why": "Picking keeps new ones coming.",
+    "fromDay": 60,
+    "every": 4,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Shiny skin with full color",
+    "Your thumb leaves a dent"
+   ],
+   "how": "Cut the stem with scissors. Don't pull.",
+   "keep": "In the fridge for about a week."
+  },
+  "mistakes": [
+   "Planting out too early. A chill can stop it fruiting at all.",
+   "Waiting until the skin goes dull.",
+   "Uneven watering."
+  ],
+  "goodWith": [],
+  "keepApart": [
+   {
+    "id": "potato",
+    "why": "The same beetles eat both."
+   }
+  ],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": "Eat only the fruit, and cook it. The leaves, stems and flowers are poisonous.",
+  "zones": null,
+  "goodFor": [
+   "pot"
+  ],
+  "varieties": [
+   {
+    "name": "Ichiban",
+    "days": 58,
+    "say": "One of the quickest."
+   },
+   {
+    "name": "Dusky",
+    "days": 60,
+    "say": "Ready just a few days later."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "days, planting dates, sprouting time"
+   },
+   {
+    "title": "Clemson HGIC, planning a garden",
+    "url": "https://hgic.clemson.edu/factsheet/planning-a-garden/",
+    "for": "days"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "height, how long picking lasts"
+   },
+   {
+    "title": "University of Minnesota Extension, eggplant",
+    "url": "https://extension.umn.edu/node/2451",
+    "for": "planting, spacing, care, heat"
+   },
+   {
+    "title": "NC State Extension plant toolbox, eggplant",
+    "url": "https://plants.ces.ncsu.edu/plants/solanum-melongena/",
+    "for": "size, safety for people"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pot size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, how much to grow",
+    "url": "https://hgic.clemson.edu/factsheet/how-much-to-grow-planning-for-year-round-garden-productivity/",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "keep apart"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "okra",
+  "name": "Okra",
+  "scientific": "Abelmoschus esculentus",
+  "kind": "vegetable",
+  "otherNames": [
+   "Bhindi",
+   "Quimbombó",
+   "Lady's fingers",
+   "Gumbo"
+  ],
+  "blurb": "Laughs at heat and flowers like a hibiscus.",
+  "life": "annual",
+  "difficulty": 1,
+  "difficultyWhy": "One of the easiest summer crops once it's warm.",
+  "sun": {
+   "least": 6,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": null,
+   "inchesHigh": null,
+   "note": "Soak the soil about 6 inches deep. It needs the most while pods are forming."
+  },
+  "indoorWater": null,
+  "spacing": 12,
+  "rowSpacing": 36,
+  "spread": 36,
+  "height": 54,
+  "seedDepth": 1,
+  "pot": {
+   "ok": false,
+   "gallons": null
+  },
+  "ways": [
+   "seedOutdoors",
+   "seedIndoors"
+  ],
+  "plantWord": null,
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    28
+   ],
+   "sow": [
+    14,
+    42
+   ],
+   "indoorsWeeks": [
+    6,
+    8
+   ],
+   "soilF": 65,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": null,
+  "days": [
+   55,
+   65
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   6,
+   12
+  ],
+  "pickWeeks": 12,
+  "yield": {
+   "pounds": 0.7,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Wait for hot weather",
+    "say": "Plant at least two weeks after your last frost, when the soil is 65°F."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "One inch deep and a few inches apart."
+   },
+   {
+    "do": "Thin them out",
+    "say": "When they're 3 inches tall, leave one plant every 12 inches."
+   },
+   {
+    "do": "Stand back",
+    "say": "They grow four or five feet tall."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Snip extras to 12 inches apart",
+    "why": "Crowded plants give far fewer pods.",
+    "fromDay": 21,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed about four weeks in",
+    "why": "Feeding too early gives leaves and not pods.",
+    "fromDay": 28,
+    "every": 28,
+    "until": 60
+   },
+   {
+    "id": "pick",
+    "title": "Pick every other day",
+    "why": "Pods turn tough fast, and old ones slow the plant.",
+    "fromDay": 58,
+    "every": 2,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Pods are 2 to 3 inches long",
+    "They feel tender"
+   ],
+   "how": "Wear gloves and cut the pods with scissors or a knife.",
+   "keep": "Dry, in the fridge for up to a week."
+  },
+  "mistakes": [
+   "Planting in cold soil.",
+   "Letting pods get long and woody.",
+   "Not thinning."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": "The fine hairs can make your skin itch. Wear gloves and long sleeves.",
+  "zones": null,
+  "goodFor": [
+   "beginner",
+   "lowCare",
+   "bees"
+  ],
+  "varieties": [
+   {
+    "name": "Clemson Spineless",
+    "days": null,
+    "say": "The classic. Four to five feet tall."
+   },
+   {
+    "name": "Annie Oakley II",
+    "days": null,
+    "say": "Smooth pods, about four and a half feet tall."
+   },
+   {
+    "name": "Cajun Delight",
+    "days": null,
+    "say": "Smooth pods on a four foot plant."
+   },
+   {
+    "name": "Burgundy",
+    "days": null,
+    "say": "Red pods that turn green when cooked."
+   }
+  ],
+  "sources": [
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "days"
+   },
+   {
+    "title": "Iowa State University Extension, fall vegetables",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/fall-planting-vegetables",
+    "for": "days"
+   },
+   {
+    "title": "Clemson HGIC, okra",
+    "url": "https://hgic.clemson.edu/factsheet/how-to-grow-okra-in-south-carolina-including-planting-dates-watering-fertilizing-ratooning-pest-management-and-harvesting-tips-for-healthy-pod-production/",
+    "for": "soil warmth, spacing, water, feeding, how long picking lasts"
+   },
+   {
+    "title": "Iowa State University Extension, okra",
+    "url": "https://yardandgarden.extension.iastate.edu/how-to/growing-okra-home-garden",
+    "for": "height, planting dates, weeks indoors, depth, varieties"
+   },
+   {
+    "title": "University of Illinois Extension, okra",
+    "url": "https://extension.illinois.edu/gardening/okra",
+    "for": "depth, thinning, gloves"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting dates"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, how much to grow",
+    "url": "https://hgic.clemson.edu/factsheet/how-much-to-grow-planning-for-year-round-garden-productivity/",
+    "for": "harvest per foot"
+   },
+   {
+    "title": "K-State Research and Extension MF315, planting guide",
+    "url": "https://bookstore.ksre.ksu.edu/download/vegetable-garden-planting-guide-revised_MF315",
+    "for": "sprouting time"
+   },
+   {
+    "title": "NC State Extension plant toolbox, okra",
+    "url": "https://plants.ces.ncsu.edu/plants/abelmoschus-esculentus/common-name/okra/",
+    "for": "size, bees, safety for people"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Purdue Extension HO-66-W, fall vegetables",
+    "url": "https://ag.purdue.edu/department/hla/extension/extension-publications-library/ext-pubs/ho-66-w.html",
+    "for": "frost"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   }
+  ]
+ },
+ {
+  "id": "pumpkin",
+  "name": "Pumpkin",
+  "scientific": "Cucurbita pepo",
+  "kind": "vegetable",
+  "otherNames": [
+   "Calabaza",
+   "Kaddu",
+   "Zapallo"
+  ],
+  "blurb": "A fun, sprawling vine that takes all summer and a lot of space.",
+  "life": "annual",
+  "difficulty": 3,
+  "difficultyWhy": "Needs a lot of room, water and time.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Water deeply at the soil. Ease off as pumpkins color up."
+  },
+  "indoorWater": null,
+  "spacing": 48,
+  "rowSpacing": 72,
+  "spread": 96,
+  "height": 12,
+  "seedDepth": 1,
+  "pot": {
+   "ok": false,
+   "gallons": null
+  },
+  "ways": [
+   "seedOutdoors",
+   "plant"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    28
+   ],
+   "sow": [
+    14,
+    42
+   ],
+   "indoorsWeeks": [
+    3,
+    4
+   ],
+   "soilF": 65,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 90,
+  "days": [
+   90,
+   120
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   7,
+   10
+  ],
+  "pickWeeks": 1,
+  "yield": {
+   "pounds": 1.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Count back from Halloween",
+    "say": "Most need 90 to 120 days. Check the packet and work back."
+   },
+   {
+    "do": "Wait for warm soil",
+    "say": "Plant at least two weeks after your last frost, when the soil is 65°F."
+   },
+   {
+    "do": "Give it room",
+    "say": "Allow at least 4 feet between plants and 6 feet between rows."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "About one inch deep, two or three in each spot. Keep the strongest."
+   },
+   {
+    "do": "Water at the soil",
+    "say": "Soak it every week and keep the leaves dry."
+   }
+  ],
+  "care": [
+   {
+    "id": "thin",
+    "title": "Keep the strongest seedling",
+    "why": "One strong plant does better than three weak ones.",
+    "fromDay": 14,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "feed",
+    "title": "Feed when vines start to run",
+    "why": "This is when it grows fastest.",
+    "fromDay": 30,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "weed",
+    "title": "Pull weeds by hand",
+    "why": "The roots are shallow, so don't dig.",
+    "fromDay": 14,
+    "every": 10,
+    "until": 45
+   }
+  ],
+  "ready": {
+   "signs": [
+    "Deep color all over",
+    "Your fingernail won't dent the skin"
+   ],
+   "how": "Cut it off with a few inches of stem. Bring them in before a hard freeze.",
+   "keep": "Two weeks in the sun to dry, then somewhere cool and dry for 2 months or more."
+  },
+  "mistakes": [
+   "Not leaving enough room.",
+   "Carrying it by the stem.",
+   "Worrying when the first flowers fall off. Those are the male ones."
+  ],
+  "goodWith": [
+   {
+    "id": "corn",
+    "why": "The big leaves shade out weeds under the corn."
+   }
+  ],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "bees"
+  ],
+  "varieties": [
+   {
+    "name": "Jack Be Little",
+    "days": 90,
+    "say": "Tiny ones, and the quickest here."
+   },
+   {
+    "name": "Autumn Gold",
+    "days": 98,
+    "say": "Ready about two weeks sooner than the giants."
+   },
+   {
+    "name": "Baby Bear",
+    "days": 105,
+    "say": "On the small side."
+   },
+   {
+    "name": "Atlantic Giant",
+    "days": 120,
+    "say": "The huge kind. Needs a very long summer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "K-State Research and Extension MF315, planting guide",
+    "url": "https://bookstore.ksre.ksu.edu/download/vegetable-garden-planting-guide-revised_MF315",
+    "for": "days, sprouting time, spacing"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "days, varieties"
+   },
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "planting dates, height, spacing"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Cornell Cooperative Extension Monroe County, vegetables from seed",
+    "url": "https://monroe.cce.cornell.edu/resources/starting-vegetables-from-seed",
+    "for": "weeks indoors, when to plant out"
+   },
+   {
+    "title": "University of Minnesota Extension, pumpkins",
+    "url": "https://extension.umn.edu/node/4131",
+    "for": "soil warmth, depth, care, picking"
+   },
+   {
+    "title": "NC State Extension plant toolbox, squash and pumpkin",
+    "url": "https://plants.ces.ncsu.edu/plants/cucurbita-pepo/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Minnesota Extension, heat and vegetables",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/how-excessive-heat-affects-the-vegetable-garden",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "West Virginia University Extension, companion planting",
+    "url": "https://extension.wvu.edu/lawn-gardening-pests/gardening/garden-management/companion-planting",
+    "for": "good neighbors"
+   },
+   {
+    "title": "Clemson HGIC, crops ranked by difficulty",
+    "url": "https://hgic.clemson.edu/factsheet/vegetable-and-herb-crops-ranked-by-difficulty-for-home-gardeners/",
+    "for": "how hard it is"
+   },
+   {
+    "title": "University of Missouri Extension G6201, planting guide",
+    "url": "https://extension.missouri.edu/publications/g6201/2",
+    "for": "varieties"
+   }
+  ]
+ },
+ {
+  "id": "watermelon",
+  "name": "Watermelon",
+  "scientific": "Citrullus lanatus",
+  "kind": "vegetable",
+  "otherNames": [
+   "Sandía",
+   "Tarbooz",
+   "Xigua"
+  ],
+  "blurb": "Pure summer, if you have the heat, the space and the patience.",
+  "life": "annual",
+  "difficulty": 3,
+  "difficultyWhy": "Needs a long, hot summer and lots of space.",
+  "sun": {
+   "least": 7,
+   "best": 8,
+   "note": null
+  },
+  "light": null,
+  "water": {
+   "inchesLow": 1.0,
+   "inchesHigh": 2.0,
+   "note": "Keep it steady while fruit grows. Less near the end makes it sweeter."
+  },
+  "indoorWater": null,
+  "spacing": 48,
+  "rowSpacing": 72,
+  "spread": 96,
+  "height": 12,
+  "seedDepth": 1,
+  "pot": {
+   "ok": false,
+   "gallons": null
+  },
+  "ways": [
+   "seedOutdoors",
+   "plant",
+   "seedIndoors"
+  ],
+  "plantWord": "small plant",
+  "frost": {
+   "type": "veryTender",
+   "out": [
+    14,
+    35
+   ],
+   "sow": [
+    14,
+    35
+   ],
+   "indoorsWeeks": [
+    2,
+    3
+   ],
+   "soilF": 60,
+   "survivesF": 32
+  },
+  "fall": {
+   "ok": false,
+   "lastDaysBeforeFrost": null
+  },
+  "autumnPlanted": null,
+  "heatF": 90,
+  "days": [
+   80,
+   100
+  ],
+  "daysFrom": "seed",
+  "sproutDays": [
+   3,
+   12
+  ],
+  "pickWeeks": 4,
+  "yield": {
+   "pounds": 2.0,
+   "per": "footOfRow"
+  },
+  "pricePerPound": null,
+  "how": [
+   {
+    "do": "Pick a small, quick kind",
+    "say": "If your summer is short, choose one that takes 70 to 75 days."
+   },
+   {
+    "do": "Wait for real warmth",
+    "say": "Plant at least two weeks after your last frost, when the soil is 60°F or warmer."
+   },
+   {
+    "do": "Give it room",
+    "say": "Allow 4 feet between plants and 6 feet between rows."
+   },
+   {
+    "do": "Plant the seeds",
+    "say": "About one inch deep. Handle small plants gently."
+   },
+   {
+    "do": "Leave flowers to the bees",
+    "say": "No bees means small or odd shaped melons."
+   }
+  ],
+  "care": [
+   {
+    "id": "feed",
+    "title": "Feed before vines start to run",
+    "why": "Early food builds a strong vine.",
+    "fromDay": 25,
+    "every": null,
+    "until": null
+   },
+   {
+    "id": "weed",
+    "title": "Pull weeds before vines spread",
+    "why": "It's hard to reach in later.",
+    "fromDay": 14,
+    "every": 10,
+    "until": 45
+   },
+   {
+    "id": "water",
+    "title": "Soak it while fruit is growing",
+    "why": "Dry spells can rot the end of the fruit.",
+    "fromDay": 50,
+    "every": 4,
+    "until": null
+   }
+  ],
+  "ready": {
+   "signs": [
+    "The curly bit nearest the fruit is brown",
+    "The spot on the ground is creamy yellow",
+    "The skin looks dull"
+   ],
+   "how": "Check for all three signs first, then cut the stem with a knife.",
+   "keep": "On the counter for about a week, or in the fridge for 2 to 3 weeks."
+  },
+  "mistakes": [
+   "Picking too soon.",
+   "Not leaving enough room.",
+   "Planting in cold soil."
+  ],
+  "goodWith": [],
+  "keepApart": [],
+  "pets": {
+   "dogs": "unknown",
+   "cats": "unknown",
+   "note": null
+  },
+  "people": null,
+  "zones": null,
+  "goodFor": [
+   "bees"
+  ],
+  "varieties": [
+   {
+    "name": "Yellow Baby",
+    "days": 70,
+    "say": "One of the quickest."
+   },
+   {
+    "name": "Mickylee",
+    "days": 75,
+    "say": "A quick one for shorter summers."
+   },
+   {
+    "name": "Crimson Sweet",
+    "days": 90,
+    "say": "Has seeds, and needs a long summer."
+   }
+  ],
+  "sources": [
+   {
+    "title": "Texas A&M AgriLife Extension EHT-077, gardening guide",
+    "url": "https://aggie-horticulture.tamu.edu/vegetable/files/2013/09/EHT-077.pdf",
+    "for": "days, height, planting dates, how long picking lasts"
+   },
+   {
+    "title": "Clemson HGIC, planning a garden",
+    "url": "https://hgic.clemson.edu/factsheet/planning-a-garden/",
+    "for": "days"
+   },
+   {
+    "title": "Colorado State University Extension, vegetable planting guide",
+    "url": "https://extension.colostate.edu/resource/vegetable-planting-guide/",
+    "for": "planting dates, weeks indoors, sprouting time, spacing"
+   },
+   {
+    "title": "Cornell University, starting plants indoors",
+    "url": "https://cals.cornell.edu/school-integrative-plant-science/school-sections/horticulture-section/outreach-and-extension/pandemic-vegetable-gardening/pandemic-vegetable-gardening-2021-archive/starting-plants-indoors",
+    "for": "when to plant out"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-331, planting guide",
+    "url": "https://www.pubs.ext.vt.edu/426/426-331/426-331",
+    "for": "planting dates, harvest per foot"
+   },
+   {
+    "title": "Clemson HGIC, watermelons",
+    "url": "https://hgic.clemson.edu/factsheet/Watermelons/",
+    "for": "soil warmth, depth, spacing, care, picking"
+   },
+   {
+    "title": "NC State Extension plant toolbox, watermelon",
+    "url": "https://plants.ces.ncsu.edu/plants/citrullus-lanatus/",
+    "for": "size"
+   },
+   {
+    "title": "Virginia Cooperative Extension 426-312, site selection",
+    "url": "https://pubs.ext.vt.edu/426/426-312.html",
+    "for": "sun"
+   },
+   {
+    "title": "Utah State University Extension, water for vegetables",
+    "url": "https://extension.usu.edu/yardandgarden/research/water-recommendations-for-vegetables.php",
+    "for": "water"
+   },
+   {
+    "title": "University of Minnesota Extension, heat and vegetables",
+    "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/how-excessive-heat-affects-the-vegetable-garden",
+    "for": "heat limit"
+   },
+   {
+    "title": "South Dakota State University Extension, frost tolerance",
+    "url": "https://extension.sdstate.edu/fall-frost-tolerance-common-vegetables",
+    "for": "frost"
+   },
+   {
+    "title": "Clemson HGIC, harvesting vegetables",
+    "url": "https://hgic.clemson.edu/factsheet/harvesting-vegetables/",
+    "for": "picking and keeping"
+   },
+   {
+    "title": "University of Maryland Extension, vegetables in containers",
+    "url": "https://extension.umd.edu/resource/growing-vegetables-containers-and-salad-tables",
+    "for": "pots"
+   },
+   {
+    "title": "Utah State University Extension, vegetable varieties",
+    "url": "https://extension.usu.edu/yardandgarden/research/home-vegetable-garden-variety-recommendations-for-utah",
+    "for": "varieties"
+   }
+  ]
+ }
+]

@@ -1,0 +1,703 @@
+[
+ {
+  "place": "Central Missouri",
+  "station": "USW00003963",
+  "source": {
+   "title": "University of Missouri Extension G6201, Vegetable Planting Calendar, Table 2, central (reviewed April 2024)",
+   "url": "https://extension.missouri.edu/publications/g6201/3"
+  },
+  "note": "Plants are marked in the source for tomato, pepper, eggplant, broccoli, cabbage, sweet potato and onion. The rest is the usual way for the crop.",
+  "crops": {
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-30",
+     "season": "spring"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-30",
+     "season": "spring"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-05",
+     "to": "05-30",
+     "season": "spring"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-10",
+     "to": "05-30",
+     "season": "spring"
+    }
+   ],
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-15",
+     "to": "05-20",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-25",
+     "to": "08-10",
+     "season": "fall"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "04-10",
+     "season": "spring"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "05-10",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20",
+     "season": "fall"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "04-20",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20",
+     "season": "fall"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "04-05",
+     "season": "spring"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "04-10",
+     "season": "spring"
+    },
+    {
+     "way": "plant",
+     "from": "07-25",
+     "to": "08-05",
+     "season": "fall"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "04-20",
+     "season": "spring"
+    },
+    {
+     "way": "plant",
+     "from": "07-20",
+     "to": "08-05",
+     "season": "fall"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "04-05",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-25",
+     "to": "07-30",
+     "season": "fall"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "05-01",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-25",
+     "season": "fall"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "04-15",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-10",
+     "season": "fall"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "04-15",
+     "season": "spring"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "04-10",
+     "season": "spring"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-25",
+     "to": "08-01",
+     "season": "spring"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-25",
+     "season": "spring"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-25",
+     "season": "spring"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-15",
+     "to": "05-25",
+     "season": "spring"
+    }
+   ]
+  }
+ },
+ {
+  "place": "Minnesota",
+  "station": "USW00014922",
+  "source": {
+   "title": "University of Minnesota Extension, Planting the vegetable garden (reviewed 2026)",
+   "url": "https://extension.umn.edu/planting-and-growing-guides/planting-vegetable-garden"
+  },
+  "note": "The page gives words, not dates. Early, mid and late are read as days 1 to 10, 11 to 20 and 21 to the end. It gives one set for the whole state and does not name the Twin Cities. The source lists one date per crop and does not say seed or plant; the way is the usual one for the crop.",
+  "crops": {
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "05-11",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "05-11",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-11",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-11",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-11",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-11",
+     "to": "07-10",
+     "season": "spring"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-11",
+     "to": "06-20",
+     "season": "spring"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "05-10",
+     "season": "spring"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "06-20",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-10",
+     "season": "fall"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "04-20",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-10",
+     "season": "fall"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "05-20",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-10",
+     "season": "fall"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "07-10",
+     "season": "spring"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "06-20",
+     "season": "spring"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "04-11",
+     "to": "04-20",
+     "season": "spring"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-20",
+     "season": "spring"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "04-11",
+     "to": "04-20",
+     "season": "spring"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "04-11",
+     "to": "05-20",
+     "season": "spring"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-11",
+     "to": "04-20",
+     "season": "spring"
+    }
+   ]
+  }
+ },
+ {
+  "place": "Utah's Wasatch Front",
+  "station": "USW00024127",
+  "source": {
+   "title": "Utah State University Extension, Suggested Vegetable Planting Dates for the Wasatch Front (January 2018)",
+   "url": "https://extension.usu.edu/yardandgarden/research/wasatch-front-planting-dates"
+  },
+  "note": "The page uses an average last frost of April 26 at Salt Lake City airport, later than the 1991 to 2020 normal. The source lists one date per crop and does not say seed or plant; the way is the usual one for the crop.",
+  "crops": {
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-15",
+     "season": "spring"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-15",
+     "season": "spring"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "07-15",
+     "season": "fall"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-15",
+     "season": "spring"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-10",
+     "season": "fall"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-15",
+     "season": "spring"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-15",
+     "season": "spring"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-15",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "08-15",
+     "season": "fall"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "05-01",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "08-01",
+     "season": "fall"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "05-01",
+     "season": "spring"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "06-01",
+     "to": "08-01",
+     "season": "fall"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "05-01",
+     "season": "spring"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "05-01",
+     "season": "spring"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "05-01",
+     "season": "spring"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "08-15",
+     "season": "fall"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-05",
+     "to": "06-01",
+     "season": "spring"
+    }
+   ],
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-05",
+     "to": "06-01",
+     "season": "spring"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-05",
+     "to": "06-01",
+     "season": "spring"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-05",
+     "to": "06-01",
+     "season": "spring"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "05-20",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "05-20",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "05-20",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "05-20",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "05-20",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-20",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-20",
+     "to": "06-10",
+     "season": "spring"
+    }
+   ]
+  }
+ }
+]

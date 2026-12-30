@@ -1,0 +1,2220 @@
+[
+ {
+  "id": "fl-north",
+  "name": "North Florida",
+  "source": {
+   "title": "UF/IFAS Florida Vegetable Gardening Guide, SP 103 / VH021 (June 2025)",
+   "url": "https://ask.ifas.ufl.edu/publication/VH021"
+  },
+  "where": {
+   "states": [
+    "FL"
+   ],
+   "latMin": 29.2,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": null,
+   "note": "All of Florida north of State Road 40 (Ormond Beach, Ocala, Yankeetown). The latitude is the road rounded."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "03-11",
+     "to": "07-31"
+    }
+   ],
+   "kale": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "03-31"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-21",
+     "to": "07-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "12-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "12-31"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "03-21",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "08-31"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "03-21",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "08-31"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "03-11",
+     "to": "06-30"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "07-10"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-30"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-21",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-30"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "03-21",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "03-21",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-21",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "08-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "fl-central",
+  "name": "Central Florida",
+  "source": {
+   "title": "UF/IFAS Florida Vegetable Gardening Guide, SP 103 / VH021 (June 2025)",
+   "url": "https://ask.ifas.ufl.edu/publication/VH021"
+  },
+  "where": {
+   "states": [
+    "FL"
+   ],
+   "latMin": 27.3,
+   "latMax": 29.2,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": null,
+   "note": "Between State Roads 40 and 70 (Orlando, Tampa, Melbourne). The latitudes are the roads rounded."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "03-31"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "04-30"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "kale": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "08-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "02-28"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-31"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-31"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "02-28"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "06-30"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "07-11",
+     "to": "07-20"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "09-25",
+     "to": "10-25"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "fl-south",
+  "name": "South Florida",
+  "source": {
+   "title": "UF/IFAS Florida Vegetable Gardening Guide, SP 103 / VH021 (June 2025)",
+   "url": "https://ask.ifas.ufl.edu/publication/VH021"
+  },
+  "where": {
+   "states": [
+    "FL"
+   ],
+   "latMin": null,
+   "latMax": 27.3,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": null,
+   "note": "All of Florida south of State Road 70 (Fort Myers, West Palm Beach, Miami, the Keys). The latitude is the road rounded."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "04-30"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "01-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "01-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "01-31"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "02-28"
+    }
+   ],
+   "kale": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "01-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "01-31"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "10-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "02-28"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "02-28"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "02-28"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "09-30"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-10"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "02-28"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "03-31"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "02-28"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "02-28"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "03-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "az-low-desert",
+  "name": "Low desert Arizona",
+  "source": {
+   "title": "University of Arizona Cooperative Extension AZ1005, Vegetable Planting Calendar for Maricopa County (September 2018)",
+   "url": "https://www.extension.arizona.edu/publication/vegetable-planting-calendar-maricopa-county"
+  },
+  "where": {
+   "states": [
+    "AZ"
+   ],
+   "latMin": null,
+   "latMax": 34.1,
+   "lonMin": null,
+   "lonMax": -111.0,
+   "elevationMaxFt": 2000,
+   "counties": [
+    "Maricopa",
+    "Yuma",
+    "La Paz",
+    "Pinal"
+   ],
+   "note": "The source covers Maricopa County. Yuma, La Paz and western Pinal counties are added because they are the same low desert; the 2,000 ft limit is ours. Tucson is higher and colder and is left out."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "04-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-15",
+     "to": "09-01"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "03-01"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "01-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "01-01"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "01-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "01-01"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "04-15"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-15",
+     "to": "08-15"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "04-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "09-15"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-15"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-15"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "12-15"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "02-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "02-01"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "04-15"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "02-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "12-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "02-15"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "02-15",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-15"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "02-15",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-15"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-01"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "06-15"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "08-01"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "04-15"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-15"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "09-01"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "07-15"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "02-15",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "08-01"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "02-15",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "08-01"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "03-15"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "05-15"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ca-north-coast",
+  "name": "Northern California coast",
+  "source": {
+   "title": "UC Master Gardener Program, Time of Planting (California Master Gardener Handbook, Table 13.2)",
+   "url": "https://ucanr.edu/program/uc-master-gardener-program/time-planting"
+  },
+  "where": {
+   "states": [
+    "CA"
+   ],
+   "latMin": 35.8,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": -121.6,
+   "elevationMaxFt": 1000,
+   "counties": [
+    "Monterey",
+    "Santa Cruz",
+    "San Benito",
+    "Santa Clara",
+    "San Mateo",
+    "San Francisco",
+    "Alameda",
+    "Contra Costa",
+    "Marin",
+    "Sonoma",
+    "Napa",
+    "Mendocino",
+    "Humboldt",
+    "Del Norte"
+   ],
+   "note": "The source says Monterey County and counties north of it. The county list is ours. Check the county first. The box is a rough fallback."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "07-31"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "08-31"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "09-30"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "09-30"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "08-31"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "07-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-30"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "08-31"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "03-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "05-31"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-10"
+    },
+    {
+     "way": "plant",
+     "from": "04-21",
+     "to": "05-31"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "02-28"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "07-31"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "06-30"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ca-south-coast",
+  "name": "Southern California coast",
+  "source": {
+   "title": "UC Master Gardener Program, Time of Planting (California Master Gardener Handbook, Table 13.2)",
+   "url": "https://ucanr.edu/program/uc-master-gardener-program/time-planting"
+  },
+  "where": {
+   "states": [
+    "CA"
+   ],
+   "latMin": null,
+   "latMax": 35.8,
+   "lonMin": null,
+   "lonMax": -116.7,
+   "elevationMaxFt": 1500,
+   "counties": [
+    "San Luis Obispo",
+    "Santa Barbara",
+    "Ventura",
+    "Los Angeles",
+    "Orange",
+    "San Diego",
+    "Riverside",
+    "San Bernardino"
+   ],
+   "note": "The source says San Luis Obispo County and counties south of it. The county list is ours. San Bernardino and Riverside count only west of the mountains. Check the county first. The box is a rough fallback."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "08-31"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "09-30"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "07-31"
+    },
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "02-28"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "02-28"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "09-30"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "07-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "10-31"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "04-30"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "10-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "05-31"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "08-31"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "06-30"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "03-31"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "07-15"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "07-15"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ca-valleys",
+  "name": "California interior valleys",
+  "source": {
+   "title": "UC Master Gardener Program, Time of Planting (California Master Gardener Handbook, Table 13.2)",
+   "url": "https://ucanr.edu/program/uc-master-gardener-program/time-planting"
+  },
+  "where": {
+   "states": [
+    "CA"
+   ],
+   "latMin": 35.8,
+   "latMax": null,
+   "lonMin": -121.6,
+   "lonMax": -118.8,
+   "elevationMaxFt": 1000,
+   "counties": [
+    "Shasta",
+    "Tehama",
+    "Glenn",
+    "Butte",
+    "Colusa",
+    "Sutter",
+    "Yuba",
+    "Yolo",
+    "Solano",
+    "Sacramento",
+    "San Joaquin",
+    "Stanislaus",
+    "Merced",
+    "Madera",
+    "Fresno",
+    "Kings",
+    "Tulare",
+    "Kern"
+   ],
+   "note": "The source says Sacramento, San Joaquin and similar valleys. The county list is ours. Bakersfield, Chico and Redding are only caught by the county, not the box. Check the county first. The box is a rough fallback."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "08-31"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-31"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-31"
+    },
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-28"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-30"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "08-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "07-31"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "03-31"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "05-31"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "03-31"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "01-31"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "07-31"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ca-desert",
+  "name": "California low desert",
+  "source": {
+   "title": "UC Master Gardener Program, Time of Planting (California Master Gardener Handbook, Table 13.2)",
+   "url": "https://ucanr.edu/program/uc-master-gardener-program/time-planting"
+  },
+  "where": {
+   "states": [
+    "CA"
+   ],
+   "latMin": null,
+   "latMax": 34.1,
+   "lonMin": -116.7,
+   "lonMax": null,
+   "elevationMaxFt": 1000,
+   "counties": [
+    "Imperial"
+   ],
+   "note": "The source says Imperial and Coachella Valleys. In Riverside County this applies only east of longitude -116.7 (Palm Springs, Indio). Check the county first. The box is a rough fallback."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "01-31"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "12-31"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "03-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-30"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "12-31"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-30"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "10-31"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "06-30"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "02-28"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "06-30"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "03-31"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "03-31"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "tx-south",
+  "name": "South Texas",
+  "source": {
+   "title": "Texas A&M AgriLife Extension, RGV Homeowner Vegetable Guide (revised March 2022)",
+   "url": "https://agrilifeextension.tamu.edu/wp-content/uploads/2025/08/RGV-Homeowner-Vegetable-Guide-2022.pdf"
+  },
+  "otherSources": [
+   {
+    "title": "Texas A&M AgriLife Extension, Cameron County, Vegetable Planting Guide for the Lower Rio Grande Valley (no date)",
+    "url": "https://cameron.agrilife.org/files/2012/01/Vegetable-Planting-Guide.pdf",
+    "crops": [
+     "cucumber",
+     "eggplant",
+     "okra",
+     "leaf-lettuce",
+     "radish",
+     "parsley",
+     "peas"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "TX"
+   ],
+   "latMin": null,
+   "latMax": 26.8,
+   "lonMin": -99.2,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": [
+    "Cameron",
+    "Hidalgo",
+    "Willacy",
+    "Starr"
+   ],
+   "note": "The source says Lower Rio Grande Valley. The county list is ours. Kale, broccoli and cabbage are for young plants going out; the guide says to start their seed in trays from early September."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-21",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-21",
+     "to": "09-20"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "02-21",
+     "to": "03-20"
+    },
+    {
+     "way": "plant",
+     "from": "09-11",
+     "to": "09-30"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "02-21",
+     "to": "03-20"
+    },
+    {
+     "way": "plant",
+     "from": "09-11",
+     "to": "09-30"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "12-11",
+     "to": "01-31"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "02-11",
+     "to": "03-10"
+    },
+    {
+     "way": "plant",
+     "from": "09-11",
+     "to": "10-20"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "02-11",
+     "to": "03-10"
+    },
+    {
+     "way": "plant",
+     "from": "09-11",
+     "to": "10-20"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-21",
+     "to": "03-31"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-21",
+     "to": "04-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-21",
+     "to": "09-20"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "09-20"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-10"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-10"
+    }
+   ],
+   "kale": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-10"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-11",
+     "to": "01-20"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-11",
+     "to": "12-31"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-11",
+     "to": "12-20"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "02-10"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "12-20"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "10-11",
+     "to": "12-20"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-11",
+     "to": "12-20"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "03-21",
+     "to": "04-30"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-14",
+     "to": "04-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "09-15"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "02-14",
+     "to": "03-20"
+    },
+    {
+     "way": "plant",
+     "from": "06-15",
+     "to": "08-15"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-14",
+     "to": "03-20"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "02-14"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-14"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "02-14"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ]
+  }
+ }
+]
