@@ -114,7 +114,7 @@ struct Lanes: View {
             }.dynamicTypeSize(...DynamicTypeSize.xLarge)
         }
     }
-    private func marks(_ to: Day) -> [Day] { (0..<months + 1).map { i in let q = from.month - 1 + i; return Day(from.year + q / 12, q % 12 + 1, 1) }.filter { $0 >= from && $0 < to - 8 } }
+    private func marks(_ to: Day) -> [Day] { (0..<months + 1).filter { months < 9 || $0 % 2 == 0 }.map { i in let q = from.month - 1 + i; return Day(from.year + q / 12, q % 12 + 1, 1) }.filter { $0 >= from && $0 < to - 8 } }
 }
 
 /// A row of circles for each crop. The bigger the circle, the bigger the week.

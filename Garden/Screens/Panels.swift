@@ -254,7 +254,7 @@ struct SeedPanel: View {
                 PhotoView(s.photo.map { Picture($0) } ?? .asset(p.id)).frame(height: 200).clipShape(.rect(cornerRadius: 24, style: .continuous))
                 Headline([s.name, s.variety].compactMap { $0 }.joined(separator: ", "), [s.company, "packed for \(String(s.year))"].compactMap { $0 }.joined(separator: ", "))
                 if let c = m.climate { let t = p.timing(c, on: m.today, ways: [.seedOutdoors, .seedIndoors]); Part("Planting time: \(t.say(m.today).text.small)") { PlantYear(plant: p, climate: c, year: m.today.year, today: m.today) } }
-                Part("How much is left?") { HStack(spacing: 8) { ForEach(["Full", "Half", "A few", "Empty"], id: \.self) { a in Pill(text: a, on: s.amount == a) { edit { $0.amount = a } } } } }
+                Part("How much is left?") { Flow { ForEach(["Full", "Half", "A few", "Empty"], id: \.self) { a in Pill(text: a, on: s.amount == a) { edit { $0.amount = a } } } } }
                 Part(s.sown == nil ? "Not sure they still work?" : "\(Int((Double(s.came ?? 0) / Double(max(1, s.sown!)) * 100).rounded()))% came up last time", note: s.sown == nil ? "Fold ten seeds in a damp paper towel, keep it warm in a bag, and count what sprouts." : "\(s.came ?? 0) of \(s.sown!) seeds.") {
                     if testing { VStack(spacing: 14) { Count("Tried", $sown, 1...100, "seeds"); Count("Came up", $came, 0...sown, "seeds"); Button("Save") { edit { $0.sown = Int(sown); $0.came = Int(min(came, sown)) }; testing = false }.buttonStyle(SoftButton()) } } else { Button("I’ve counted") { withAnimation { testing = true } }.buttonStyle(TextButton()).accessibilityIdentifier("counted") }
                 }

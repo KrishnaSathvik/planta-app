@@ -191,7 +191,7 @@ struct PotsPicture: View {
                         }
                     }.frame(width: d, height: d)
                 }.aspectRatio(1, contentMode: .fit)
-                if tags { Text(p?.plant?.short ?? "Empty").font(.med(13, .footnote)).foregroundStyle(p == nil ? Ink.sub : Ink.main).lineLimit(1).minimumScaleFactor(0.8) }
+                if tags { Text(p?.plant?.short ?? "Empty").font(.med(13, .footnote)).foregroundStyle(p == nil ? Ink.sub : Ink.main).lineLimit(1).minimumScaleFactor(0.7).dynamicTypeSize(...DynamicTypeSize.xxLarge) }
             }
         }.buttonStyle(Press()).disabled(tap == nil).accessibilityLabel(p?.plant?.name ?? "Empty pot")
     }
