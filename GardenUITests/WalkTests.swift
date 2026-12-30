@@ -64,7 +64,7 @@ final class WalkTests: FlowCase {
         example(); tab("Help"); shot("help"); tap("help-wrong"); tap("which-tomato"); tap("next"); tap("sign-spots"); tap("sign-yellow"); shot("signs"); tap("next"); tap("where-lowLeaves"); tap("next"); see("Leaf spot"); shot("result"); tap("watch"); see("Watching"); shot("watching")
         tap("checkNow"); tap("feel-better"); tap("saveCheck"); see("getting better")
     }
-    func testAsk() { example(); tab("Help"); tap("ask-Should I water today?"); see("rain is coming"); shot("answer"); let f = app.textViews["askField"].exists ? app.textViews["askField"] : app.textFields["askField"]; f.tap(); f.typeText("Can I grow mangoes on the moon"); tap("send"); see("checked answer", 25); shot("answer-unknown") }
+    func testAsk() { example(); tab("Help"); see("People often ask"); app.swipeUp(velocity: .slow); tap("ask-Should I water today?"); see("rain is coming"); shot("answer"); let f = app.textViews["askField"].exists ? app.textViews["askField"] : app.textFields["askField"]; f.tap(); f.typeText("Can I grow mangoes on the moon"); tap("send"); see("checked answer", 25); shot("answer-unknown") }
     func testSeason() {
         example(); tab("Season"); shot("season"); tap("timeline"); see("plantings"); back(); tap("plan"); tap("like-basil"); tap("next"); shot("plan"); tap("usePlan"); see("Your plan is set")
         for (i, s) in [("shopping", "to get"), ("year", "so far"), ("trip", "nights"), ("soil", "cubic feet"), ("winter", "seeds")] { top(); tap(i); see(s); back() }
