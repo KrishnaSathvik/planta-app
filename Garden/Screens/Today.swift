@@ -167,7 +167,7 @@ private struct YourPlants: View {
             }
         }
     }
-    private func rank(_ p: Planting) -> Int { let s = m.standing(p); return s.text.hasPrefix("Keep") ? 0 : s.text.hasPrefix("Ready") ? 1 : s.text.hasSuffix("soil today") ? 2 : p.growth(on: m.today, m.climate(p)).harvest.map { 3 + abs($0.from - m.today) } ?? 999 }
+    private func rank(_ p: Planting) -> Int { let s = m.standing(p); return s.text.hasPrefix("Keep") ? 0 : s.text.hasPrefix("Ready") ? 1 : s.text.hasSuffix("soil today") ? 2 : p.growth(on: m.today, m.climate(for: p)).harvest.map { 3 + abs($0.from - m.today) } ?? 999 }
 }
 
 /// For someone with only indoor plants: a way outside when they want one, and nothing about frost until then.

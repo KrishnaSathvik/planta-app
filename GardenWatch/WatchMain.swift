@@ -28,7 +28,7 @@ struct WatchRoot: View {
     @State private var page = ProcessInfo.processInfo.arguments.firstIndex(of: "-page").flatMap { Int(ProcessInfo.processInfo.arguments[$0 + 1]) } ?? 0
     var body: some View {
         if let g = link.glance {
-            TabView(selection: $page) { Jobs_(glance: g).tag(0); Water_(glance: g).tag(1); Year_(glance: g).tag(2) }.tabViewStyle(.verticalPage)
+            TabView(selection: $page) { Jobs_(glance: g).tag(0); Water_(glance: g).tag(1); if g.inside != true { Year_(glance: g).tag(2) } }.tabViewStyle(.verticalPage)
         } else {
             VStack(spacing: 10) { Image(systemName: "leaf.fill").font(.system(size: 34)).foregroundStyle(Ink.green); Text("Set up your garden on your iPhone first").font(.headline).multilineTextAlignment(.center) }.padding()
         }
@@ -63,7 +63,7 @@ struct Water_: View {
             GeometryReader { g in ZStack(alignment: .bottom) { Ink.soft; Ink.blue.frame(height: g.size.height * had / top) }.clipShape(.rect(topLeadingRadius: 5, bottomLeadingRadius: 16, bottomTrailingRadius: 16, topTrailingRadius: 5)).overlay(alignment: .top) { Capsule().fill(.white).frame(width: 44, height: 3).offset(y: g.size.height * (1 - glance.need / top)) } }.frame(width: 36, height: 120)
             VStack(alignment: .leading, spacing: 6) {
                 Text(glance.water).font(.title3.bold())
-                Text("\(one(had)) of \(one(glance.need)) inches in the last week").font(.footnote).foregroundStyle(.secondary)
+                Text(glance.inside == true ? "Go by touch. Water only when the soil is dry." : "\(one(had)) of \(one(glance.need)) inches in the last week").font(.footnote).foregroundStyle(.secondary)
             }.frame(maxWidth: .infinity, alignment: .leading)
         }.padding(.horizontal, 8).accessibilityElement(children: .combine)
     }

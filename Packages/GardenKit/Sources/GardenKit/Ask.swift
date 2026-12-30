@@ -54,6 +54,7 @@ public enum Ask {
         if g.place?.known != true, p?.indoor != true, [.when, .tooLate, .plantNow, .frost, .after, .canIGrow].contains(topic) { return Answer(topic == .plantNow && g.allInside ? "Houseplants can come home any day of the year." : "That depends on where you live.", more: "Tell us your town and we can look up dates for growing outside.", act: .place, actName: "Set my town", known: topic != .canIGrow || p != nil) }
         func dates(_ x: Plant) -> String {
             switch x.timing(c, on: d) {
+            case .now(let w, _) where w.allYear: "Any time of year works here. \(way(w.way, x))."
             case .now(let w, let left): "Now is a good time. \(way(w.way, x)) by \(Say.short(w.to))\(left <= 10 ? ", so \(left == 0 ? "today is the last day" : "\(Say.span(left)) left")" : "")."
             case .late(_, let u): "It’s a little late, but it still works until about \(Say.short(u))."
             case .soon(let w, _), .later(let w, _): "The next good time is \(Say.range(w.from, w.to))\(w.from.year > d.year ? ", \(w.from.year)" : ""). \(way(w.way, x)) then."

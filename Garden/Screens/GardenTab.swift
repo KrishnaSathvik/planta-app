@@ -240,7 +240,7 @@ struct PlantingView: View {
     @State private var ask = false
     var body: some View {
         if let p = m.garden.planting(id), let q = p.plant {
-            let c = m.climate(p), g = p.growth(on: m.today, c), open = m.garden.troubles.first { $0.plantingID == id && $0.closed == nil }
+            let c = m.climate(for: p), g = p.growth(on: m.today, c), open = m.garden.troubles.first { $0.plantingID == id && $0.closed == nil }
             PhotoPage(m.garden.picture(p, on: m.today), height: 380) {
                 Headline(p.title, about(p))
                 if let t = open { NavigationLink(value: Route.recovery(t.id)) { Row(photo: t.checks.last?.photo.map { Picture($0) }, "You’re watching a problem", t.problemID.flatMap { Library.shared.problem($0)?.name } ?? "Not sure what it is yet") }.buttonStyle(Press()).padding(12).background(Ink.orangeSoft, in: .rect(cornerRadius: 22, style: .continuous)).accessibilityIdentifier("watching") }
@@ -288,7 +288,7 @@ struct PlantingView: View {
         @Environment(AppModel.self) private var m
         let p: Planting
         var body: some View {
-            Part(p.planned > m.today ? "Goes in \(Say.near(p.planned, from: m.today))" : "Planned for \(Say.short(p.planned))", note: p.expected(m.climate(p)).map { "You’d pick from \(Say.about($0.from))." }) {
+            Part(p.planned > m.today ? "Goes in \(Say.near(p.planned, from: m.today))" : "Planned for \(Say.short(p.planned))", note: p.expected(m.climate(for: p)).map { "You’d pick from \(Say.about($0.from))." }) {
                 VStack(spacing: 10) {
                     Button("It’s planted") { m.change { g in if let i = g.plantings.firstIndex(where: { $0.id == p.id }) { g.plantings[i].started = m.today; g.entries.append(GardenKit.Entry(day: m.today, kind: .planted, plantingID: p.id, spaceID: p.spaceID, plantID: p.plantID)) } }; m.say("Planted. Good luck to them.") }.buttonStyle(MainButton()).accessibilityIdentifier("planted")
                     NavigationLink(value: Route.howTo(p.plantID)) { Text("Show me how") }.buttonStyle(SoftButton())

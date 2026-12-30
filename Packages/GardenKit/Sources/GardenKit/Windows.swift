@@ -10,6 +10,8 @@ public struct PlantingWindow: Hashable, Sendable {
     public var stretch: Day?
     public var season: Season, basis: Basis
     public func holds(_ d: Day) -> Bool { d >= from && d <= to }
+    /// Some crops in warm places can go in on any day of the year.
+    public var allYear: Bool { let a = from.parts, b = to.parts; return a.month == 1 && a.day == 1 && b.month == 12 && b.day == 31 && a.year == b.year }
 }
 
 public enum Timing: Hashable, Sendable {
@@ -124,7 +126,7 @@ public extension Plant {
         guard !all.isEmpty else { return .unknown }
         let order = Dictionary(uniqueKeysWithValues: ways.enumerated().map { ($1, $0) })
         let open = all.filter { $0.holds(d) }.sorted { (order[$0.way] ?? 9, $0.to) < (order[$1.way] ?? 9, $1.to) }
-        if let w = open.first { return .now(w, left: w.to - d) }
+        if let w = open.first { return .now(w, left: w.allYear ? 365 : w.to - d) }
         if let w = all.filter({ $0.way != .seedIndoors && $0.to < d && ($0.stretch ?? $0.to) >= d }).max(by: { $0.stretch! < $1.stretch! }), let s = w.stretch { return .late(w, until: s) }
         guard let next = all.filter({ $0.from > d }).min(by: { ($0.from, order[$0.way] ?? 9) < ($1.from, order[$1.way] ?? 9) }) else { return .unknown }
         let n = next.from - d; return n <= 30 ? .soon(next, inDays: n) : .later(next, inDays: n)

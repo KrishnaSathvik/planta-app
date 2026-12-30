@@ -284,7 +284,7 @@ struct GrowingStep: View {
                 if let i = growing.firstIndex(where: { $0.id == p.id }) { growing.remove(at: i) } else if let s = StartDraft.homes(p, garden).first { growing.append(Already(id: p.id, count: p.indoor ? 1 : min(Plan.count(p, in: s), 12), kind: s.kind)) }
             }
             if !all { Button("Show every plant") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()).accessibilityIdentifier("everyPlant") } else { Text("These are all the plants we know well enough to help with so far.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }
-            if !growing.isEmpty { Part("A little about each", note: "A rough answer is fine.") { VStack(alignment: .leading, spacing: 20) { ForEach($growing) { a in AboutOne(a: a, garden: garden); if a.id != growing.last?.id { Rule() } } } } }
+            if !growing.isEmpty { Part("A little about each", note: "A rough answer is fine.") { VStack(alignment: .leading, spacing: 20) { ForEach($growing) { $a in AboutOne(a: $a, garden: garden); if a.id != growing.last?.id { Rule() } } } } }
         } foot: { Button(growing.isEmpty ? "Nothing yet" : "Next", action: next).buttonStyle(MainButton()).accessibilityIdentifier("next") }
     }
     private var options: [Plant] {
@@ -391,7 +391,7 @@ struct PlanStep: View {
         let rows = plan.rows.filter { !out.contains($0.id) }
         Page("", spacing: 26) {
             if let f = rows.first {
-                Headline(garden.allInside ? "Any day is a good day to start" : f.planting.planned <= m.today ? "You can start today" : "Your first job is \(Say.near(f.planting.planned, from: m.today))", garden.allInside ? "Bring home \(Say.list(rows.map { $0.plant.indoor ? "a \($0.plant.one)" : "a pot of \($0.plant.many)" })). We’ll tell you when to water." : start(rows))
+                Headline(title(f), start(rows))
             } else { Headline(none.title, none.why) }
             ForEach(garden.spaces.filter { s in rows.contains { $0.planting.spaceID == s.id } }) { s in
                 let here = rows.filter { $0.planting.spaceID == s.id }
@@ -429,7 +429,12 @@ struct PlanStep: View {
         if !room.isEmpty { return ("Your garden is full", "There’s no room for \(Say.list(room.map(\.plant.many))) until something finishes. Pick smaller plants\(first ? "." : ", or add another spot.")") }
         return ("These don’t suit your spot", "Here’s why for each. Pick others that do, or \(first ? "go back and check the sun and size." : "add another spot.")")
     }
+    private func title(_ f: Plan.Row) -> String {
+        if garden.allInside { return "Any day is a good day to start" }
+        return f.planting.planned <= m.today ? "You can start today" : "Your first job is \(Say.near(f.planting.planned, from: m.today))"
+    }
     private func start(_ rows: [Plan.Row]) -> String {
+        if garden.allInside { let a = rows.map { $0.plant.indoor ? "a \($0.plant.one)" : "a pot of \($0.plant.many)" }; return "Bring home \(Say.list(a)). We’ll tell you when to water." }
         let d = rows[0].planting.planned, a = rows.filter { $0.planting.planned <= max(d, m.today) }.map(\.plant.many)
         return d <= m.today ? "\(Say.capital(Say.list(a))) can go in now." : "\(rows[0].planting.way.verb(rows[0].plant)): \(Say.list(a))."
     }

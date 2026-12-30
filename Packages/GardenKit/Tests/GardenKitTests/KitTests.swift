@@ -73,6 +73,9 @@ let jc = place("Jefferson City", "MO")
         #expect(lib["basil"]!.windows(place("Miami", "FL"), year: 2027).contains { if case .published(let t) = $0.basis { t.contains("UF/IFAS") } else { false } })
         // Houston's own guide has nine crops. The rest still count from frost.
         let houston = at(29.76, -95.37, "TX", "Harris County"); #expect(lib["tomato"]!.windows(houston, year: 2027).contains { if case .frost = $0.basis { true } else { false } })
+        // Carrots in Honolulu go in any day, so the end of December isn't a deadline.
+        for d in [Day(2027, 12, 28), Day(2027, 1, 2)] { if case .now(let w, let left) = lib["carrot"]!.timing(honolulu, on: d) { #expect(w.allYear && left > 60) } else { Issue.record("carrots in Honolulu") } }
+        for c in lib.calendars { for (id, s) in c.crops { #expect(!s.contains { a in s.contains { b in a.way == b.way && a.to.month == 12 && a.to.day == 31 && b.from.month == 1 && b.from.day == 1 && a != b } }, "\(c.id) \(id)") } }
         // Five people's first picks: everyone gets something to plant within half a year.
         for c in [honolulu, kula, place("Miami", "FL"), at(29.95, -90.07, "LA", "Orleans Parish")] { #expect(!Picks.soon(c, on: Day(2027, 1, 5), spaces: [], within: 180).isEmpty || !Picks.now(c, on: Day(2027, 1, 5), spaces: []).isEmpty, "\(c.station.name)") }
     }

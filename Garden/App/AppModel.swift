@@ -31,7 +31,7 @@ import WidgetKit
     /// All their plants live indoors, so frost, rain and planting seasons stay out of the way.
     var inside: Bool { garden.allInside }
     /// Room warmth for a plant indoors, the weather outside for the rest.
-    func climate(_ p: Planting) -> Climate { garden.climate(for: p) ?? .indoors }
+    func climate(for p: Planting) -> Climate { garden.climate(for: p) ?? .indoors }
     /// "Good time now" for a plant, or what we'd need to know first.
     func timing(_ p: Plant) -> (text: String, color: Color)? { if p.indoor { return ("Any time", Ink.greenText) }; guard let c = climate else { return garden.places.isEmpty ? nil : ("Needs your town first", Ink.sub) }; return p.timing(c, on: today).say(today) }
     var jobs: [Job] { Jobs.on(today, garden, weather) }
@@ -130,7 +130,7 @@ import WidgetKit
             // Indoors there's no rain to count, so the jar is full until something is due a check.
             let due = j.first { $0.kind == .water }, soon = Jobs.ahead(d, days: 21, garden, nil).first { $0.jobs.contains { $0.kind == .water } }
             return Glance(day: d.description, items: j.prefix(6).map { .init(id: $0.id, title: $0.title, why: $0.why, photo: $0.plantID, kind: $0.kind.rawValue) }, water: due?.title ?? soon.map { "No watering until \(Say.near($0.day, from: d))" } ?? "Nothing to water today", waterLow: due != nil, weeks: nil, example: garden.example,
-                          quiet: next.map { "Next up \(Say.near($0.day, from: d)): \($0.jobs[0].title.small)" } ?? "Nothing needs you this week", rain: due == nil ? [1] : [0.2], need: 1, frostStart: nil, frostEnd: nil, today: Double(d.dayOfYear) / 365)
+                          quiet: next.map { "Next up \(Say.near($0.day, from: d)): \($0.jobs[0].title.small)" } ?? "Nothing needs you this week", rain: due == nil ? [1] : [0.2], need: 1, frostStart: nil, frostEnd: nil, today: Double(d.dayOfYear) / 365, inside: true)
         }
         return Glance(day: d.description, items: j.prefix(6).map { .init(id: $0.id, title: $0.title, why: $0.why, photo: $0.plantID, kind: $0.kind.rawValue) }, water: line, waterLow: low,
                       weeks: countdown(a, b, d), example: garden.example,

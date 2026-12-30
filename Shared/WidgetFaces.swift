@@ -71,7 +71,7 @@ struct SeasonFace: View {
     let glance: Glance?
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(glance?.weeks ?? "Your growing year").font(.system(size: 19, weight: .bold)).foregroundStyle(Ink.main).lineLimit(1).minimumScaleFactor(0.7)
+            Text(glance?.inside == true ? "Your plants grow inside all year" : glance?.weeks ?? "Your growing year").font(.system(size: 19, weight: .bold)).foregroundStyle(Ink.main).lineLimit(1).minimumScaleFactor(0.7)
             Spacer(minLength: 0)
             YearLine(a: glance?.frostStart, b: glance?.frostEnd, today: glance?.today ?? 0).frame(height: 40)
             HStack { ForEach(["Jan", "Apr", "Jul", "Oct"], id: \.self) { Text($0).frame(maxWidth: .infinity, alignment: .leading) } }.font(.system(size: 12, weight: .medium)).foregroundStyle(Ink.sub)

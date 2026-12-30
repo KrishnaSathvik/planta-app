@@ -67,7 +67,7 @@ struct AddFlow: View {
                 }.padding(16).background(Ink.greenSoft, in: .rect(cornerRadius: 22, style: .continuous))
             }
             Part("Where?") { VStack(spacing: 10) { ForEach(m.garden.here) { s in let f = p.fit(s); Choice(s.name, said(f, p, s), on: space(p)?.id == s.id) { spaceID = s.id; count = nil }.disabled(!f.works).opacity(f.works ? 1 : 0.55).accessibilityIdentifier("in-\(s.name)") } } }
-            if space(p) == nil { Text("None of your spots suit \(p.many).").font(.med(16)).foregroundStyle(Ink.orangeText) }
+            if space(p) == nil { Text("None of your spots suit \(p.many).").font(.med(16)).foregroundStyle(Ink.orangeText); Button("Add a growing spot") { m.panel = .addSpace }.buttonStyle(SoftButton()) }
             if let s = space(p) {
                 if !already, p.ways.filter({ !s.indoors || $0 != .seedIndoors }).count > 1, !p.indoor { Part("How are you starting?") { VStack(spacing: 10) { ForEach(p.ways.filter { !s.indoors || $0 != .seedIndoors }, id: \.self) { w in Choice(w == .plant ? Say.capital(p.plantWord.map { $0.hasSuffix("s") ? $0 : $0 + "s" } ?? "small plants") : w == .seedOutdoors ? "Seeds, straight in the soil" : "Seeds, inside first", w == .plant ? "Bought or already grown" : w == .seedIndoors ? "About \(p.frost?.indoorsWeeks.map { "\($0[0]) to \($0[1])" } ?? "6") weeks inside, then out" : nil, on: how(p) == w) { way = w; day = nil }.accessibilityIdentifier("way-\(w.rawValue)") } } } }
                 let r = room(p, s)
@@ -305,7 +305,7 @@ struct HarvestPanel: View {
                 PhotoPick(name: $photo, height: 200, say: "Add a photo")
             } else {
                 Headline("What did you pick?")
-                VStack(spacing: 14) { ForEach(ps.sorted { ($0.growth(on: m.today, m.climate($0)).stage == .ready ? 0 : 1) < ($1.growth(on: m.today, m.climate($1)).stage == .ready ? 0 : 1) }) { q in Button { planting = q.id } label: { Row(photo: m.garden.picture(q, on: m.today), q.title, m.standing(q).text) }.buttonStyle(Press()).accessibilityIdentifier("harvest-\(q.plantID)") } }
+                VStack(spacing: 14) { ForEach(ps.sorted { ($0.growth(on: m.today, m.climate(for: $0)).stage == .ready ? 0 : 1) < ($1.growth(on: m.today, m.climate(for: $1)).stage == .ready ? 0 : 1) }) { q in Button { planting = q.id } label: { Row(photo: m.garden.picture(q, on: m.today), q.title, m.standing(q).text) }.buttonStyle(Press()).accessibilityIdentifier("harvest-\(q.plantID)") } }
                 if ps.isEmpty { Text("Nothing’s growing yet. Add a plant first.").font(.read(17)).foregroundStyle(Ink.sub) }
             }
         } foot: { if let p { Button("Save") { save(p) }.buttonStyle(MainButton()).accessibilityIdentifier("saveHarvest") } }
@@ -409,7 +409,7 @@ struct EndPanel: View {
     @State private var text = ""
     var body: some View {
         if let p = m.garden.planting(id) {
-            let c = m.climate(p)
+            let c = m.climate(for: p)
             SheetFrame("Finished") {
                 Headline("How did the \(p.plant?.many ?? "plant") end?")
                 VStack(spacing: 10) { ForEach([(Ending.harvested, "It did its job", "Picked or enjoyed"), (.died, "It died", "It happens to everyone"), (.removed, "I pulled it out", nil), (.notSprouted, "It never came up", nil)] as [(Ending, String, String?)], id: \.0) { e, n, s in Choice(n, s, on: how == e) { how = e }.accessibilityIdentifier("end-\(e.rawValue)") } }

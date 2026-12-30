@@ -48,6 +48,7 @@ private struct TimingPart: View {
     private func year(_ t: Timing) -> Int { if case .later(let w, _) = t, w.from.year > m.today.year, m.today.month > 9 { return w.from.year }; return m.today.year }
     private func title(_ t: Timing) -> String {
         switch t {
+        case .now(let w, _) where w.allYear: "Any time of year works here"
         case .now(_, let l): l == 0 ? "Today is the last good day" : l <= 14 ? "Good time now, with \(Say.span(l)) left" : "Now is a good time"
         case .late(_, let u): "A little late, but fine until \(Say.short(u))"
         case .soon(let w, _): "Wait until \(Say.near(w.from, from: m.today))"
@@ -60,6 +61,7 @@ private struct TimingPart: View {
         guard let w = t.window else { return "We only use published dates, and found none for \(city). The rest of this page still holds. Your county extension office can tell you when." }
         let start = max(w.from, m.today), h = plant.harvest(start: start, way: w.way, climate: c)
         let eat = h.map { plant.kind == .flower ? "" : " \(w.from > m.today ? "You’d pick" : "Start today and you’d pick") from \(Say.about($0.from))." } ?? ""
+        if w.allYear { return "\(w.way.verb(plant)) in \(city) whenever you like.\(eat)" }
         return "\(w.way.verb(plant)) in \(city) \(Say.range(w.from, w.to))\(w.from.year > m.today.year ? ", \(w.from.year)" : "").\(eat)"
     }
 }

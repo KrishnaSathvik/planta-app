@@ -81,7 +81,7 @@ public enum Jobs {
         var out: [Job] = []; let them = those(p)
         if p.waiting {
             guard p.planned <= d else { return [] }
-            let t = q.timing(c, on: d, ways: [p.way]), open: Day? = switch t { case .now(let w, _): w.to; case .late(_, let u): u; case .anytime, .unknown: d + 30; default: nil }
+            let t = q.timing(c, on: d, ways: [p.way]), open: Day? = switch t { case .now(let w, _): w.allYear ? d + 60 : w.to; case .late(_, let u): u; case .anytime, .unknown: d + 30; default: nil }
             // Long past, it stops being urgent.
             if open == nil, d - p.planned > 75 { return [Job(id: "missed-\(p.id)-\(p.planned)-old", kind: .missed, title: "\(Say.capital(q.many)) still on your plan", why: "The date was \(Say.short(p.planned)). Move it or take it off.", due: p.planned, weight: 20, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }
             guard let open else { return [Job(id: "missed-\(p.id)-\(p.planned)", kind: .missed, title: "\(Say.capital(q.many)) didn’t get started", why: late(q, p, d, c), due: p.planned, weight: 75, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }

@@ -6,6 +6,7 @@ struct Glance: Codable, Hashable {
     var day: String, items: [Item], water: String, waterLow: Bool, weeks: String?, example: Bool, quiet: String
     var rain: [Double], need: Double
     var frostStart: Double?, frostEnd: Double?, today: Double // parts of the year, for the season band
+    var inside: Bool? // every plant is indoors, so rain and frost are left out
     static let group = "group.app.gardencompanion"
     static var folder: URL { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group) ?? URL.documentsDirectory }
     static var file: URL { folder.appending(path: "glance.json") }
