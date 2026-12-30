@@ -38,7 +38,7 @@ struct RemindersView: View {
             }
             if s.remind {
                 Part("When") {
-                    Count("Remind me at", bind(\.remindHour), 5...20, "")
+                    Count("Remind me at", bind(\.remindHour), 5...20, "") { hour(Int($0)) }
                     pick("Quiet from", \.quietFrom, 18...23); pick("Until", \.quietTo, 4...10)
                 }
                 Part("What about") { VStack(spacing: 14) { t("Frost", "The evening before", \.frostAlerts, Ink.blue); t("Watering", "Only when rain won’t do it", \.wateringAlerts, Ink.blue); t("Planting days", "Before a window closes", \.plantingAlerts, Ink.green); t("Picking and care", "Ripe food, tying, feeding", \.checkAlerts, Ink.orange) } }

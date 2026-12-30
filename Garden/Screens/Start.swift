@@ -174,16 +174,17 @@ struct SizePick: View {
     }
 }
 struct Count: View {
-    let name: String; @Binding var value: Double; let range: ClosedRange<Double>, unit: String, step: Double
-    init(_ n: String, _ v: Binding<Double>, _ r: ClosedRange<Double>, _ u: String, step: Double = 1) { name = n; _value = v; range = r; unit = u; self.step = step }
+    let name: String; @Binding var value: Double; let range: ClosedRange<Double>, unit: String, step: Double, say: ((Double) -> String)?
+    init(_ n: String, _ v: Binding<Double>, _ r: ClosedRange<Double>, _ u: String, step: Double = 1, say: ((Double) -> String)? = nil) { name = n; _value = v; range = r; unit = u; self.step = step; self.say = say }
+    private var shown: String { say?(value) ?? (unit.isEmpty ? "\(Int(value))" : "\(Say.number(value)) \(unit)") }
     var body: some View {
         HStack(spacing: 6) {
-            VStack(alignment: .leading, spacing: 0) { Text(name).font(.read(14, .footnote)).foregroundStyle(Ink.sub); Text("\(Say.number(value)) \(unit)").font(.mid(20, .title3)).foregroundStyle(Ink.main).contentTransition(.numericText()) }
+            VStack(alignment: .leading, spacing: 0) { Text(name).font(.read(14, .footnote)).foregroundStyle(Ink.sub); Text(shown).font(.mid(20, .title3)).foregroundStyle(Ink.main).contentTransition(.numericText()) }
             Spacer(minLength: 4)
             b("minus", value > range.lowerBound) { value = max(range.lowerBound, value - step) }
             b("plus", value < range.upperBound) { value = min(range.upperBound, value + step) }
         }.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .accessibilityElement(children: .ignore).accessibilityLabel(name).accessibilityValue("\(Say.number(value)) \(unit)").accessibilityAdjustableAction { value = min(range.upperBound, max(range.lowerBound, value + ($0 == .increment ? step : -step))) }
+        .accessibilityElement(children: .ignore).accessibilityLabel(name).accessibilityValue(shown).accessibilityAdjustableAction { value = min(range.upperBound, max(range.lowerBound, value + ($0 == .increment ? step : -step))) }
     }
     private func b(_ s: String, _ on: Bool, _ f: @escaping () -> Void) -> some View { Button { withAnimation(.snappy) { f() } } label: { Image(systemName: s).font(.system(size: 16, weight: .bold)).foregroundStyle(on ? Ink.main : Ink.faint).frame(width: 44, height: 44).background(Ink.soft, in: .circle) }.buttonStyle(Press()).disabled(!on).accessibilityIdentifier("\(name)-\(s)") }
 }
