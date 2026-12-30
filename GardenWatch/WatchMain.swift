@@ -73,7 +73,7 @@ struct Year_: View {
     let glance: Glance
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(glance.weeks ?? "Your growing year").font(.title3.bold())
+            Text(glance.weeks ?? "Your growing year").font(.title3.bold()).fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 4) {
                 YearLine(a: glance.frostStart, b: glance.frostEnd, today: glance.today).frame(height: 44)
                 HStack { Text("Jan"); Spacer(); Text("Jun"); Spacer(); Text("Dec") }.font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
