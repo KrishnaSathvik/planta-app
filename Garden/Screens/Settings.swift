@@ -59,7 +59,7 @@ struct PlacesView: View {
                 let on = p.id == m.garden.place?.id
                 VStack(alignment: .leading, spacing: 14) {
                     Choice(p.name == "Home" ? "\(p.city), \(p.state)" : "\(p.name), \(p.city)", p.climate.lastFrost(m.today.year).flatMap { a in p.climate.firstFrost(m.today.year).map { "Frost free from \(Say.short(a)) to \(Say.short($0))" } } ?? "Rarely freezes", on: on) { m.change { $0.placeID = p.id }; m.weather = nil; Task { await m.loadWeather(force: true) } }
-                    if on { SeasonBand(climate: p.climate, lat: p.lat, today: m.today); Text("Weather station: \(p.climate.station.name.capitalized), \(Int(p.climate.miles.rounded())) miles away").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }
+                    if on { SeasonBand(climate: p.climate, lat: p.lat, today: m.today); Text("Weather station: \(p.climate.station.name.capitalized), \(Say.count(max(1, Int(p.climate.miles.rounded())), "mile")) away").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }
                 }
             }
         } foot: { Button("Add another place") { m.panel = .place }.buttonStyle(MainButton()).accessibilityIdentifier("addPlace") }

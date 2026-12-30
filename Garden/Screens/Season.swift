@@ -66,7 +66,7 @@ struct SeasonTab: View {
         let lat: Double, climate: Climate
         var body: some View {
             let d = m.today, h = Sun.daylight(d, lat: lat), w = (Sun.daylight(d + 7, lat: lat) - h) * 60, y = d.year
-            Part("\(Say.number(h)) hours of daylight, \(abs(w) < 1.5 ? "about steady" : "\(w < 0 ? "losing" : "gaining") \(Int(abs(w).rounded())) minutes a week")", note: "Most plants nearly stop growing under 10 hours.") {
+            Part("About \(Int((h).rounded())) hours of daylight, \(abs(w) < 1.5 ? "about steady" : "\(w < 0 ? "losing" : "gaining") \(Int(abs(w).rounded())) minutes a week")", note: "Most plants nearly stop growing under 10 hours.") {
                 Chart {
                     ForEach(Array(stride(from: 0, through: 364, by: 7)), id: \.self) { i in
                         let x = Day(y, 1, 1) + i, v = Sun.daylight(x, lat: lat)
@@ -107,8 +107,8 @@ struct Lanes: View {
                                     ForEach(frost, id: \.self) { f in Rectangle().fill(Ink.blue).frame(width: 2.5).padding(.vertical, -9).offset(x: x(f)) }
                                     Rectangle().fill(Ink.main).frame(width: 2).padding(.vertical, -9).offset(x: x(m.today))
                                 }
-                            }.frame(height: 18)
-                        }.frame(minHeight: 38).contentShape(.rect)
+                            }.frame(height: 18).padding(.top, 17).overlay(alignment: .topLeading) { Text(p.plant?.short ?? p.title).font(.med(13, .caption)).foregroundStyle(Ink.main).lineLimit(1) }
+                        }.frame(minHeight: 42).contentShape(.rect)
                     }.buttonStyle(Press()).accessibilityLabel("\(p.title)").accessibilityValue(h.map { "Pick \(Say.range($0.from, $0.to))" } ?? "")
                 }
             }.dynamicTypeSize(...DynamicTypeSize.xLarge)
@@ -129,7 +129,7 @@ struct HarvestDots: View {
         .chartXScale(domain: first.date()...last.date())
         .chartYScale(domain: crops.map { Library.shared[$0.plantID]?.short ?? $0.plantID })
         .chartYAxis { AxisMarks(position: .leading) { v in AxisGridLine().foregroundStyle(Ink.line); AxisValueLabel { if let s = v.as(String.self) { Text(s).font(.med(14, .footnote)).foregroundStyle(Ink.main) } } } }
-        .chartXAxis { AxisMarks(values: .stride(by: .month)) { AxisValueLabel(format: .dateTime.month(.abbreviated)) } }
+        .chartXAxis { AxisMarks(values: (0..<14).map { i in let q = first.month - 1 + i; return Day(first.year + q / 12, q % 12 + 1, 1) }.filter { $0 >= first && $0 < last - 9 }.map { $0.date() }) { AxisValueLabel(format: .dateTime.month(.abbreviated)) } }
         .frame(height: CGFloat(crops.count) * 42 + 26)
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityLabel("Harvest by week")
@@ -352,9 +352,13 @@ struct YearView: View {
         }
     }
     /// One seed, one dot.
+    /// A dot for each seed. Green ones came up.
     struct Sprouted: View {
         let sown: Int, came: Int
-        var body: some View { let n = min(100, sown), k = Int((Double(came) / Double(sown) * Double(n)).rounded()); LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 4), count: 20), spacing: 7) { ForEach(0..<n, id: \.self) { i in Image(systemName: i < k ? "leaf.fill" : "circle.fill").font(.system(size: i < k ? 13 : 6)).foregroundStyle(i < k ? Ink.green : Ink.faint).frame(height: 14) } }.accessibilityHidden(true) }
+        var body: some View {
+            let n = min(100, sown), k = Int((Double(came) / Double(sown) * Double(n)).rounded())
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 20), spacing: 5) { ForEach(0..<n, id: \.self) { i in Circle().fill(i < k ? Ink.green : Ink.faint).aspectRatio(1, contentMode: .fit) } }.accessibilityHidden(true)
+        }
     }
 }
 

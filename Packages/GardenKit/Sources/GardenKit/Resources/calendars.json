@@ -2216,5 +2216,702 @@
     }
    ]
   }
+ },
+ {
+  "id": "mo-north",
+  "name": "Northern Missouri",
+  "source": {
+   "title": "University of Missouri Extension, Vegetable Planting Calendar, G6201",
+   "url": "https://extension.missouri.edu/publications/g6201"
+  },
+  "where": {
+   "states": [
+    "MO"
+   ],
+   "latMin": 39.3,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": null,
+   "note": "The guide splits the state in three on a map. The latitudes here are read off that map, so a county near a line may belong to its neighbor."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-25",
+     "to": "05-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-25",
+     "to": "08-05"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-25",
+     "to": "08-01"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "03-25",
+     "to": "04-05"
+    },
+    {
+     "way": "plant",
+     "from": "07-25",
+     "to": "07-30"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-20"
+    },
+    {
+     "way": "plant",
+     "from": "07-20",
+     "to": "07-30"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-25",
+     "to": "04-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-20",
+     "to": "07-30"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "07-20"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-10",
+     "to": "05-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "05-15",
+     "to": "05-25"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-25",
+     "to": "04-05"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "05-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-10",
+     "to": "05-25"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "03-25",
+     "to": "04-15"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-10",
+     "to": "04-20"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-25",
+     "to": "04-10"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "05-15",
+     "to": "05-30"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "05-15",
+     "to": "05-30"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-15"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-20",
+     "to": "05-30"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-25",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-20"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-20",
+     "to": "08-10"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-15",
+     "to": "05-30"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "05-15",
+     "to": "06-05"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "05-15",
+     "to": "05-30"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "05-15",
+     "to": "05-30"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mo-central",
+  "name": "Central Missouri",
+  "source": {
+   "title": "University of Missouri Extension, Vegetable Planting Calendar, G6201",
+   "url": "https://extension.missouri.edu/publications/g6201"
+  },
+  "where": {
+   "states": [
+    "MO"
+   ],
+   "latMin": 37.9,
+   "latMax": 39.3,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": null,
+   "note": "The guide splits the state in three on a map. The latitudes here are read off that map, so a county near a line may belong to its neighbor."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-15",
+     "to": "05-20"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-25",
+     "to": "08-10"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "04-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-10"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "04-10"
+    },
+    {
+     "way": "plant",
+     "from": "07-25",
+     "to": "08-05"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "04-20"
+    },
+    {
+     "way": "plant",
+     "from": "07-20",
+     "to": "08-05"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "04-05"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-25",
+     "to": "07-30"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-25",
+     "to": "08-01"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-05",
+     "to": "05-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-25"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "04-05"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "05-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-25"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "04-15"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-20"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "04-10"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-30"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-30"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "04-10"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-15",
+     "to": "05-25"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-25"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "04-20"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-10",
+     "to": "05-30"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "06-10"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-20"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "05-10",
+     "to": "05-20"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-20"
+    }
+   ]
+  }
+ },
+ {
+  "id": "mo-south",
+  "name": "Southern Missouri",
+  "source": {
+   "title": "University of Missouri Extension, Vegetable Planting Calendar, G6201",
+   "url": "https://extension.missouri.edu/publications/g6201"
+  },
+  "where": {
+   "states": [
+    "MO"
+   ],
+   "latMin": null,
+   "latMax": 37.9,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": null,
+   "note": "The guide splits the state in three on a map. The latitudes here are read off that map, so a county near a line may belong to its neighbor."
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-05",
+     "to": "05-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-25"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "03-10",
+     "to": "03-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "03-05",
+     "to": "04-05"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-05",
+     "to": "03-25"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-15",
+     "to": "08-15"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-25",
+     "to": "05-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-20"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-10",
+     "to": "03-30"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-10",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-30"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-20",
+     "to": "05-10"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "03-10",
+     "to": "03-30"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-20",
+     "to": "04-10"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-30"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-25"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-25"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "03-10",
+     "to": "03-30"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-15"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-10",
+     "to": "05-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-30"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-10",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-30"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-30"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "06-15"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "04-20",
+     "to": "05-10"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "04-20",
+     "to": "05-10"
+    }
+   ]
+  }
  }
 ]

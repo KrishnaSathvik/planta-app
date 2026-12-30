@@ -42,7 +42,7 @@ public struct TripPlan: Hashable, Sendable {
         guard let c = g.climate else { return TripPlan(before: [], visits: [], alone: true, dryDays: 0) }
         var before: [Item] = [], visits: [Day: [String]] = [:]; let grow = g.growing, days = t.nights
         let pick = grow.filter { p in p.expected(c).map { $0.from <= t.back && $0.to >= d } ?? false && (p.plant?.kind != .flower) }
-        for p in pick where p.plant!.pickWeeks ?? 1 > 1 || p.expected(c)!.from <= t.leave { let q = p.plant!; before.append(.init(id: "pick-\(p.id)", title: "Pick all the ripe \(q.many)", why: q.pickOften ? "Left on, they slow the plant down." : "So nothing spoils while you're gone.", plantID: q.id)) }
+        for p in pick where p.plant!.pickWeeks ?? 1 > 1 || p.expected(c)!.from <= t.leave { let q = p.plant!; before.append(.init(id: "pick-\(p.id)", title: "Pick all the ripe \(q.many)", why: q.pickOften ? "Left on, they slow the plant down." : "So nothing spoils while you’re gone.", plantID: q.id)) }
         let high = (0...days).map { c.usualHigh(t.leave + $0) }.max() ?? 80
         for s in g.here where !g.inSpace(s.id).filter(\.active).isEmpty {
             let live = g.inSpace(s.id).filter(\.active), n = s.name.lowercased()
@@ -52,7 +52,7 @@ public struct TripPlan: Hashable, Sendable {
         }
         if let s = g.here.first(where: { $0.kind == .bed || $0.kind == .ground }), !g.inSpace(s.id).filter(\.active).isEmpty, high >= 75 { before.append(.init(id: "mulch", title: "Cover bare soil with straw or leaves", why: "It keeps the soil damp for days longer.", plantID: nil)) }
         for p in pick where p.plant!.pickOften { let q = p.plant!; for x in stride(from: 3, to: days, by: 3) { visits[t.leave + x, default: []].append("Pick ripe \(q.many) and keep them") } }
-        for tr in g.troubles where tr.closed == nil { if let p = g.planting(tr.plantingID), let q = p.plant { before.append(.init(id: "look-\(tr.id)", title: "Look over your \(q.many) once more", why: "You're watching a problem there.", plantID: q.id)) } }
+        for tr in g.troubles where tr.closed == nil { if let p = g.planting(tr.plantingID), let q = p.plant { before.append(.init(id: "look-\(tr.id)", title: "Look over your \(q.many) once more", why: "You’re watching a problem there.", plantID: q.id)) } }
         let v = visits.keys.sorted().map { Visit(day: $0, tasks: visits[$0]!) }
         return TripPlan(before: before, visits: v, alone: v.isEmpty, dryDays: days)
     }
@@ -60,7 +60,7 @@ public struct TripPlan: Hashable, Sendable {
     public func sheet(_ t: Trip, _ g: Garden) -> String {
         var s = "Garden care, \(Say.range(t.leave, t.back))\n\nThank you for looking after the garden.\n"
         for v in visits { s += "\n\(Say.full(v.day))\n" + v.tasks.map { "- \($0)" }.joined(separator: "\n") + "\n" }
-        if visits.isEmpty { s += "\nNothing needs doing while we're away.\n" }
+        if visits.isEmpty { s += "\nNothing needs doing while we’re away.\n" }
         return s + "\nIf it rained well the day before, skip the garden bed. Pots still need a check."
     }
 }

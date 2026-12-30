@@ -70,15 +70,12 @@ struct MainTabs: View {
     @Environment(AppModel.self) private var m
     var body: some View {
         @Bindable var m = m
-        VStack(spacing: 0) {
-            if m.garden.example { ExampleBar() }
-            TabView(selection: $m.tab) {
+        TabView(selection: $m.tab) {
                 Tab("Today", systemImage: "sun.max.fill", value: MainTab.today) { stack(.today) { TodayView() } }
                 Tab("Plant", systemImage: "leaf.fill", value: MainTab.plant) { stack(.plant) { PlantTab() } }
                 Tab("Garden", systemImage: "square.grid.2x2.fill", value: MainTab.garden) { stack(.garden) { GardenTab() } }
                 Tab("Season", systemImage: "calendar", value: MainTab.season) { stack(.season) { SeasonTab() } }
-                Tab("Help", systemImage: "questionmark", value: MainTab.help, role: .search) { stack(.help) { HelpTab() } }
-            }
+                Tab("Help", systemImage: "questionmark.bubble.fill", value: MainTab.help) { stack(.help) { HelpTab() } }
         }
         .tint(Ink.greenText)
         .sheet(item: $m.panel) { p in PanelFor(panel: p).environment(m).tint(Ink.greenText) }
@@ -87,7 +84,8 @@ struct MainTabs: View {
     }
     private func stack<V: View>(_ t: MainTab, @ViewBuilder _ v: () -> V) -> some View {
         NavigationStack(path: Binding { m.paths[t] ?? [] } set: { m.paths[t] = $0 }) {
-            v().navigationDestination(for: Route.self) { ScreenFor(route: $0).environment(\.pageDepth, 1) }
+            v().safeAreaInset(edge: .bottom, spacing: 0) { if m.garden.example { ExampleBar() } }
+                .navigationDestination(for: Route.self) { ScreenFor(route: $0).environment(\.pageDepth, 1) }
         }
     }
 }
@@ -103,18 +101,17 @@ struct ToastSpot: View {
     }
 }
 
+/// Says this isn't your garden yet, on the five main screens only.
 struct ExampleBar: View {
     @Environment(AppModel.self) private var m
     var body: some View {
         HStack(spacing: 8) {
-            Text("Example garden").font(.semi(14, .footnote))
+            Text("This is an example garden").font(.med(15, .footnote)).foregroundStyle(Ink.main).lineLimit(1).minimumScaleFactor(0.8)
             Spacer(minLength: 4)
-            Button("Set up mine") { m.leaveExample() }
-                .font(.semi(14, .footnote)).padding(.horizontal, 12).frame(minHeight: 30)
-                .background(.white.opacity(0.2), in: .capsule).accessibilityIdentifier("leaveExample")
+            Button("Set up mine") { m.leaveExample() }.font(.semi(15, .footnote)).foregroundStyle(Ink.greenText).frame(minHeight: 44).contentShape(.rect).accessibilityIdentifier("leaveExample")
         }
-        .foregroundStyle(.white).padding(.horizontal, 20).padding(.vertical, 5)
-        .background { Ink.pick(0x0B0F0C, 0x1E2120).ignoresSafeArea(edges: .top) }
+        .padding(.horizontal, 18).background(Ink.page, in: .capsule).overlay { Capsule().stroke(Ink.line, lineWidth: 1) }.shadow(color: .black.opacity(0.08), radius: 8, y: 2)
+        .padding(.horizontal, 20).padding(.vertical, 6)
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }

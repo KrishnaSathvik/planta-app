@@ -1,1 +1,1 @@
-tall-light:today,plant-now,plant-page,bed,wrong-1-which,wrong-2-photo,wrong-3-signs,wrong-4-where,wrong-5-result tall-dark:today,plant-now,plant-page,bed,wrong-1-which,wrong-2-photo,wrong-3-signs,wrong-4-where,wrong-5-result tall-light
+tall-light tall-dark

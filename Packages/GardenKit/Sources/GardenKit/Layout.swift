@@ -37,9 +37,10 @@ public enum Layout {
         return g.plantings.filter { $0.spaceID == s.id && $0.id != except && $0.outside <= b && $0.leaves(c) >= a }.flatMap(\.spots)
     }
     /// Part of a bed that's in use on a day.
-    public static func used(_ g: Garden, _ s: Space, on d: Day) -> Double {
+    public static func used(_ g: Garden, _ s: Space, on d: Day, planned: Bool = true) -> Double {
         let area = s.width * s.length; guard area > 0 else { return 0 }
-        return min(1, spots(g, s, from: d, to: d).reduce(0) { $0 + 4 * $1.r * $1.r } / area)
+        var h = g; if !planned { h.plantings.removeAll { $0.started == nil } }
+        return min(1, spots(h, s, from: d, to: d).reduce(0) { $0 + 4 * $1.r * $1.r } / area)
     }
 }
 
@@ -66,9 +67,9 @@ public struct Plan: Hashable, Sendable {
         for p in ps.sorted(by: { ($1.spacing ?? 0) < ($0.spacing ?? 0) }) {
             let fits = spaces.map { ($0, p.fit($0)) }; func far(_ s: Space) -> Int { s.kind == .bed || s.kind == .ground ? 0 : 1 }
             let good: [Space] = fits.filter { $0.1.works }.map(\.0).sorted { far($0) < far($1) }
-            guard !good.isEmpty else { if case .no(let why)? = fits.first?.1 { left.append(.init(plant: p, why: why)) } else { left.append(.init(plant: p, why: "There's no spot for it yet.")) }; continue }
+            guard !good.isEmpty else { if case .no(let why)? = fits.first?.1 { left.append(.init(plant: p, why: why)) } else { left.append(.init(plant: p, why: "There’s no spot for it yet.")) }; continue }
             if p.indoor { let q = Planting(plantID: p.id, spaceID: good[0].id, count: 1, way: .plant, planned: d); g.plantings.append(q); rows.append(.init(plant: p, planting: q, window: nil, harvest: nil)); continue }
-            guard let w = best(p, c, on: d) else { left.append(.init(plant: p, why: "We don't have checked dates for it here.")); continue }
+            guard let w = best(p, c, on: d) else { left.append(.init(plant: p, why: "We don’t have checked dates for it here.")); continue }
             let start = max(d, w.from); var done = false
             for s in good {
                 var n = count(p, in: s); let probe = Planting(plantID: p.id, spaceID: s.id, count: n, way: w.way, planned: start), a = probe.outside, b = probe.leaves(c)
@@ -79,7 +80,7 @@ public struct Plan: Hashable, Sendable {
                 }
                 if done { break }
             }
-            if !done { left.append(.init(plant: p, why: "There isn't room for it as well.")) }
+            if !done { left.append(.init(plant: p, why: "There isn’t room for it as well.")) }
         }
         return Plan(rows: rows.sorted { $0.planting.planned < $1.planting.planned }, left: left)
     }

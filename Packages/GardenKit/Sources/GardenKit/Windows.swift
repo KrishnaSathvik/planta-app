@@ -52,7 +52,8 @@ public extension Plant {
     /// The day a plant started now is expected to give its first food, and when that ends.
     func harvest(start: Day, way: Way, variety: Int? = nil, climate c: Climate) -> Harvest? {
         guard let d = daysToPick(way, variety: variety) else { return nil }
-        let a = start + d.low; var b = a + max(7, Int((pickWeeks ?? 4) * 7)), cut = false
+        // Halfway between the quickest and the slowest, so nobody is told to look too early.
+        let a = start + (d.low + d.high) / 2; var b = a + max(7, Int((pickWeeks ?? (keepsGiving ? 26 : 4)) * 7)), cut = false
         if !indoor, !perennial, let f = nextFirstFrost(after: start, c), let t = frost?.type {
             let grace = switch t { case .hardy: 45; case .halfHardy: 14; default: 0 }
             if b > f + grace { b = max(a, f + grace); cut = true }
@@ -71,6 +72,10 @@ public extension Plant {
                     let a = s.from.on(k), b = wraps ? s.to.on(k + 1) : s.to.on(k)
                     return PlantingWindow(way: s.way, from: a, to: b, stretch: nil, season: Self.season(a, b), basis: .published(cal.source.title))
                 }
+            }.flatMap { w -> [PlantingWindow] in
+                // The calendars say when small plants go out. Seeds for them start inside that many weeks earlier.
+                guard w.way == .plant, ways.contains(.seedIndoors), let i = frost?.indoorsWeeks, i.count > 1 else { return [w] }
+                var s = w; s.way = .seedIndoors; s.from = w.from - i[1] * 7; s.to = max(s.from + 7, w.to - i[0] * 7); return [s, w]
             }.filter { $0.to >= Day(y, 1, 1) && $0.from <= Day(y, 12, 31) }.sorted { $0.from < $1.from }
         }
         guard let last = c.lastFrost(y), let first = c.firstFrost(y), let f = frost else { return [] }

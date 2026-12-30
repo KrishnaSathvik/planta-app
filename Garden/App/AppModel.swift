@@ -103,8 +103,8 @@ import WidgetKit
         let s = garden.space(k.spaceID)?.name.lowercased() ?? "garden"
         switch k.call {
         case .water(_, let g): return ("The \(s) needs water today", "About \(Say.gallons(g)), poured at the soil.")
-        case .skip(let u): return ("No need to water until \(Say.near(u, from: today))", "The \(s) has had \(Say.number(k.had)) inches in a week. It wants about \(Say.number(k.need)).")
-        case .rainComing(let d, let i): return ("Skip watering, rain is coming \(d == today ? weather?.rainStarts.map { $0 >= 17 ? "tonight" : "today" } ?? "today" : Say.near(d, from: today))", "About \(Say.number(i)) inches for the \(s). It wants \(Say.number(k.need)) a week.")
+        case .skip(let u): return ("No need to water until \(Say.near(u, from: today))", "The \(s) has had enough for now.")
+        case .rainComing(let d, let i): return ("Skip watering, rain is coming \(d == today ? weather?.rainStarts.map { $0 >= 17 ? "tonight" : "today" } ?? "today" : Say.near(d, from: today))", k.had + i >= k.need * 0.95 ? "It should be enough for the \(s)." : "It covers most of what the \(s) needs.")
         case .feel: return ("Feel the soil in the \(s)", "If the top inch is dry, water until it runs out the bottom.")
         case .unknown: return ("We can’t see your weather right now", "Push a finger two inches down. If it’s dry, water the \(s).")
         }

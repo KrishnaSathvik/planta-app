@@ -16,6 +16,12 @@ public struct Sign: Identifiable, Hashable, Sendable { public var id: String, na
         Sign(id: "sticky", name: "Sticky", symbol: "drop"), Sign(id: "webs", name: "Fine webs", symbol: "network"), Sign(id: "rot", name: "Soft or rotting", symbol: "allergens"), Sign(id: "purple", name: "Purple leaves", symbol: "paintpalette"),
     ]
     public static func named(_ id: String) -> Sign? { all.first { $0.id == id } }
+    /// The signs a plant can show, most likely first: what its own known troubles look like, then the ones any plant gets.
+    public static func likely(on p: Plant, lib: Library = .shared) -> [Sign] {
+        var score: [String: Double] = [:]
+        for q in lib.problems where q.affects(p) { let own = !q.plants.contains("any") && !q.plants.contains("indoor"); for (i, s) in q.signs.enumerated() { score[s, default: 0] += (own ? 1.6 : 1) / Double(i + 1) } }
+        return all.enumerated().filter { score[$0.element.id] != nil }.sorted { (score[$1.element.id]!, $0.offset) < (score[$0.element.id]!, $1.offset) }.map(\.element)
+    }
 }
 public struct Whereabouts: Identifiable, Hashable, Sendable { public var id: String, name: String
     public static let all = [Whereabouts(id: "lowLeaves", name: "Lowest leaves"), Whereabouts(id: "newLeaves", name: "New leaves"), Whereabouts(id: "allLeaves", name: "Leaves all over"), Whereabouts(id: "underLeaves", name: "Under the leaves"), Whereabouts(id: "stem", name: "Stems"), Whereabouts(id: "flower", name: "Flowers"), Whereabouts(id: "fruit", name: "Fruit"), Whereabouts(id: "soil", name: "Around the soil"), Whereabouts(id: "wholePlant", name: "The whole plant")] }
@@ -42,7 +48,7 @@ public enum Diagnosis {
         if let q = p.plant, let sun = q.sun, s.sunHours < sun.least { out.insert("shade") }
         return out
     }
-    static let because = ["wet": "It's been wet", "humid": "The air's been damp", "dry": "It's been dry", "hot": "It's been hot", "cold": "It's been cold", "newlyPlanted": "It was planted recently", "overwatered": "It's been watered often", "underwatered": "It hasn't been watered lately", "shade": "The spot is short on sun", "pot": "It's in a pot"]
+    static let because = ["wet": "It’s been wet", "humid": "The air’s been damp", "dry": "It’s been dry", "hot": "It’s been hot", "cold": "It’s been cold", "newlyPlanted": "It was planted recently", "overwatered": "It’s been watered often", "underwatered": "It hasn’t been watered lately", "shade": "The spot is short on sun", "pot": "It’s in a pot"]
     /// Likely causes, best first. Only what fits this plant and at least one thing someone saw.
     public static func rank(_ p: Plant, signs: Set<String>, places: Set<String> = [], conditions: Set<String> = [], lib: Library = .shared) -> [Guess] {
         guard !signs.isEmpty else { return [] }

@@ -119,7 +119,7 @@ struct WhereStep: View {
             let c = place.climate, y = today.year
             VStack(alignment: .leading, spacing: 18) {
                 if let a = c.lastFrost(y), let b = c.firstFrost(y) {
-                    Part("\(place.city) has about \(Say.span(b - a)) without frost", note: "Usually from \(Say.short(a)) to \(Say.short(b)).") { SeasonBand(climate: c, lat: place.lat, today: today); Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("This week", Ink.main)) }
+                    Part("\(place.city) has about \(Say.span(b - a)) without frost", note: "Usually from \(Say.short(a)) to \(Say.short(b)).") { SeasonBand(climate: c, lat: place.lat, today: today); Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("Today", Ink.main)) }
                 } else if c.calendar != nil {
                     Part("It hardly ever freezes in \(place.city)", note: "You can grow almost all year. Summer heat is what to plan around, so we use your area’s own planting calendar.") { SeasonBand(climate: c, lat: place.lat, today: today) }
                 } else {
@@ -226,7 +226,7 @@ struct SunPick: View {
             SunArc(least: sun, best: sun).frame(height: 130).animation(.snappy, value: sun)
             VStack(spacing: 10) { ForEach(picks, id: \.0) { h, n, s in Choice(n, s, on: sun == h) { sun = h }.accessibilityIdentifier("sun-\(Int(h))") } }
             let n = Library.shared.plants.filter { !$0.indoor && ($0.sun?.least ?? 99) <= sun }.count
-            Text("That suits \(n) of the \(Library.shared.plants.filter { !$0.indoor }.count) outdoor plants we know.").font(.med(16)).foregroundStyle(Ink.greenText)
+            Text(n == Library.shared.plants.filter { !$0.indoor }.count ? "Every outdoor plant we know would do well there." : "That suits \(n) of the \(Library.shared.plants.filter { !$0.indoor }.count) outdoor plants we know.").font(.med(16)).foregroundStyle(Ink.greenText)
         }
     }
 }
@@ -269,7 +269,7 @@ struct LikeGrid: View {
     private var options: [Plant] {
         let first = ["tomato", "basil", "carrot", "leaf-lettuce", "cucumber", "bell-pepper", "strawberry", "bush-beans", "mint", "sunflower", "zucchini", "cherry-tomato"], inside = ["snake-plant", "pothos", "monstera", "peace-lily", "aloe", "spider-plant", "basil", "mint", "chives"]
         let fits = Library.shared.plants.filter { p in garden.spaces.contains { p.fit($0).works } }, ids = garden.spaces.allSatisfy(\.indoors) ? inside : first
-        let top = ids.compactMap { i in fits.first { $0.id == i } }
+        let top = (likes.filter { !ids.contains($0) } + ids).compactMap { i in fits.first { $0.id == i } }
         return all ? top + fits.filter { p in !top.contains(p) }.sorted { $0.name < $1.name } : top
     }
 }
@@ -285,16 +285,16 @@ struct PlanStep: View {
         let rows = plan.rows.filter { !out.contains($0.id) }
         Page("", spacing: 26) {
             if let f = rows.first {
-                Headline(f.planting.planned <= m.today ? "You can start today" : "Your first job is \(Say.near(f.planting.planned, from: m.today))", "\(f.planting.way.verb(f.plant)): \(f.plant.many).")
+                Headline(f.planting.planned <= m.today ? "You can start today" : "Your first job is \(Say.near(f.planting.planned, from: m.today))", first(rows))
             } else { Headline("Nothing fits yet", "Try other plants, or a sunnier or bigger spot.") }
             ForEach(garden.spaces.filter { s in rows.contains { $0.planting.spaceID == s.id } }) { s in
                 let here = rows.filter { $0.planting.spaceID == s.id }
-                Part(s.name, note: s.kind == .bed || s.kind == .ground ? "How it looks once everything has grown." : nil) {
+                Part(s.name, note: s.kind == .bed || s.kind == .ground ? "How it could look around \(Say.short(PlanBed.best(here, garden.climate, m.today)))." : nil) {
                     if s.kind == .bed || s.kind == .ground { PlanBed(space: s, rows: here, climate: garden.climate) }
                     VStack(spacing: 10) {
                         ForEach(here) { r in
                             HStack(spacing: 4) {
-                                Row(photo: .asset(r.plant.id), "\(amount(r, s)) \(r.plant.many)", when(r), arrow: false)
+                                Row(photo: .asset(r.plant.id), title(r, s), when(r), arrow: false)
                                 Button { withAnimation(.snappy) { _ = out.insert(r.id) } } label: { Image(systemName: "xmark").font(.system(size: 14, weight: .bold)).foregroundStyle(Ink.sub).frame(width: 44, height: 44) }.accessibilityLabel("Leave out \(r.plant.many)")
                             }
                         }
@@ -307,6 +307,14 @@ struct PlanStep: View {
             if action == "Start with this plan" { Button("Start empty instead") { done(nil) }.buttonStyle(TextButton()).accessibilityIdentifier("startEmpty") }
         }
     }
+    private func first(_ rows: [Plan.Row]) -> String {
+        let d = rows[0].planting.planned, a = rows.filter { $0.planting.planned <= max(d, m.today) }.map(\.plant.many)
+        return d <= m.today ? "\(Say.capital(Say.list(a))) can go in now." : "\(rows[0].planting.way.verb(rows[0].plant)): \(Say.list(a))."
+    }
+    private func title(_ r: Plan.Row, _ s: Space) -> String {
+        let same = r.plant.many == r.plant.name.lowercased() || r.plant.many == r.plant.short.lowercased()
+        return "\(amount(r, s)) \(same && !(s.kind == .pots && r.planting.count == 1) ? "\(r.plant.one) plants" : r.plant.many)"
+    }
     private func amount(_ r: Plan.Row, _ s: Space) -> String { s.kind == .pots && r.planting.count == 1 ? (r.planting.seedsSown.map { "One pot of \($0)" } ?? "One pot of") : "\(r.planting.count)" }
     private func when(_ r: Plan.Row) -> String {
         if r.plant.indoor { return "Any time you like" }
@@ -318,8 +326,12 @@ struct PlanBed: View {
     @Environment(AppModel.self) private var m
     let space: Space, rows: [Plan.Row], climate: Climate?
     var body: some View {
-        // The day most of it is grown.
-        let best = rows.compactMap { $0.harvest?.from }.sorted(), day = best.isEmpty ? m.today + 60 : best[best.count / 2]
-        BedPicture(space: space, day: day, sideways: space.length > space.width, tags: true, extra: rows.map(\.planting), climate: climate, only: true)
+        BedPicture(space: space, day: Self.best(rows, climate, m.today), sideways: space.length > space.width, tags: true, extra: rows.map(\.planting), climate: climate, only: true)
+    }
+    /// The day in the coming year when the most of it is grown.
+    static func best(_ rows: [Plan.Row], _ c: Climate?, _ today: Day) -> Day {
+        guard let c else { return today + 60 }
+        func full(_ d: Day) -> Double { rows.reduce(0) { t, r in t + r.planting.size(on: d, c) * r.planting.spots.reduce(0) { $0 + $1.r * $1.r } } }
+        return stride(from: today + 14, through: today + 360, by: 7).max { full($0) < full($1) } ?? today + 60
     }
 }

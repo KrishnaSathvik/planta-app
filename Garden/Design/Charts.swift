@@ -33,33 +33,43 @@ struct RainGauge: View {
     }
 }
 
-/// Rain and watering, day by day, with what's on the way in a lighter blue.
-struct WaterDays: View {
-    let check: WaterCheck, today: Day
+/// The gauge with its own words beside it: what fell, what's on the way and where enough is.
+struct WaterGauge: View {
+    let had: Double, coming: Double, need: Double
+    private struct Mark: Identifiable { let id: Int, name: String, inches: String, at: CGFloat; var y: CGFloat }
+    private func marks(_ h: CGFloat) -> [Mark] {
+        let top = max(need * 1.35, had + coming, 0.5), y: (Double) -> CGFloat = { (v: Double) -> CGFloat in h * CGFloat(1 - v / top) }
+        var a = [Mark(id: 0, name: "Enough for a week", inches: Say.wet(need), at: y(need), y: y(need))]
+        if coming >= 0.05 { a.append(Mark(id: 1, name: "On the way", inches: Say.wet(coming), at: y(had + coming / 2), y: y(had + coming / 2))) }
+        a.append(Mark(id: 2, name: "In the last week", inches: had < 0.05 ? "Nothing yet" : Say.wet(had), at: y(had / 2), y: y(had / 2)))
+        a.sort { $0.at < $1.at }
+        // Push the words apart where the levels are close.
+        let gap: CGFloat = 46
+        for i in a.indices { a[i].y = max(a[i].y, i == 0 ? 20 : a[i - 1].y + gap) }
+        var limit = h - 20; for i in a.indices.reversed() { a[i].y = min(a[i].y, limit); limit = a[i].y - gap }
+        return a
+    }
     var body: some View {
-        Chart(check.days.filter { $0.day >= today - 6 && $0.day <= today + 3 }) { d in
-            let x = String(d.day.number)
-            if d.rain + d.watered < 0.02 {
-                BarMark(x: .value("Day", x), y: .value("Inches", 0.02), width: .ratio(0.62)).foregroundStyle(Ink.faint)
-            }
-            BarMark(x: .value("Day", x), y: .value("Watered", d.watered), width: .ratio(0.62)).foregroundStyle(Ink.main)
-            BarMark(x: .value("Day", x), y: .value("Rain", d.rain), width: .ratio(0.62)).foregroundStyle(d.ahead ? Ink.blue.opacity(0.4) : Ink.blue)
-        }
-        .chartYAxis(.hidden)
-        .chartYScale(domain: 0...max(0.8, (check.days.map { $0.rain + $0.watered }.max() ?? 0) * 1.05))
-        .chartXAxis {
-            AxisMarks { v in
-                AxisValueLabel {
-                    if let s = v.as(String.self), let n = Int(s) {
-                        let d = Day(number: n)
-                        Text(d == today ? "Today" : String(Say.weekday(d).prefix(1)))
-                            .font(d == today ? .semi(12, .caption) : .read(12, .caption))
-                            .foregroundStyle(d == today ? Ink.main : Ink.sub).fixedSize()
-                    }
+        HStack(alignment: .top, spacing: 0) {
+            RainGauge(had: had, coming: coming, need: need).frame(width: 66).padding(.leading, 6)
+            GeometryReader { g in
+                let a = marks(g.size.height)
+                Path { p in for k in a { p.move(to: .init(x: 8, y: k.at)); p.addLine(to: .init(x: 26, y: k.y)) } }.stroke(Ink.line, lineWidth: 1.5)
+                ForEach(a) { k in
+                    HStack(spacing: 9) {
+                        Circle().fill(k.id == 0 ? Ink.main : k.id == 1 ? Ink.blue.opacity(0.45) : Ink.blue).frame(width: 10, height: 10)
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text(k.inches).font(.semi(17)).foregroundStyle(Ink.main)
+                            Text(k.name).font(.read(14, .footnote)).foregroundStyle(Ink.sub)
+                        }.fixedSize()
+                        Spacer(minLength: 0)
+                    }.padding(.leading, 26).frame(width: g.size.width, height: 44).position(x: g.size.width / 2, y: k.y)
                 }
             }
         }
-        .accessibilityLabel("Water by day")
+        .frame(height: 180).dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .accessibilityElement(children: .ignore).accessibilityLabel("Water this week")
+        .accessibilityValue("\(Say.wet(had)) in the last week, \(Say.wet(need)) is enough\(coming >= 0.05 ? ", \(Say.wet(coming)) on the way" : "")")
     }
 }
 
@@ -96,27 +106,44 @@ struct WeekTemps: View {
     }
 }
 
-/// The growing year at a glance. One bar a week, as tall as the day is long. Green weeks are frost free, blue ones can freeze.
+/// The year as one band: green while nothing freezes, blue when it can, with the two dates written on it.
 struct SeasonBand: View {
     let climate: Climate, lat: Double, today: Day
     var body: some View {
-        let y = today.year, a = climate.lastFrost(y), b = climate.firstFrost(y), now = min(51, (today.dayOfYear - 1) / 7)
-        VStack(spacing: 8) {
-            HStack(alignment: .bottom, spacing: 2) {
-                ForEach(0..<52, id: \.self) { i in
-                    let d = Day(y, 1, 1) + i * 7 + 3, free = (a.map { d >= $0 } ?? true) && (b.map { d < $0 } ?? true)
-                    let h = (Sun.daylight(d, lat: lat) - 6) / 10
-                    Capsule().fill(i == now ? Ink.main : (free ? Ink.green : Ink.blue).opacity(i < now ? 0.32 : 1))
-                        .frame(height: max(8, 74 * h) + (i == now ? 12 : 0))
+        let y = today.year, a = climate.lastFrost(y), b = climate.firstFrost(y)
+        VStack(spacing: 6) {
+            GeometryReader { g in
+                let w = g.size.width, x: (Day) -> CGFloat = { (d: Day) -> CGFloat in w * CGFloat(min(365, max(0, d - Day(y, 1, 1)))) / 365 }
+                ForEach([(a, "Last frost"), (b, "First frost")].compactMap { d, n in d.map { ($0, n) } }, id: \.1) { d, n in
+                    VStack(spacing: 0) {
+                        Text(Say.short(d)).font(.semi(15, .subheadline)).foregroundStyle(Ink.main)
+                        Text(n).font(.read(12, .caption)).foregroundStyle(Ink.sub)
+                    }.fixedSize().frame(width: 90).position(x: min(w - 40, max(40, x(d))), y: 17)
                 }
-            }.frame(height: 88, alignment: .bottom)
+                YearBar(climate: climate, year: y).frame(height: 24).position(x: w / 2, y: 58)
+                Capsule().fill(Ink.main).frame(width: 5, height: 40).overlay { Capsule().stroke(Ink.page, lineWidth: 2).padding(-1) }.position(x: min(w - 3, max(3, x(today))), y: 58)
+            }.frame(height: 80)
             HStack {
                 ForEach(["Jan", "Apr", "Jul", "Oct"], id: \.self) { m in Text(m).frame(maxWidth: .infinity, alignment: .leading) }
             }.font(.read(12, .caption)).foregroundStyle(Ink.sub)
         }
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityElement().accessibilityLabel("The growing year")
         .accessibilityValue([a.map { "Frost ends around \(Say.short($0))" }, b.map { "comes back around \(Say.short($0))" }].compactMap { $0 }.joined(separator: ", "))
+    }
+}
+/// Blue, green, blue.
+struct YearBar: View {
+    let climate: Climate, year: Int
+    var body: some View {
+        GeometryReader { g in
+            let w = g.size.width, a = climate.lastFrost(year).map { CGFloat($0 - Day(year, 1, 1)) / 365 } ?? 0, b = climate.firstFrost(year).map { CGFloat(min(365, $0 - Day(year, 1, 1))) / 365 } ?? 1
+            HStack(spacing: 3) {
+                if a > 0 { Ink.blue.frame(width: max(0, w * a - 1.5)) }
+                Ink.green
+                if b < 1 { Ink.blue.frame(width: max(0, w * (1 - b) - 1.5)) }
+            }.clipShape(.rect(cornerRadius: 8, style: .continuous))
+        }
     }
 }
 

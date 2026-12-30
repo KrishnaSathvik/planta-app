@@ -79,6 +79,8 @@ public enum Say {
         let t = (x * 10).rounded(); let s = "\(Int(abs(t)) / 10).\(Int(abs(t)) % 10)"; return t < 0 ? "-\(s)" : s
     }
     /// Inches as people say them: 1/4 inch, 1 1/2 inches, 2 feet.
+    /// Water, as in "0.4 inches" and "1 inch".
+    public static func wet(_ x: Double) -> String { let n = number(x); return n == "1" ? "1 inch" : "\(n) inches" }
     public static func inches(_ x: Double) -> String {
         if x >= 24, x.truncatingRemainder(dividingBy: 6) == 0 { return "\(number(x / 12)) feet" }
         if x == 12 { return "1 foot" }

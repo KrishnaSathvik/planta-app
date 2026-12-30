@@ -40,7 +40,7 @@ public extension Planting {
         guard let p = plant else { return nil }
         let h = way == .seedIndoors && movedOut != nil ? p.harvest(start: movedOut!, way: .plant, variety: varietyDays, climate: c) : p.harvest(start: started ?? planned, way: way, variety: varietyDays, climate: c)
         // Once it's really growing, a plant you pick from again and again carries on until the cold.
-        guard let h, active, (p.pickWeeks ?? 1) > 1.5, !p.perennial, let f = p.nextFirstFrost(after: started ?? planned, c) else { return h }
+        guard let h, active, p.keepsGiving, !p.perennial, let f = p.nextFirstFrost(after: started ?? planned, c) else { return h }
         let end = f + { switch p.frost?.type { case .hardy: 45; case .halfHardy: 14; default: 0 } }()
         return end > h.to ? Harvest(from: h.from, to: end, endsAtFrost: true) : h
     }
@@ -49,7 +49,7 @@ public extension Planting {
         guard active, let c = g.climate, let p = plant, !p.indoor, !p.perennial, g.space(spaceID)?.indoors != true else { return false }
         guard let last = expected(c)?.to else { return p.nextFirstFrost(after: started ?? planned, c).map { d > $0 + 14 && (p.frost?.type == .tender || p.frost?.type == .veryTender) } ?? false }
         // Warm places have no frost to end things, so wait longer there before asking.
-        return d > max(last, g.lastPicked(id) ?? last) + (c.firstFrost(d.year) == nil && (p.pickWeeks ?? 1) > 1.5 ? 45 : 12)
+        return d > max(last, g.lastPicked(id) ?? last) + (c.firstFrost(d.year) == nil && p.keepsGiving ? 45 : 12)
     }
     /// How big it looks from above on a day, 0 (not there) to 1 (full size). For drawing the bed.
     func size(on d: Day, _ c: Climate) -> Double {

@@ -64,8 +64,10 @@ extension AppModel {
         if garden.troubles.contains(where: { $0.plantingID == p.id && $0.closed == nil }) { return ("Keep an eye on it", Ink.orangeText) }
         let g = p.growth(on: today, c)
         if p.waiting { return p.planned < today ? ("Not planted yet", Ink.orangeText) : ("Plant \(Say.near(p.planned, from: today))", Ink.sub) }
-        if g.stage == .ready { return ("Ready to pick", Ink.orangeText) }
+        if g.stage == .ready { if let l = garden.lastPicked(p.id), today - l <= 1 { return (l == today ? "Picked today" : "Picked yesterday", Ink.sub) }; return ("Ready to pick", Ink.orangeText) }
         if let h = g.harvest, h.from > today, p.plant?.kind != .flower { return ("\(Say.span(h.from - today)) to go", Ink.sub) }
+        // Outside in the cold months nothing is really growing, even what comes back every year.
+        if p.plant?.indoor != true, garden.space(p.spaceID)?.indoors != true, c.usualHigh(today) < 48, g.stage != .finished { return ("Resting until spring", Ink.sub) }
         return (g.stage.name(p.plant), Ink.sub)
     }
 }

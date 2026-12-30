@@ -90,7 +90,7 @@
    },
    {
     "do": "Add the stake now",
-    "say": "Put in a stake or cage on planting day so you don't hurt the roots later."
+    "say": "Put in a stake or cage on planting day so you don’t hurt the roots later."
    },
    {
     "do": "Water at the soil",
@@ -659,7 +659,7 @@
     "say": "Water well right after planting, and keep the leaves dry."
    },
    {
-    "do": "Cover the soil once it's warm",
+    "do": "Cover the soil once it’s warm",
     "say": "Three or four inches of straw keeps it damp."
    }
   ],
@@ -816,7 +816,7 @@
   "blurb": "Tough little plants that handle heat and cold better than bell peppers.",
   "life": "annual",
   "difficulty": 2,
-  "difficultyWhy": "Easy once it's warm, slow before that.",
+  "difficultyWhy": "Easy once it’s warm, slow before that.",
   "sun": {
    "least": 7,
    "best": 8,
@@ -893,7 +893,7 @@
     "say": "Water well right after planting, and keep the leaves dry."
    },
    {
-    "do": "Cover the soil once it's warm",
+    "do": "Cover the soil once it’s warm",
     "say": "Three or four inches of straw keeps it damp."
    }
   ],
@@ -1041,7 +1041,7 @@
    "Gherkin",
    "Huang gua"
   ],
-  "blurb": "Fast and generous, as long as it's warm and never thirsty.",
+  "blurb": "Fast and generous, as long as it’s warm and never thirsty.",
   "life": "annual",
   "difficulty": 2,
   "difficultyWhy": "Grows fast but gets sick leaves easily.",
@@ -1113,7 +1113,7 @@
   "how": [
    {
     "do": "Wait for warm soil",
-    "say": "Cold soil rots the seeds. Wait until it's about 70°F."
+    "say": "Cold soil rots the seeds. Wait until it’s about 70°F."
    },
    {
     "do": "Put up a support",
@@ -1315,7 +1315,7 @@
   "blurb": "One or two plants can feed a family, so start small.",
   "life": "annual",
   "difficulty": 2,
-  "difficultyWhy": "Easy to grow, but it's big and bugs love it.",
+  "difficultyWhy": "Easy to grow, but it’s big and bugs love it.",
   "sun": {
    "least": 7,
    "best": 8,
@@ -1383,7 +1383,7 @@
   "how": [
    {
     "do": "Wait for warm soil",
-    "say": "Wait until it's about 70°F, a week or more after your last frost."
+    "say": "Wait until it’s about 70°F, a week or more after your last frost."
    },
    {
     "do": "Give it room",
@@ -1395,11 +1395,11 @@
    },
    {
     "do": "Keep the best one",
-    "say": "When they're up, snip the weaker ones."
+    "say": "When they’re up, snip the weaker ones."
    },
    {
     "do": "Water at the soil",
-    "say": "Soak it well once a week, more if it's sandy."
+    "say": "Soak it well once a week, more if it’s sandy."
    }
   ],
   "care": [
@@ -1474,7 +1474,7 @@
    {
     "name": "Gold Rush",
     "days": 50,
-    "say": "Bright yellow, so it's easy to spot."
+    "say": "Bright yellow, so it’s easy to spot."
    },
    {
     "name": "Black Jack",
@@ -1605,7 +1605,7 @@
   "water": {
    "inchesLow": 1.0,
    "inchesHigh": 1.5,
-   "note": "Most important while it's flowering and filling pods."
+   "note": "Most important while it’s flowering and filling pods."
   },
   "indoorWater": null,
   "spacing": 3,
@@ -1700,7 +1700,7 @@
   "ready": {
    "signs": [
     "Pods are full length and snap cleanly",
-    "You can't see the beans bulging inside"
+    "You can’t see the beans bulging inside"
    ],
    "how": "Hold the plant with one hand and snap the pod off with the other.",
    "keep": "In the fridge for a few days."
@@ -1947,7 +1947,7 @@
    {
     "id": "weed",
     "title": "Pull small weeds by hand",
-    "why": "Pea roots are shallow, so don't dig.",
+    "why": "Pea roots are shallow, so don’t dig.",
     "fromDay": 14,
     "every": 10,
     "until": 45
@@ -2165,7 +2165,7 @@
   "pricePerPound": null,
   "how": [
    {
-    "do": "Start while it's cool",
+    "do": "Start while it’s cool",
     "say": "Plant as soon as the soil can be dug in spring."
    },
    {
@@ -2423,7 +2423,7 @@
    },
    {
     "do": "Use fresh seeds",
-    "say": "Old spinach seeds often don't come up."
+    "say": "Old spinach seeds often don’t come up."
    },
    {
     "do": "Plant the seeds",
@@ -2662,7 +2662,7 @@
   "pricePerPound": null,
   "how": [
    {
-    "do": "Plant while it's cool",
+    "do": "Plant while it’s cool",
     "say": "Early spring works, and late summer is even better."
    },
    {
@@ -2920,7 +2920,7 @@
   "pricePerPound": null,
   "how": [
    {
-    "do": "Plant while it's cool",
+    "do": "Plant while it’s cool",
     "say": "Put small plants out 2 to 4 weeks before your last frost."
    },
    {
@@ -3184,7 +3184,7 @@
   "pricePerPound": null,
   "how": [
    {
-    "do": "Plant while it's cool",
+    "do": "Plant while it’s cool",
     "say": "Put small plants out 2 to 4 weeks before your last frost."
    },
    {
@@ -3431,8 +3431,8 @@
     "say": "Dig deep and pick out stones. Hard soil makes crooked carrots."
    },
    {
-    "do": "Plant where they'll stay",
-    "say": "Carrots don't like being moved, so skip pots of seedlings."
+    "do": "Plant where they’ll stay",
+    "say": "Carrots don’t like being moved, so skip pots of seedlings."
    },
    {
     "do": "Barely cover the seeds",
@@ -3440,7 +3440,7 @@
    },
    {
     "do": "Keep the top damp",
-    "say": "They can take three weeks to come up. Mist the soil so it doesn't crust."
+    "say": "They can take three weeks to come up. Mist the soil so it doesn’t crust."
    },
    {
     "do": "Mark the row with radishes",
@@ -3458,7 +3458,7 @@
    },
    {
     "id": "weed",
-    "title": "Pull weeds while they're small",
+    "title": "Pull weeds while they’re small",
     "why": "Carrots are slow and lose out to weeds.",
     "fromDay": 21,
     "every": 10,
@@ -3509,7 +3509,7 @@
     "say": "The quickest of these."
    },
    {
-    "name": "Thumbalina",
+    "name": "Thumbelina",
     "days": 70,
     "say": "Ready in about ten weeks."
    },
@@ -3684,7 +3684,7 @@
   "pricePerPound": null,
   "how": [
    {
-    "do": "Plant while it's cool",
+    "do": "Plant while it’s cool",
     "say": "Early spring and early fall are best."
    },
    {
@@ -3701,7 +3701,7 @@
    },
    {
     "do": "Plant a few each week",
-    "say": "They're all ready at once, so small rows work best."
+    "say": "They’re all ready at once, so small rows work best."
    }
   ],
   "care": [
@@ -3859,7 +3859,7 @@
   "blurb": "Two crops in one: sweet roots and tasty green tops.",
   "life": "annual",
   "difficulty": 2,
-  "difficultyWhy": "Easy once they're up, but they need thinning.",
+  "difficultyWhy": "Easy once they’re up, but they need thinning.",
   "sun": {
    "least": 5,
    "best": 8,
@@ -4177,13 +4177,13 @@
    },
    {
     "do": "Keep weeds away",
-    "say": "Onions have thin leaves and can't shade weeds out."
+    "say": "Onions have thin leaves and can’t shade weeds out."
    }
   ],
   "care": [
    {
     "id": "weed",
-    "title": "Pull weeds while they're small",
+    "title": "Pull weeds while they’re small",
     "why": "Weeds steal light and water from onions.",
     "fromDay": 14,
     "every": 10,
@@ -4191,7 +4191,7 @@
    },
    {
     "id": "feed",
-    "title": "Feed once they're growing",
+    "title": "Feed once they’re growing",
     "why": "More leaves now means bigger onions later.",
     "fromDay": 28,
     "every": 21,
@@ -4214,9 +4214,9 @@
    "keep": "Once dry, in a cool, dry place in a mesh bag."
   },
   "mistakes": [
-   "Buying a kind that doesn't suit where you live.",
+   "Buying a kind that doesn’t suit where you live.",
    "Letting weeds take over.",
-   "Storing them before they're fully dry."
+   "Storing them before they’re fully dry."
   ],
   "goodWith": [
    {
@@ -4448,7 +4448,7 @@
    {
     "id": "weed",
     "title": "Pull weeds early",
-    "why": "Garlic can't compete with them.",
+    "why": "Garlic can’t compete with them.",
     "fromDay": 150,
     "every": 14,
     "until": 240
@@ -4475,7 +4475,7 @@
     "The lower leaves are brown",
     "About half the upper leaves are still green"
    ],
-   "how": "Lift with a fork, don't pull. Dry the whole plants somewhere warm and airy for 3 or 4 weeks.",
+   "how": "Lift with a fork, don’t pull. Dry the whole plants somewhere warm and airy for 3 or 4 weeks.",
    "keep": "Once dry, in a cool, dry, airy place for 6 to 8 months."
   },
   "mistakes": [
@@ -4747,7 +4747,7 @@
    "cats": "unknown",
    "note": "Raw potato may be a problem. Plain cooked potato is fine in small amounts."
   },
-  "people": "Cut off green parts and sprouts, and don't eat very green potatoes. They're poisonous.",
+  "people": "Cut off green parts and sprouts, and don’t eat very green potatoes. They’re poisonous.",
   "zones": null,
   "goodFor": [],
   "varieties": [
@@ -4967,7 +4967,7 @@
    {
     "id": "feed",
     "title": "Feed before the vines spread",
-    "why": "It's hard to reach the soil later.",
+    "why": "It’s hard to reach the soil later.",
     "fromDay": 30,
     "every": null,
     "until": null
@@ -5176,8 +5176,8 @@
   "care": [
    {
     "id": "weed",
-    "title": "Pull weeds while it's short",
-    "why": "Corn shades them out once it's tall.",
+    "title": "Pull weeds while it’s short",
+    "why": "Corn shades them out once it’s tall.",
     "fromDay": 14,
     "every": 10,
     "until": 45
@@ -5459,7 +5459,7 @@
     "Shiny skin with full color",
     "Your thumb leaves a dent"
    ],
-   "how": "Cut the stem with scissors. Don't pull.",
+   "how": "Cut the stem with scissors. Don’t pull.",
    "keep": "In the fridge for about a week."
   },
   "mistakes": [
@@ -5587,13 +5587,13 @@
   "otherNames": [
    "Bhindi",
    "Quimbombó",
-   "Lady's fingers",
+   "Lady’s fingers",
    "Gumbo"
   ],
   "blurb": "Laughs at heat and flowers like a hibiscus.",
   "life": "annual",
   "difficulty": 1,
-  "difficultyWhy": "One of the easiest summer crops once it's warm.",
+  "difficultyWhy": "One of the easiest summer crops once it’s warm.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -5669,7 +5669,7 @@
    },
    {
     "do": "Thin them out",
-    "say": "When they're 3 inches tall, leave one plant every 12 inches."
+    "say": "When they’re 3 inches tall, leave one plant every 12 inches."
    },
    {
     "do": "Stand back",
@@ -5939,7 +5939,7 @@
    {
     "id": "weed",
     "title": "Pull weeds by hand",
-    "why": "The roots are shallow, so don't dig.",
+    "why": "The roots are shallow, so don’t dig.",
     "fromDay": 14,
     "every": 10,
     "until": 45
@@ -5948,7 +5948,7 @@
   "ready": {
    "signs": [
     "Deep color all over",
-    "Your fingernail won't dent the skin"
+    "Your fingernail won’t dent the skin"
    ],
    "how": "Cut it off with a few inches of stem. Bring them in before a hard freeze.",
    "keep": "Two weeks in the sun to dry, then somewhere cool and dry for 2 months or more."
@@ -6188,7 +6188,7 @@
    {
     "id": "weed",
     "title": "Pull weeds before vines spread",
-    "why": "It's hard to reach in later.",
+    "why": "It’s hard to reach in later.",
     "fromDay": 14,
     "every": 10,
     "until": 45

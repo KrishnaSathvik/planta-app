@@ -24,14 +24,14 @@ public enum Example {
         add(tomato, "tomato", "Celebrity", 70, bed, 2, .plant, D(5, 12), [Spot(x: 12, y: 29, r: 12), Spot(x: 36, y: 29, r: 12)]) { $0.flowering = D(6, 12) }
         add(pepper, "bell-pepper", "California Wonder", 75, bed, 3, .plant, D(5, 18), [Spot(x: 9, y: 50, r: 8), Spot(x: 24, y: 50, r: 8), Spot(x: 39, y: 50, r: 8)]) { $0.flowering = D(6, 28) }
         add(basil, "basil", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 65, r: 6), Spot(x: 41, y: 65, r: 6)])
-        add(marigold, "marigold", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 77.5, r: 6), Spot(x: 41, y: 77.5, r: 6)])
+        add(marigold, "marigold", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 78, r: 6), Spot(x: 41, y: 78, r: 6)])
         add(cherry, "cherry-tomato", "Sungold", 57, pots, 1, .plant, D(5, 12), []) { $0.flowering = D(6, 5) }
         add(strawberry, "strawberry", "Albion", nil, pots, 2, .plant, D(4, 10), []) { $0.flowering = D(5, 25) }
         add(mint, "mint", nil, nil, pots, 1, .plant, D(4, 24), [])
         add(snake, "snake-plant", nil, nil, sill, 1, .plant, D(2, 6, -1), [])
         add(pothos, "pothos", nil, nil, sill, 1, .plant, D(9, 12, -1), [])
         // Meant to start in June, and slipped.
-        add(broccoli, "broccoli", nil, nil, bed, 2, .seedIndoors, D(6, 18), [Spot(x: 15, y: 87, r: 9), Spot(x: 33, y: 87, r: 9)], started: false)
+        add(broccoli, "broccoli", nil, nil, bed, 2, .seedIndoors, D(6, 18), [Spot(x: 15.5, y: 87, r: 8.5), Spot(x: 32.5, y: 87, r: 8.5)], started: false)
         add(carrot, "carrot", "Danvers", 75, bed, 32, .seedOutdoors, D(7, 26), [Spot(x: 18.5, y: 67, r: 6, n: 16), Spot(x: 29.5, y: 67, r: 6, n: 16)], started: false)
         // Spring crops that are done, and last year.
         add(id(24), "leaf-lettuce", "Black Seeded Simpson", 46, bed, 8, .seedOutdoors, D(3, 20), [Spot(x: 12, y: 86, r: 6), Spot(x: 24, y: 86, r: 6), Spot(x: 36, y: 86, r: 6)]) { $0.sprouted = D(3, 29); $0.ended = D(6, 8); $0.ending = .harvested }
@@ -60,7 +60,7 @@ public enum Example {
         for i in stride(from: 0, to: 170, by: 14) { note(.watered, D(2, 2) + i, nil, sill) }; note(.watered, D(7, 22), nil, sill)
         note(.cared, D(5, 26), tomato, nil, nil, nil, "Tied to the stake", task: "stake"); note(.cared, D(6, 20), tomato, nil, nil, nil, "Tied to the stake", task: "stake"); note(.cared, D(7, 24), tomato, nil, nil, nil, "Tied to the stake", task: "stake"); note(.cared, D(6, 4), tomato, nil, nil, nil, "Straw down", task: "mulch"); note(.fed, D(6, 24), tomato, nil, nil, nil, "Plant food", task: "feed")
         for q in g.plantings where q.active && q.id != tomato { for k in q.plant?.care ?? [] { note(.cared, d - 3, q.id, nil, nil, nil, k.title, task: k.id) } }
-        note(.note, D(7, 4), nil, bed, nil, nil, "Neighbor's cat sleeps under the peppers. Moving on.")
+        note(.note, D(7, 4), nil, bed, nil, nil, "Neighbor’s cat sleeps under the peppers. Moving on.")
         for (m, k, l) in [(7, 20, 2.0), (8, 3, 4.5), (8, 20, 5.2), (9, 8, 3.8), (9, 30, 2.1)] { es.append(Entry(id: id(1000 + es.count), day: D(m, k, -1), kind: .picked, plantingID: id(27), spaceID: bed, plantID: "tomato", amount: l)) }
         for (m, k, l) in [(7, 1, 1.2), (7, 10, 1.6), (7, 21, 0.9)] { es.append(Entry(id: id(1000 + es.count), day: D(m, k, -1), kind: .picked, plantingID: id(28), spaceID: bed, plantID: "bush-beans", amount: l)) }
         // Later in the year the example has moved on too.
@@ -92,6 +92,12 @@ public enum Example {
             for i in 0..<14 { days.append(WeatherDay(day: d - 14 + i, high: 68 - Double(i % 5), low: 47 - Double(i % 4), rain: i == 6 ? 0.8 : i == 10 ? 0.3 : 0, chance: 0, seen: true)) }
             for i in 0..<8 { days.append(WeatherDay(day: d + i, high: hi[i], low: lo[i], rain: 0, chance: 0.05, wind: 9, seen: false)) }
             return Weather(days: days, temperature: 54, updated: now)
+        }
+        if d.month >= 12 || d.month <= 2 {
+            let hi: [Double] = [41, 38, 35, 39, 44, 46, 42, 40], lo: [Double] = [24, 21, 19, 22, 27, 29, 26, 23]
+            for i in 0..<14 { days.append(WeatherDay(day: d - 14 + i, high: 42 - Double(i % 5), low: 25 - Double(i % 4), rain: i == 4 ? 0.4 : i == 9 ? 0.2 : 0, chance: 0, seen: true)) }
+            for i in 0..<8 { days.append(WeatherDay(day: d + i, high: hi[i], low: lo[i], rain: i == 5 ? 0.3 : 0, chance: i == 5 ? 0.6 : 0.1, wind: 10, seen: false)) }
+            return Weather(days: days, temperature: 36, updated: now)
         }
         let past: [Double] = [0, 0.5, 0, 0, 0.9, 0.2, 0, 0.6, 0, 0.1, 0, 0, 0, 0], hi: [Double] = [88, 84, 83, 86, 87, 90, 91, 88], lo: [Double] = [71, 68, 65, 66, 68, 70, 71, 69]
         let rain: [Double] = [0.8, 0.15, 0, 0, 0, 0.2, 0, 0], chance: [Double] = [0.8, 0.5, 0.1, 0.05, 0.1, 0.4, 0.2, 0.1]

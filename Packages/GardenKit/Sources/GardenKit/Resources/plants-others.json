@@ -13,7 +13,7 @@
   "blurb": "Grows fast in warm weather, and the more you pick the more you get.",
   "life": "annual",
   "difficulty": 1,
-  "difficultyWhy": "Easy once nights are warm. Cold is the only thing it can't take.",
+  "difficultyWhy": "Easy once nights are warm. Cold is the only thing it can’t take.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -95,7 +95,7 @@
    },
    {
     "do": "Water well",
-    "say": "Soak the soil after planting and don't let it dry out while roots settle in."
+    "say": "Soak the soil after planting and don’t let it dry out while roots settle in."
    }
   ],
   "care": [
@@ -237,7 +237,7 @@
    "Dhania",
    "Kothimeera"
   ],
-  "blurb": "Quick and easy in cool weather, but it doesn't last long once it gets hot.",
+  "blurb": "Quick and easy in cool weather, but it doesn’t last long once it gets hot.",
   "life": "annual",
   "difficulty": 1,
   "difficultyWhy": "Sow a little every few weeks in spring and fall.",
@@ -250,7 +250,7 @@
   "water": {
    "inchesLow": null,
    "inchesHigh": null,
-   "note": "Keep the soil evenly damp while you're picking leaves."
+   "note": "Keep the soil evenly damp while you’re picking leaves."
   },
   "indoorWater": null,
   "spacing": 4,
@@ -345,8 +345,8 @@
   },
   "mistakes": [
    "Sowing in summer. It shoots up and flowers before you get many leaves.",
-   "Buying big plants and moving them. The long root doesn't like it.",
-   "Pulling it once it flowers. Leave a few and you'll get coriander seed."
+   "Buying big plants and moving them. The long root doesn’t like it.",
+   "Pulling it once it flowers. Leave a few and you’ll get coriander seed."
   ],
   "goodWith": [],
   "keepApart": [],
@@ -436,7 +436,7 @@
   "water": {
    "inchesLow": null,
    "inchesHigh": null,
-   "note": "Give it a deep soak at least once a week when it doesn't rain."
+   "note": "Give it a deep soak at least once a week when it doesn’t rain."
   },
   "indoorWater": null,
   "spacing": 10,
@@ -495,8 +495,8 @@
     "say": "It saves you weeks of waiting for seeds."
    },
    {
-    "do": "Plant while it's cool",
-    "say": "A light frost won't hurt it, so you can plant a few weeks before the last one."
+    "do": "Plant while it’s cool",
+    "say": "A light frost won’t hurt it, so you can plant a few weeks before the last one."
    },
    {
     "do": "Go gently with the root",
@@ -533,7 +533,7 @@
    "signs": [
     "Plenty of full stems around the outside"
    ],
-   "how": "Cut the outside stems close to the soil. Don't just trim the tops.",
+   "how": "Cut the outside stems close to the soil. Don’t just trim the tops.",
    "keep": "Use it fresh, or freeze it in small bags. Dried or frozen, use it within a year."
   },
   "mistakes": [
@@ -625,7 +625,7 @@
   "water": {
    "inchesLow": 1,
    "inchesHigh": 2,
-   "note": "It likes damp soil. Brown leaf edges mean it's thirsty."
+   "note": "It likes damp soil. Brown leaf edges mean it’s thirsty."
   },
   "indoorWater": null,
   "spacing": 8,
@@ -671,7 +671,7 @@
    },
    {
     "do": "Buy a plant or take a cutting",
-    "say": "Seeds often don't taste like the plant they came from."
+    "say": "Seeds often don’t taste like the plant they came from."
    },
    {
     "do": "Plant just below the surface",
@@ -879,14 +879,14 @@
    {
     "id": "trim",
     "title": "Snip the tips",
-    "why": "It keeps the plant bushy. Don't cut into bare, woody stems.",
+    "why": "It keeps the plant bushy. Don’t cut into bare, woody stems.",
     "fromDay": 42,
     "every": 30,
     "until": null
    },
    {
     "id": "dry",
-    "title": "Check it's drying out",
+    "title": "Check it’s drying out",
     "why": "Roots rot in soil that stays wet.",
     "fromDay": 7,
     "every": 7,
@@ -902,7 +902,7 @@
   },
   "mistakes": [
    "Watering too often.",
-   "Leaving it out over winter where it's too cold.",
+   "Leaving it out over winter where it’s too cold.",
    "Starting from seed."
   ],
   "goodWith": [],
@@ -989,7 +989,7 @@
   "blurb": "A low, tidy herb that does best when you mostly leave it alone.",
   "life": "perennial",
   "difficulty": 1,
-  "difficultyWhy": "Give it sun and dry feet, and that's nearly all.",
+  "difficultyWhy": "Give it sun and dry feet, and that’s nearly all.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -1048,7 +1048,7 @@
   "how": [
    {
     "do": "Buy a small plant",
-    "say": "It's slow from seed and one plant is plenty for most kitchens."
+    "say": "It’s slow from seed and one plant is plenty for most kitchens."
    },
    {
     "do": "Plant after the last frost",
@@ -1198,7 +1198,7 @@
   "water": {
    "inchesLow": null,
    "inchesHigh": null,
-   "note": "Don't let the soil dry out around the roots."
+   "note": "Don’t let the soil dry out around the roots."
   },
   "indoorWater": null,
   "spacing": 6,
@@ -1254,11 +1254,11 @@
   "how": [
    {
     "do": "Buy a clump",
-    "say": "It's the easiest way to start. A friend's plant can be split too."
+    "say": "It’s the easiest way to start. A friend’s plant can be split too."
    },
    {
     "do": "Plant in spring",
-    "say": "It handles cold well, so you don't have to wait for summer."
+    "say": "It handles cold well, so you don’t have to wait for summer."
    },
    {
     "do": "Set clumps 6 inches apart",
@@ -1277,7 +1277,7 @@
    {
     "id": "flowers",
     "title": "Cut off old flowers",
-    "why": "It drops seeds everywhere if you don't.",
+    "why": "It drops seeds everywhere if you don’t.",
     "fromDay": 60,
     "every": 14,
     "until": null
@@ -1379,10 +1379,10 @@
    "Dill weed",
    "Eneldo"
   ],
-  "blurb": "Feathery, fast and easy from seed as long as it's cool.",
+  "blurb": "Feathery, fast and easy from seed as long as it’s cool.",
   "life": "annual",
   "difficulty": 1,
-  "difficultyWhy": "Scatter seed and thin it. It just doesn't like being moved.",
+  "difficultyWhy": "Scatter seed and thin it. It just doesn’t like being moved.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -1392,7 +1392,7 @@
   "water": {
    "inchesLow": null,
    "inchesHigh": null,
-   "note": "A drink once or twice a week is plenty once it's growing."
+   "note": "A drink once or twice a week is plenty once it’s growing."
   },
   "indoorWater": null,
   "spacing": 10,
@@ -1440,7 +1440,7 @@
   "how": [
    {
     "do": "Sow where it will stay",
-    "say": "It doesn't like having its roots moved."
+    "say": "It doesn’t like having its roots moved."
    },
    {
     "do": "Start a week or two before the last frost",
@@ -1486,8 +1486,8 @@
    "keep": "In a bag in the fridge for about a week, or freeze whole sprigs."
   },
   "mistakes": [
-   "Moving it once it's growing.",
-   "Sowing only once. You'll run out.",
+   "Moving it once it’s growing.",
+   "Sowing only once. You’ll run out.",
    "Waiting too long in hot weather. It flowers and the leaves stop."
   ],
   "goodWith": [],
@@ -1580,11 +1580,11 @@
   "blurb": "A small tree for a warm, bright spot, grown in a pot so it can come inside.",
   "life": "perennial",
   "difficulty": 3,
-  "difficultyWhy": "Slow, and it can't be left out in the cold.",
+  "difficultyWhy": "Slow, and it can’t be left out in the cold.",
   "sun": {
    "least": 4,
    "best": 6,
-   "note": "Give it some shade in very hot weather so leaves don't burn."
+   "note": "Give it some shade in very hot weather so leaves don’t burn."
   },
   "light": null,
   "water": {
@@ -1636,7 +1636,7 @@
    },
    {
     "do": "Use a pot",
-    "say": "You'll need to carry it inside before it gets cold."
+    "say": "You’ll need to carry it inside before it gets cold."
    },
    {
     "do": "Choose fast draining soil",
@@ -1663,7 +1663,7 @@
    {
     "id": "feed",
     "title": "Feed it in the warm months",
-    "why": "Growing in a pot uses up the soil's goodness.",
+    "why": "Growing in a pot uses up the soil’s goodness.",
     "fromDay": 42,
     "every": 42,
     "until": null
@@ -1679,7 +1679,7 @@
   "mistakes": [
    "Watering a lot in winter. It rests and may drop its leaves.",
    "Thinking a bare plant is dead. Wait for spring.",
-   "Mailing or moving plants. It can carry a bug that harms citrus, so some areas don't allow it."
+   "Mailing or moving plants. It can carry a bug that harms citrus, so some areas don’t allow it."
   ],
   "goodWith": [],
   "keepApart": [],
@@ -1725,7 +1725,7 @@
     "for": "pots, soil, winter, seeds"
    },
    {
-    "title": "Logee's, Curry Leaf Plant (nursery)",
+    "title": "Logee’s, Curry Leaf Plant (nursery)",
     "url": "https://www.logees.com/blogs/growing-tips/curry-leaf-plant",
     "for": "coldest temperature, feeding, pinching"
    }
@@ -1743,7 +1743,7 @@
   "blurb": "Low plants that give sweet berries for three or four years, if you beat the birds to them.",
   "life": "perennial",
   "difficulty": 2,
-  "difficultyWhy": "Needs regular water, trimming and a winter blanket where it's cold.",
+  "difficultyWhy": "Needs regular water, trimming and a winter blanket where it’s cold.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -1753,7 +1753,7 @@
   "water": {
    "inchesLow": 1,
    "inchesHigh": 2,
-   "note": "One inch most weeks, up to two when it's hot and dry."
+   "note": "One inch most weeks, up to two when it’s hot and dry."
   },
   "indoorWater": null,
   "spacing": 18,
@@ -1852,7 +1852,7 @@
     "Dry, not wet from rain or dew"
    ],
    "how": "Check every day or two and pick berries with the green cap on.",
-   "keep": "In the fridge right away. Wash just before you eat them, and don't wait long."
+   "keep": "In the fridge right away. Wash just before you eat them, and don’t wait long."
   },
   "mistakes": [
    "Burying the crown.",
@@ -1957,7 +1957,7 @@
   "blurb": "A pretty shrub that takes a few years to get going, then feeds you for decades.",
   "life": "perennial",
   "difficulty": 3,
-  "difficultyWhy": "It needs sour soil, which most yards don't have. A pot solves that.",
+  "difficultyWhy": "It needs sour soil, which most yards don’t have. A pot solves that.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -2072,7 +2072,7 @@
   },
   "mistakes": [
    "Planting in ordinary soil.",
-   "Picking on the day they turn blue. They're still sour.",
+   "Picking on the day they turn blue. They’re still sour.",
    "Expecting much fruit in the first two years."
   ],
   "goodWith": [],
@@ -2150,7 +2150,7 @@
    "Red raspberry",
    "Frambuesa"
   ],
-  "blurb": "Plant a few canes and you'll be picking bowls of berries from the next year on.",
+  "blurb": "Plant a few canes and you’ll be picking bowls of berries from the next year on.",
   "life": "perennial",
   "difficulty": 2,
   "difficultyWhy": "Easy to grow, but it needs a support and a yearly cut back.",
@@ -2239,7 +2239,7 @@
    {
     "id": "feed",
     "title": "Add compost",
-    "why": "It's a hungry plant.",
+    "why": "It’s a hungry plant.",
     "fromDay": 365,
     "every": 365,
     "until": null
@@ -2262,7 +2262,7 @@
    "keep": "In the fridge, unwashed, for 3 to 5 days."
   },
   "mistakes": [
-   "Cutting down summer kinds in spring. That removes this year's fruit.",
+   "Cutting down summer kinds in spring. That removes this year’s fruit.",
    "No support. The stems flop over.",
    "Letting the row grow into a thicket."
   ],
@@ -2437,7 +2437,7 @@
    },
    {
     "do": "Sow where it will bloom",
-    "say": "It doesn't like being moved. Push seeds in an inch deep."
+    "say": "It doesn’t like being moved. Push seeds in an inch deep."
    },
    {
     "do": "Space them by height",
@@ -2445,7 +2445,7 @@
    },
    {
     "do": "Protect the seedlings",
-    "say": "Birds and deer love them. Cover with a net until they're bigger."
+    "say": "Birds and deer love them. Cover with a net until they’re bigger."
    },
    {
     "do": "Tie giants to a stake",
@@ -2487,7 +2487,7 @@
   "pets": {
    "dogs": "safe",
    "cats": "safe",
-   "note": "ASPCA's page is for swamp sunflower, a close cousin."
+   "note": "ASPCA’s page is for swamp sunflower, a close cousin."
   },
   "people": null,
   "zones": null,
@@ -2536,7 +2536,7 @@
     "for": "days to bloom, planting after frost"
    },
    {
-    "title": "Clemson Extension, Let's Grow Sunflowers",
+    "title": "Clemson Extension, Let’s Grow Sunflowers",
     "url": "https://hgic.clemson.edu/lets-grow-sunflowers/",
     "for": "soil warmth, sun, pots"
    },
@@ -2651,7 +2651,7 @@
    },
    {
     "do": "Pinch it once",
-    "say": "When it's 8 to 12 inches tall, snip off the top few inches. You'll get many more stems."
+    "say": "When it’s 8 to 12 inches tall, snip off the top few inches. You’ll get many more stems."
    }
   ],
   "care": [
@@ -2703,7 +2703,7 @@
   ],
   "varieties": [
    {
-    "name": "Benary's Giant",
+    "name": "Benary’s Giant",
     "days": null,
     "say": "Big flowers on 3 foot stems. The best for bouquets."
    },
@@ -2776,7 +2776,7 @@
   "blurb": "Cheerful orange and yellow flowers from early summer until frost.",
   "life": "annual",
   "difficulty": 1,
-  "difficultyWhy": "Hard to go wrong. Just don't drown it.",
+  "difficultyWhy": "Hard to go wrong. Just don’t drown it.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -2851,7 +2851,7 @@
    },
    {
     "do": "Sow a quarter inch deep",
-    "say": "Cover the seeds fully. They're up in about a week."
+    "say": "Cover the seeds fully. They’re up in about a week."
    },
    {
     "do": "Start tall kinds early",
@@ -2862,7 +2862,7 @@
    {
     "id": "deadhead",
     "title": "Snip off old flowers",
-    "why": "You'll get more new ones.",
+    "why": "You’ll get more new ones.",
     "fromDay": 45,
     "every": 7,
     "until": null
@@ -2886,7 +2886,7 @@
   "mistakes": [
    "Watering too much.",
    "Planting in shade.",
-   "Feeding it a lot. It doesn't need it."
+   "Feeding it a lot. It doesn’t need it."
   ],
   "goodWith": [
    {
@@ -3086,7 +3086,7 @@
   },
   "mistakes": [
    "Feeding it.",
-   "Moving seedlings. The roots don't like it.",
+   "Moving seedlings. The roots don’t like it.",
    "Eating flowers that were sprayed."
   ],
   "goodWith": [
@@ -3372,7 +3372,7 @@
   "blurb": "A wild prairie flower that comes back each year and feeds bees and finches.",
   "life": "perennial",
   "difficulty": 1,
-  "difficultyWhy": "Handles heat, cold and dry spells once it's settled.",
+  "difficultyWhy": "Handles heat, cold and dry spells once it’s settled.",
   "sun": {
    "least": 6,
    "best": 8,
@@ -3432,11 +3432,11 @@
    },
    {
     "do": "Plant in fall if you can",
-    "say": "Roots settle in while it's cool. Spring works too, with more watering."
+    "say": "Roots settle in while it’s cool. Spring works too, with more watering."
    },
    {
     "do": "Choose sun and soil that drains",
-    "say": "It doesn't need rich soil."
+    "say": "It doesn’t need rich soil."
    },
    {
     "do": "Leave a foot and a half",
@@ -3516,7 +3516,7 @@
     "say": "White petals, about 2 feet tall."
    },
    {
-    "name": "Kim's Knee High",
+    "name": "Kim’s Knee High",
     "days": null,
     "say": "Short, 12 to 18 inches. Good at the front."
    },
@@ -3540,7 +3540,7 @@
    {
     "title": "USDA Plant Guide, Eastern Purple Coneflower",
     "url": "https://plants.sc.egov.usda.gov/DocumentLibrary/plantguide/pdf/pg_ecpu.pdf",
-    "for": "row spacing, seed depth, where it's native"
+    "for": "row spacing, seed depth, where it’s native"
    },
    {
     "title": "Iowa State University Extension, How to Plant Perennials",
@@ -3565,7 +3565,7 @@
   "scientific": "Epipremnum aureum",
   "kind": "indoor",
   "otherNames": [
-   "Devil's ivy",
+   "Devil’s ivy",
    "Golden pothos",
    "Money plant",
    "Potus"
@@ -3622,7 +3622,7 @@
   "how": [
    {
     "do": "Pick a bright spot",
-    "say": "Near a window, but not in the sun's direct path."
+    "say": "Near a window, but not in the sun’s direct path."
    },
    {
     "do": "Check for holes in the pot",
@@ -3630,7 +3630,7 @@
    },
    {
     "do": "Wait before you water",
-    "say": "Push a finger in. If it's dry 2 inches down, give it a good drink."
+    "say": "Push a finger in. If it’s dry 2 inches down, give it a good drink."
    },
    {
     "do": "Let it trail or climb",
@@ -3676,7 +3676,7 @@
    "cats": "toxic",
    "note": "Chewing it burns the mouth. Expect drooling and vomiting."
   },
-  "people": "Don't eat it. The sap can sting your mouth and bother your skin.",
+  "people": "Don’t eat it. The sap can sting your mouth and bother your skin.",
   "zones": null,
   "goodFor": [
    "beginner",
@@ -3745,12 +3745,12 @@
   "scientific": "Dracaena trifasciata",
   "kind": "indoor",
   "otherNames": [
-   "Mother-in-law's tongue",
+   "Mother-in-law’s tongue",
    "Sansevieria",
    "Good luck plant",
    "Lengua de suegra"
   ],
-  "blurb": "Tall, stiff leaves and almost no work. It's happiest when you forget it.",
+  "blurb": "Tall, stiff leaves and almost no work. It’s happiest when you forget it.",
   "life": "perennial",
   "difficulty": 1,
   "difficultyWhy": "Too much water is about the only way to kill it.",
@@ -3862,7 +3862,7 @@
    "cats": "toxic",
    "note": "Can cause an upset stomach, vomiting and diarrhea."
   },
-  "people": "Don't eat it. The sap can irritate your skin.",
+  "people": "Don’t eat it. The sap can irritate your skin.",
   "zones": [
    10,
    12
@@ -4161,7 +4161,7 @@
    },
    {
     "do": "Water, then wait",
-    "say": "Don't water again until the top inch or two is dry."
+    "say": "Don’t water again until the top inch or two is dry."
    }
   ],
   "care": [
@@ -4176,7 +4176,7 @@
    {
     "id": "feed",
     "title": "Feed it in spring and summer",
-    "why": "It's making very big leaves.",
+    "why": "It’s making very big leaves.",
     "fromDay": 30,
     "every": 14,
     "until": null
@@ -4203,7 +4203,7 @@
    "cats": "toxic",
    "note": "Chewing it burns the mouth. Expect drooling and vomiting."
   },
-  "people": "Don't eat it. Sap can cause a rash, so wear gloves when you cut it.",
+  "people": "Don’t eat it. Sap can cause a rash, so wear gloves when you cut it.",
   "zones": [
    10,
    12
@@ -4256,7 +4256,7 @@
    "Spathe flower",
    "Cuna de Moisés"
   ],
-  "blurb": "White flowers indoors, and it droops to tell you when it's thirsty.",
+  "blurb": "White flowers indoors, and it droops to tell you when it’s thirsty.",
   "life": "perennial",
   "difficulty": 1,
   "difficultyWhy": "It shows you when it needs water, then perks right back up.",
@@ -4312,14 +4312,14 @@
    },
    {
     "do": "Keep it warm",
-    "say": "It doesn't like rooms below 60 degrees."
+    "say": "It doesn’t like rooms below 60 degrees."
    },
    {
     "do": "Water when the top starts to dry",
-    "say": "Use water that's not too cold and empty the saucer."
+    "say": "Use water that’s not too cold and empty the saucer."
    },
    {
-    "do": "Don't panic if it flops",
+    "do": "Don’t panic if it flops",
     "say": "A good drink usually has it upright again soon."
    }
   ],
@@ -4345,7 +4345,7 @@
   "mistakes": [
    "Letting it sit in a saucer of water.",
    "Too much plant food. Leaf edges turn brown.",
-   "Too dark a spot. You'll get leaves but no flowers."
+   "Too dark a spot. You’ll get leaves but no flowers."
   ],
   "goodWith": [],
   "keepApart": [],
@@ -4354,7 +4354,7 @@
    "cats": "toxic",
    "note": "Chewing it burns the mouth. Expect drooling and vomiting."
   },
-  "people": "Don't eat it. It burns the mouth and throat, so keep it away from small children.",
+  "people": "Don’t eat it. It burns the mouth and throat, so keep it away from small children.",
   "zones": [
    11,
    12
@@ -4509,7 +4509,7 @@
    {
     "id": "turn",
     "title": "Keep it out of cold",
-    "why": "Bring it in if it's outside and drops below 60 degrees.",
+    "why": "Bring it in if it’s outside and drops below 60 degrees.",
     "fromDay": 150,
     "every": 365,
     "until": null
@@ -4528,7 +4528,7 @@
    "cats": "toxic",
    "note": "Chewing it can irritate the mouth and upset the stomach."
   },
-  "people": "Don't eat it. Leaves can upset your stomach and sting your mouth.",
+  "people": "Don’t eat it. Leaves can upset your stomach and sting your mouth.",
   "zones": [
    9,
    10
@@ -4593,7 +4593,7 @@
   "blurb": "A chunky plant for a sunny windowsill that likes to be left dry.",
   "life": "perennial",
   "difficulty": 1,
-  "difficultyWhy": "Sun and very little water. That's it.",
+  "difficultyWhy": "Sun and very little water. That’s it.",
   "sun": null,
   "light": {
    "level": "bright",
@@ -4654,7 +4654,7 @@
    },
    {
     "do": "Water deeply, then wait",
-    "say": "Don't water again until the soil is dry."
+    "say": "Don’t water again until the soil is dry."
    }
   ],
   "care": [
@@ -4696,7 +4696,7 @@
    "cats": "toxic",
    "note": "Can cause vomiting, tiredness and diarrhea."
   },
-  "people": "Don't eat the leaves. The yellow sap under the skin can cause cramps and irritate your skin.",
+  "people": "Don’t eat the leaves. The yellow sap under the skin can cause cramps and irritate your skin.",
   "zones": [
    10,
    12

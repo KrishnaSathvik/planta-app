@@ -39,7 +39,7 @@ struct PlantTab: View {
                 let picks = Picks.now(c, on: m.today, spaces: s, likes: m.garden.settings.likes)
                 VStack(alignment: .leading, spacing: 20) {
                     if let f = picks.first {
-                        Headline("\(Say.capital(f.plant.many)) can go in now", why(f))
+                        Headline(now(f), why(f))
                         NavigationLink(value: Route.plant(f.plant.id)) {
                             PhotoView(.asset(f.plant.id)).frame(height: 300).clipShape(.rect(cornerRadius: 26, style: .continuous))
                         }.buttonStyle(Press()).accessibilityLabel(f.plant.name)
@@ -61,10 +61,17 @@ struct PlantTab: View {
             }
         }
         private func why(_ p: Pick) -> String {
-            let when = p.timing.say(m.today).text.small
-            let eat = p.harvest.map { p.plant.kind == .flower ? "" : " You’d pick them from \(Say.about($0.from))." } ?? ""
-            if case .now(_, let l) = p.timing, l <= 14 { return "There \(l == 1 ? "is" : "are") only \(Say.span(l)) left for it.\(eat)" }
-            return "\(Say.capital(when)).\(eat)"
+            let eat = p.harvest.map { p.plant.kind == .flower ? "" : " You’d pick from \(Say.about($0.from))." } ?? ""
+            let end: Day? = switch p.timing { case .now(let w, _): w.to; case .late(_, let u): u; default: nil }
+            let shop = p.timing.window?.way == .plant && p.plant.plantWord == "small plant" && p.plant.ways.contains(where: { $0 != .plant }) ? "Buy small plants, it’s too late for seeds. " : ""
+            return "\(shop)\(end.map { "You have until \(Say.short($0))." } ?? "")\(eat)"
+        }
+        private func now(_ p: Pick) -> String {
+            switch p.timing.window?.way {
+            case .seedIndoors: "Start \(p.plant.one) seeds inside now"
+            case .seedOutdoors: "Sow \(p.plant.one) seeds now"
+            default: p.plant.plantWord == "small plant" ? "\(Say.capital(p.plant.one)) plants can go in now" : "\(Say.capital(p.plant.many)) can go in now"
+            }
         }
     }
     struct Soon: View {
@@ -114,7 +121,7 @@ struct PlantTab: View {
         private let kinds: [(Kind, String, String)] = [(.vegetable, "Vegetables", "bush-beans"), (.herb, "Herbs", "basil"), (.fruit, "Fruit", "raspberry"), (.flower, "Flowers", "zinnia"), (.indoor, "Houseplants", "monstera")]
         var body: some View {
             Part("Every plant we know") {
-                VStack(spacing: 8) {
+                VStack(spacing: 14) {
                     ForEach(kinds, id: \.1) { k, n, p in
                         NavigationLink(value: Route.browse(k.rawValue)) { Row(photo: .asset(p), n, "\(Library.shared.plants.filter { $0.kind == k }.count) plants") }.buttonStyle(Press())
                     }
@@ -160,15 +167,17 @@ struct PickRow: View {
             HStack(spacing: 14) {
                 PhotoView(.asset(pick.plant.id)).frame(width: 76, height: 76).clipShape(.rect(cornerRadius: 18, style: .continuous))
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .firstTextBaseline) { Text(pick.plant.short).font(.semi(17)).foregroundStyle(Ink.main); Spacer(minLength: 6); Stamp(s.text, s.color) }
+                    HStack(alignment: .firstTextBaseline) { Text(pick.plant.short).font(.semi(17)).foregroundStyle(Ink.main); Spacer(minLength: 6); Stamp(until ?? s.text, s.color) }
                     GeometryReader { g in
                         ZStack(alignment: .leading) { Capsule().fill(Ink.soft); Capsule().fill(s.color == Ink.greenText ? Ink.green : Ink.orange).frame(width: max(8, g.size.width * left)) }
                     }.frame(height: 7)
-                    Text(pick.harvest.map { pick.plant.kind == .flower ? "Flowers from \(Say.about($0.from))" : "Pick from \(Say.about($0.from))" } ?? pick.plant.blurb).font(.read(14, .footnote)).foregroundStyle(Ink.sub).lineLimit(1)
+                    Text(pick.harvest.map { pick.plant.kind == .flower ? "Flowers from \(Say.about($0.from))" : "\(way)Pick from \(Say.about($0.from))" } ?? pick.plant.blurb).font(.read(14, .footnote)).foregroundStyle(Ink.sub).lineLimit(1)
                 }
             }.contentShape(.rect)
         }.buttonStyle(Press())
     }
+    private var way: String { switch pick.timing.window?.way { case .plant where pick.plant.plantWord == "small plant": "Small plants. "; case .seedOutdoors: "Seeds. "; case .seedIndoors: "Seeds inside. "; default: "" } }
+    private var until: String? { switch pick.timing { case .now(let w, let l) where l > 14: "Until \(Say.short(w.to))"; case .late(_, let u): "Until \(Say.short(u))"; default: nil } }
     private var left: Double {
         switch pick.timing { case .now(let w, let l): return min(1, Double(l + 1) / Double(max(1, w.to - w.from + 1))); case .late(let w, let u): return min(1, Double(u - today + 1) / Double(max(1, u - w.to))); default: return 1 }
     }

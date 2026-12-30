@@ -63,6 +63,7 @@ extension EnvironmentValues {
     static let shared = WholePage()
     @ObservationIgnored var heights: [Int: CGFloat] = [:]
     var shift: CGFloat = 0
+    @ObservationIgnored var foot: CGFloat = 0
     var height: CGFloat { heights.max { $0.key < $1.key }?.value ?? 0 }
 }
 
@@ -94,6 +95,7 @@ struct Footer<Content: View>: View {
             if !s.isEmpty {
                 VStack(spacing: 10) { ForEach(s) { $0 } }
                     .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8).frame(maxWidth: .infinity)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { WholePage.shared.foot = $0 }
                     .background(Ink.page).overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }
             }
         }
@@ -179,7 +181,7 @@ struct Row<Trailing: View>: View {
     var body: some View {
         HStack(spacing: 14) {
             if let photo { PhotoView(photo).frame(width: 56, height: 56).clipShape(.rect(cornerRadius: 14, style: .continuous)) }
-            if let symbol { Image(systemName: symbol).font(.system(size: 20, weight: .medium)).foregroundStyle(tint).frame(width: 32).accessibilityHidden(true) }
+            if let symbol { Image(systemName: symbol).font(.system(size: 21, weight: .medium)).foregroundStyle(tint).frame(width: 56, height: 56).background(Ink.soft, in: .rect(cornerRadius: 14, style: .continuous)).accessibilityHidden(true) }
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.semi(17)).foregroundStyle(Ink.main)
                 if let sub { Text(sub).font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }

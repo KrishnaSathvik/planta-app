@@ -55,6 +55,8 @@ public struct Plant: Codable, Hashable, Identifiable, Sendable {
     public var fruits: Bool { Self.fruiting.contains(id) }
     /// Crops that go tough or stop when you leave them.
     public var pickOften: Bool { ["bush-beans", "peas", "zucchini", "cucumber", "okra", "cherry-tomato", "raspberry", "strawberry"].contains(id) }
+    /// Pick some and it makes more, so it carries on until cold or heat stops it.
+    public var keepsGiving: Bool { (pickWeeks ?? 1) > 1.5 || id == "basil" || id == "parsley" }
     /// Width a grown plant takes from above.
     public var width: Double { spread ?? spacing ?? 12 }
 }

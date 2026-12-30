@@ -50,7 +50,7 @@ enum Gallery {
         Shot("today-first-day", adjust: empty)
     ]
     static let journey2: [Shot] = [
-        Shot("today"), Shot("job-pick", .today, .job("pick")), Shot("this-week", .today, .week), Shot("log-harvest", panel: .logHarvest(t)), Shot("log-water", panel: .water(Example.bed)), Shot("today-nothing", day: Day(2027, 7, 30), adjust: { g in g.troubles = []; g.trips = []; g.plantings.removeAll { $0.started == nil }; for d in 0...1 { for j in Jobs.on(Day(2027, 7, 30) - d, g, nil) + Jobs.on(Day(2027, 7, 30), g, Example.weather(Day(2027, 7, 30))) { g.marks.append(GardenKit.Mark(job: j.id, day: Day(2027, 7, 30), what: .done)) } } }), Shot("today-no-internet", noWeather: true)
+        Shot("today"), Shot("job-pick", .today, .job("pick")), Shot("this-week", .today, .week), Shot("log-harvest", panel: .logHarvest(t)), Shot("log-water", panel: .water(Example.bed)), Shot("today-nothing", day: Day(2027, 7, 30), adjust: { g in g.troubles = []; g.trips = []; g.plantings.removeAll { $0.started == nil }; for p in g.growing where p.plant?.fruits == true || p.plant?.keepsGiving == true { g.entries.append(GardenKit.Entry(day: Day(2027, 7, 29), kind: .picked, plantingID: p.id, spaceID: p.spaceID, plantID: p.plantID, amount: 0.5)) }; for d in 0...1 { for j in Jobs.on(Day(2027, 7, 30) - d, g, nil) + Jobs.on(Day(2027, 7, 30), g, Example.weather(Day(2027, 7, 30))) { g.marks.append(GardenKit.Mark(job: j.id, day: Day(2027, 7, 30), what: .done)) } } }), Shot("today-no-internet", noWeather: true)
     ]
     static let journey3: [Shot] = [
         Shot("plant-now", .plant), Shot("plant-page", .plant, .plant("carrot")), Shot("how-to", .plant, .plant("carrot"), .howTo("carrot")), Shot("add-plant", .plant, panel: .add("carrot", nil)), Shot("kinds", .plant, .kinds("tomato")), Shot("compare", .plant, .compare("tomato", "cherry-tomato")),
@@ -86,7 +86,7 @@ enum Tall {
         for s in Gallery.all where only?.contains(s.name) ?? true {
             let m = AppModel(store: Store(file: URL.temporaryDirectory.appending(path: "tall.json"))); s.go(m); m.panel = nil
             let v: AnyView = s.name.hasPrefix("start-") ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
-            await draw(s.name, v, s.panel == nil ? 250 : 150, scene, out, dark, big)
+            await draw(s.name, v, s.panel != nil || s.name.hasPrefix("start-") ? 130 : s.routes.isEmpty ? (s.tab == .plant ? 290 : s.tab == .help ? 300 : 210) : 190, scene, out, dark, big)
         }
         try? Data().write(to: out.appending(path: "done"))
     }
@@ -94,12 +94,12 @@ enum Tall {
         let root = AnyView(v.environment(\.wholePage, true).dynamicTypeSize(big ? .accessibility2 : .large).tint(Ink.greenText).transaction { $0.disablesAnimations = true })
         let w = UIWindow(windowScene: scene), h = UIHostingController(rootView: root)
         // The simulator can't draw a picture taller than 2,730 points, so long pages are drawn in parts and joined.
-        let most: CGFloat = 2600, bars: CGFloat = 160, foot: CGFloat = 190, page = WholePage.shared
-        page.heights = [:]; page.shift = 0
+        let most: CGFloat = 2600, bars: CGFloat = 160, foot: CGFloat = 230, page = WholePage.shared
+        page.heights = [:]; page.shift = 0; page.foot = 0
         w.overrideUserInterfaceStyle = dark ? .dark : .light; w.frame = .init(x: 0, y: 0, width: 402, height: most); h.view.frame = w.bounds
         h.additionalSafeAreaInsets = .init(top: max(0, 62 - w.safeAreaInsets.top), left: 0, bottom: 0, right: 0)
         w.rootViewController = h; w.makeKeyAndVisible(); try? await Task.sleep(for: .milliseconds(450))
-        let tall = max(874, page.height + extra + (big ? 90 : 0)), view = min(most, tall)
+        let tall = max(874, page.height + extra + page.foot + (big ? 60 : 0)), view = min(most, tall)
         w.frame.size.height = view; try? await Task.sleep(for: .milliseconds(850))
         let f = UIGraphicsImageRendererFormat(); f.scale = 2
         func shot() -> UIImage { UIGraphicsImageRenderer(bounds: w.bounds, format: f).image { _ in w.drawHierarchy(in: w.bounds, afterScreenUpdates: true) } }

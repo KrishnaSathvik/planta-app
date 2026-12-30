@@ -136,7 +136,12 @@ struct SpaceView: View {
             let u = GardenKit.Layout.used(m.garden, space, on: day), n = Set(here.map(\.plantID)).count
             return n == 0 ? "Empty on \(Say.short(day))" : u > 0.92 ? "It’s full" : "Room for more"
         }
-        private var sub: String { let u = GardenKit.Layout.used(m.garden, space, on: day); return "\(space.size), \(Say.number(space.sunHours)) hours of sun. About \(Int((u * 100).rounded()))% is taken \(day == m.today ? "today" : "on \(Say.short(day))")." }
+        private var sub: String {
+            // Room that's only planned looks like bare soil, so say who it's kept for.
+            let wait = here.filter { $0.started == nil }, u = GardenKit.Layout.used(m.garden, space, on: day, planned: false)
+            let kept = wait.isEmpty ? "" : " The dashed circles are saved for \(Say.list(Array(Set(wait.compactMap { $0.plant?.many })).sorted()))."
+            return "\(space.size), \(Say.number(space.sunHours)) hours of sun. About \(Int((u * 100).rounded()))% is planted\(day == m.today ? "" : " on \(Say.short(day))").\(kept)"
+        }
     }
 
     /// Who has the bed when.
@@ -242,7 +247,7 @@ struct PlantingView: View {
                 if p.waiting { Waiting(p: p) } else if p.ended == nil, !q.indoor { Part(stageTitle(g, q), note: stageNote(p, g, q, c)) { StageLine(plant: q, growth: g) } }
                 if p.active { Actions(p: p) }
                 let mine = m.jobs.filter { $0.plantings.contains(id) && $0.kind != .water }
-                if !mine.isEmpty { Part("What it needs now") { VStack(spacing: 6) { ForEach(mine) { JobRow(job: $0) } } } }
+                if !mine.isEmpty { Part("What it needs now") { VStack(spacing: 14) { ForEach(mine) { JobRow(job: $0) } } } }
                 if m.garden.entries.contains(where: { $0.plantingID == id && $0.kind == .height }) { HeightPart(p: p) }
                 PhotosPart(p: p)
                 Happened(p: p)

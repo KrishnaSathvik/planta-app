@@ -41,10 +41,10 @@ struct AddFlow: View {
             Button { picking = true } label: { Row(symbol: "magnifyingglass", "Find a plant", "Search all 50") }.buttonStyle(Press()).accessibilityIdentifier("findPlant")
             if let c = m.climate {
                 let s = m.garden.space(spaceID)
-                if s?.indoors == true { VStack(spacing: 8) { ForEach(Library.shared.plants.filter { $0.fit(s!).works }) { p in Button { plant = p.id } label: { Row(photo: .asset(p.id), p.name, p.blurb) }.buttonStyle(Press()).accessibilityIdentifier("choose-\(p.id)") } } }
+                if s?.indoors == true { VStack(spacing: 14) { ForEach(Library.shared.plants.filter { $0.fit(s!).works }) { p in Button { plant = p.id } label: { Row(photo: .asset(p.id), p.name, p.blurb) }.buttonStyle(Press()).accessibilityIdentifier("choose-\(p.id)") } } }
                 else {
                     let a = Picks.now(c, on: m.today, spaces: s.map { [$0] } ?? m.garden.here, likes: m.garden.settings.likes)
-                    Part(a.isEmpty ? "Coming up" : "Good right now") { VStack(spacing: 8) { ForEach(a.isEmpty ? Picks.soon(c, on: m.today, spaces: s.map { [$0] } ?? m.garden.here, within: 200) : a) { k in Button { plant = k.plant.id } label: { Row(photo: .asset(k.plant.id), k.plant.name, k.timing.say(m.today).text) }.buttonStyle(Press()).accessibilityIdentifier("choose-\(k.plant.id)") } } }
+                    Part(a.isEmpty ? "Coming up" : "Good right now") { VStack(spacing: 14) { ForEach(a.isEmpty ? Picks.soon(c, on: m.today, spaces: s.map { [$0] } ?? m.garden.here, within: 200) : a) { k in Button { plant = k.plant.id } label: { Row(photo: .asset(k.plant.id), k.plant.name, k.timing.say(m.today).text) }.buttonStyle(Press()).accessibilityIdentifier("choose-\(k.plant.id)") } } }
                 }
             }
         }
@@ -176,7 +176,7 @@ struct IdentifyFlow: View {
                 if Eyes.canLookUp { PhotoPick(name: $photo) { image = $0; found = nil } } else { PhotoView(.asset("monstera")).frame(height: 230).clipShape(.rect(cornerRadius: 24, style: .continuous)) }
             }
             Part("Or look through pictures") {
-                VStack(spacing: 8) { ForEach([(Kind.vegetable, "Vegetables", "bush-beans"), (.herb, "Herbs", "basil"), (.fruit, "Fruit", "raspberry"), (.flower, "Flowers", "zinnia"), (.indoor, "Houseplants", "pothos")], id: \.1) { k, n, p in NavigationLink(value: Route.browse(k.rawValue)) { Row(photo: .asset(p), n) }.buttonStyle(Press()) } }
+                VStack(spacing: 14) { ForEach([(Kind.vegetable, "Vegetables", "bush-beans"), (.herb, "Herbs", "basil"), (.fruit, "Fruit", "raspberry"), (.flower, "Flowers", "zinnia"), (.indoor, "Houseplants", "pothos")], id: \.1) { k, n, p in NavigationLink(value: Route.browse(k.rawValue)) { Row(photo: .asset(p), n) }.buttonStyle(Press()) } }
             }
         } foot: { EmptyView() }
         .sheet(isPresented: $picking) { PlantPicker(title: "Which plant is it?") { i in picking = false; m.panel = nil; m.go(.plant(i), in: .plant) } }
@@ -285,7 +285,7 @@ struct HarvestPanel: View {
                 PhotoPick(name: $photo, height: 200, say: "Add a photo")
             } else {
                 Headline("What did you pick?")
-                VStack(spacing: 8) { ForEach(ps.sorted { ($0.growth(on: m.today, m.climate!).stage == .ready ? 0 : 1) < ($1.growth(on: m.today, m.climate!).stage == .ready ? 0 : 1) }) { q in Button { planting = q.id } label: { Row(photo: m.garden.picture(q, on: m.today), q.title, m.standing(q).text) }.buttonStyle(Press()).accessibilityIdentifier("harvest-\(q.plantID)") } }
+                VStack(spacing: 14) { ForEach(ps.sorted { ($0.growth(on: m.today, m.climate!).stage == .ready ? 0 : 1) < ($1.growth(on: m.today, m.climate!).stage == .ready ? 0 : 1) }) { q in Button { planting = q.id } label: { Row(photo: m.garden.picture(q, on: m.today), q.title, m.standing(q).text) }.buttonStyle(Press()).accessibilityIdentifier("harvest-\(q.plantID)") } }
                 if ps.isEmpty { Text("Nothing’s growing yet. Add a plant first.").font(.read(17)).foregroundStyle(Ink.sub) }
             }
         } foot: { if let p { Button("Save") { save(p) }.buttonStyle(MainButton()).accessibilityIdentifier("saveHarvest") } }
@@ -393,7 +393,7 @@ struct EndPanel: View {
                 Headline("How did the \(p.plant?.many ?? "plant") end?")
                 VStack(spacing: 10) { ForEach([(Ending.harvested, "It did its job", "Picked or enjoyed"), (.died, "It died", "It happens to everyone"), (.removed, "I pulled it out", nil), (.notSprouted, "It never came up", nil)] as [(Ending, String, String?)], id: \.0) { e, n, s in Choice(n, s, on: how == e) { how = e }.accessibilityIdentifier("end-\(e.rawValue)") } }
                 TextField("Anything to remember for next time?", text: $text, axis: .vertical).font(.read(17)).lineLimit(2...5).padding(16).background(Ink.soft, in: .rect(cornerRadius: 18, style: .continuous))
-                if let s = m.garden.space(p.spaceID), !s.indoors { let next = Picks.now(c, on: m.today, spaces: [s]).filter { $0.plant.id != p.plantID && $0.timing.window?.way != .seedIndoors }.prefix(3); if !next.isEmpty { Part("What could go there next") { VStack(spacing: 8) { ForEach(next) { k in Row(photo: .asset(k.plant.id), k.plant.name, k.timing.say(m.today).text, arrow: false) } } } } }
+                if let s = m.garden.space(p.spaceID), !s.indoors { let next = Picks.now(c, on: m.today, spaces: [s]).filter { $0.plant.id != p.plantID && $0.timing.window?.way != .seedIndoors }.prefix(3); if !next.isEmpty { Part("What could go there next") { VStack(spacing: 14) { ForEach(next) { k in Row(photo: .asset(k.plant.id), k.plant.name, k.timing.say(m.today).text, arrow: false) } } } } }
             } foot: { Button("Save") { let t = text.trimmingCharacters(in: .whitespacesAndNewlines); m.change { g in if let i = g.plantings.firstIndex(where: { $0.id == id }) { g.plantings[i].ended = m.today; g.plantings[i].ending = how; if g.plantings[i].started == nil { g.plantings[i].started = min(p.planned, m.today) } }; for k in g.troubles.indices where g.troubles[k].plantingID == id { g.troubles[k].closed = g.troubles[k].closed ?? m.today }; g.entries.append(Note(day: m.today, kind: .finished, plantingID: id, spaceID: p.spaceID, plantID: p.plantID, text: t.isEmpty ? nil : t)) }; m.panel = nil; m.say("Moved to your past plants.") }.buttonStyle(MainButton()).disabled(how == nil).accessibilityIdentifier("saveEnd") }
         } else { Gone() }
     }

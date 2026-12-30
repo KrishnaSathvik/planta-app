@@ -33,8 +33,8 @@
    "From now on, water only when the soil below the surface feels dry."
   ],
   "dont": [
-   "Don't water just because it looks droopy. Check the soil first.",
-   "Don't water on a fixed schedule."
+   "Don’t water just because it looks droopy. Check the soil first.",
+   "Don’t water on a fixed schedule."
   ],
   "watch": "New leaves should come in green and firm once the soil has had time to dry.",
   "checkAgainDays": 7,
@@ -103,8 +103,8 @@
    "In the garden, cover bare soil around the plant with straw or shredded leaves to hold the water in."
   ],
   "dont": [
-   "Don't give quick little sprinkles. They don't reach the roots.",
-   "Don't leave a pot standing in water to make up for it."
+   "Don’t give quick little sprinkles. They don’t reach the roots.",
+   "Don’t leave a pot standing in water to make up for it."
   ],
   "watch": "It should stand up again after a deep drink. Crisp brown parts stay brown, so look at the new leaves.",
   "checkAgainDays": 2,
@@ -161,13 +161,13 @@
   "doNow": [
    "Check the soil at finger depth every day, and water in the morning if it is dry.",
    "Move pots into the shade.",
-   "Hang a sheet or shade cloth several inches above plants you can't move.",
+   "Hang a sheet or shade cloth several inches above plants you can’t move.",
    "Cover bare soil with mulch to keep the roots cooler."
   ],
   "dont": [
-   "Don't feed it during a heat wave.",
-   "Don't plant or move anything until it cools down.",
-   "Don't let the shade cover touch the leaves."
+   "Don’t feed it during a heat wave.",
+   "Don’t plant or move anything until it cools down.",
+   "Don’t let the shade cover touch the leaves."
   ],
   "watch": "Leaves should lift again in the evening and look normal once the weather cools. Rolled tomato leaves do no harm.",
   "checkAgainDays": 3,
@@ -224,12 +224,12 @@
    "Replant warm weather crops like tomatoes, peppers and beans if they have collapsed."
   ],
   "dont": [
-   "Don't feed it to speed things up.",
-   "Don't prune until you can see which parts are dry and dead."
+   "Don’t feed it to speed things up.",
+   "Don’t prune until you can see which parts are dry and dead."
   ],
   "watch": "Look for fresh green growth over the next few weeks. Light damage is usually outgrown.",
   "checkAgainDays": 7,
-  "getHelp": "Ask your county extension office if a fruit bush or a plant you've had for years shows no new growth after a few weeks.",
+  "getHelp": "Ask your county extension office if a fruit bush or a plant you’ve had for years shows no new growth after a few weeks.",
   "sources": [
    {
     "title": "Iowa State University Extension: Cold and Freeze Damage to Garden Plants",
@@ -277,12 +277,12 @@
    "Look for spots or chewed leaves, because leaf loss is often what lets the sun in."
   ],
   "dont": [
-   "Don't strip leaves off a fruiting plant in hot weather.",
-   "Don't let floppy stems sprawl open. A cage helps leaves cover the fruit."
+   "Don’t strip leaves off a fruiting plant in hot weather.",
+   "Don’t let floppy stems sprawl open. A cage helps leaves cover the fruit."
   ],
   "watch": "New fruit growing under leaves should be clean.",
   "checkAgainDays": 7,
-  "getHelp": "If the plant is losing lots of leaves and you can't tell why, show it to a Master Gardener.",
+  "getHelp": "If the plant is losing lots of leaves and you can’t tell why, show it to a Master Gardener.",
   "sources": [
    {
     "title": "University of Maryland Extension: Sunscald of Vegetables",
@@ -313,7 +313,7 @@
    "allLeaves"
   ],
   "looks": "White or tan papery patches on leaves that got the most sun, a few days after the plant moved outside or to a brighter spot.",
-  "tellApart": "Parts of the leaf that were shaded stay bright green. The patches don't spread to new leaves.",
+  "tellApart": "Parts of the leaf that were shaded stay bright green. The patches don’t spread to new leaves.",
   "favors": [
    "newlyPlanted",
    "hot"
@@ -326,8 +326,8 @@
    "Next time, start with a few hours outside and build up over 10 to 14 days."
   ],
   "dont": [
-   "Don't pull the plant out. It usually grows past this.",
-   "Don't move plants straight from indoors into full sun and wind."
+   "Don’t pull the plant out. It usually grows past this.",
+   "Don’t move plants straight from indoors into full sun and wind."
   ],
   "watch": "Damaged patches stay pale, but new leaves should be green and healthy.",
   "checkAgainDays": 7,
@@ -369,7 +369,7 @@
    "wholePlant"
   ],
   "looks": "Long, thin stems that lean toward the light, with faded leaves and few flowers.",
-  "tellApart": "Plants that lack food go yellow from the bottom up but don't stretch or lean.",
+  "tellApart": "Plants that lack food go yellow from the bottom up but don’t stretch or lean.",
   "favors": [
    "shade"
   ],
@@ -381,10 +381,10 @@
    "Outside, trim back whatever is shading it if you can. Tomatoes, peppers and eggplant need at least six hours of sun."
   ],
   "dont": [
-   "Don't jump from a dim corner to strong sun in one go. Leaves can burn.",
-   "Don't feed it to make up for low light."
+   "Don’t jump from a dim corner to strong sun in one go. Leaves can burn.",
+   "Don’t feed it to make up for low light."
   ],
-  "watch": "New growth should be shorter, sturdier and greener. Stretched stems won't shrink back.",
+  "watch": "New growth should be shorter, sturdier and greener. Stretched stems won’t shrink back.",
   "checkAgainDays": 14,
   "getHelp": "If it is in good light and still stretching or fading, ask a Master Gardener helpline.",
   "sources": [
@@ -439,8 +439,8 @@
    "Before planting next time, mix compost into the soil."
   ],
   "dont": [
-   "Don't give more than the label says. Too much burns roots and means fewer fruits.",
-   "Don't feed a plant that is wilting from heat or dry soil."
+   "Don’t give more than the label says. Too much burns roots and means fewer fruits.",
+   "Don’t feed a plant that is wilting from heat or dry soil."
   ],
   "watch": "New leaves should come in a deeper green. The oldest yellow leaves may still drop.",
   "checkAgainDays": 14,
@@ -497,8 +497,8 @@
    "Small pots with a heavy crust do better in fresh potting mix."
   ],
   "dont": [
-   "Don't feed again to perk it up.",
-   "Don't let the pot sit in the water that drains out."
+   "Don’t feed again to perk it up.",
+   "Don’t let the pot sit in the water that drains out."
   ],
   "watch": "Brown edges stay brown. New leaves should come in without them.",
   "checkAgainDays": 14,
@@ -546,8 +546,8 @@
    "Water until it runs out the bottom."
   ],
   "dont": [
-   "Don't just water more often. Water runs past packed roots without soaking in.",
-   "Don't pick a pot that is far too big. Extra soil stays wet for too long."
+   "Don’t just water more often. Water runs past packed roots without soaking in.",
+   "Don’t pick a pot that is far too big. Extra soil stays wet for too long."
   ],
   "watch": "It should stay perky for longer between waterings.",
   "checkAgainDays": 14,
@@ -609,13 +609,13 @@
    "In the garden, pull back thick mulch so the soil can dry."
   ],
   "dont": [
-   "Don't add water until you've felt the soil.",
-   "Don't move soil from this spot to other plants.",
-   "Don't use the same tools on other plants without cleaning them."
+   "Don’t add water until you’ve felt the soil.",
+   "Don’t move soil from this spot to other plants.",
+   "Don’t use the same tools on other plants without cleaning them."
   ],
   "watch": "A plant with some firm roots left may put out new growth. If it keeps going downhill, it is kinder to let it go.",
   "checkAgainDays": 5,
-  "getHelp": "Take or send a sample to your state's plant clinic before treating it. Several kinds of rot look alike.",
+  "getHelp": "Take or send a sample to your state’s plant clinic before treating it. Several kinds of rot look alike.",
   "sources": [
    {
     "title": "University of Wisconsin Extension: Root Rots in the Garden",
@@ -644,7 +644,7 @@
   "where": [
    "wholePlant"
   ],
-  "looks": "A plant droops or stands still for a while after you plant it. Its roots were disturbed and can't drink enough yet.",
+  "looks": "A plant droops or stands still for a while after you plant it. Its roots were disturbed and can’t drink enough yet.",
   "tellApart": "It starts right after planting. If a plant that was growing well suddenly droops, look for another cause.",
   "favors": [
    "newlyPlanted",
@@ -659,8 +659,8 @@
    "Spread a thin layer of mulch around it."
   ],
   "dont": [
-   "Don't dig it up to check the roots.",
-   "Don't plant in the middle of a hot, sunny day. Late afternoon or a cloudy day is easier on it."
+   "Don’t dig it up to check the roots.",
+   "Don’t plant in the middle of a hot, sunny day. Late afternoon or a cloudy day is easier on it."
   ],
   "watch": "Fresh new leaves mean the roots have taken hold.",
   "checkAgainDays": 5,
@@ -713,8 +713,8 @@
    "Keep picking what is ripe so the plant keeps going."
   ],
   "dont": [
-   "Don't feed it to bring back the flowers.",
-   "Don't pull it out. It often starts again when the weather eases."
+   "Don’t feed it to bring back the flowers.",
+   "Don’t pull it out. It often starts again when the weather eases."
   ],
   "watch": "New flowers should start holding on once days and nights are milder.",
   "checkAgainDays": 14,
@@ -777,15 +777,15 @@
    "Pick off misshapen fruit so the plant makes more flowers."
   ],
   "dont": [
-   "Don't spray for bugs while the plant is flowering. It can kill bees.",
-   "Don't worry about the first flowers dropping. That is normal."
+   "Don’t spray for bugs while the plant is flowering. It can kill bees.",
+   "Don’t worry about the first flowers dropping. That is normal."
   ],
   "watch": "Fruit usually starts to come within a few weeks, as more female flowers open and the weather suits bees.",
   "checkAgainDays": 10,
-  "getHelp": "Ask a local expert if both kinds of flowers are open, you've moved the pollen yourself and fruit still fails.",
+  "getHelp": "Ask a local expert if both kinds of flowers are open, you’ve moved the pollen yourself and fruit still fails.",
   "sources": [
    {
-    "title": "Iowa State University Extension: My squash plants are blooming heavily, but aren't producing many fruit. Why?",
+    "title": "Iowa State University Extension: My squash plants are blooming heavily, but aren’t producing many fruit. Why?",
     "url": "https://yardandgarden.extension.iastate.edu/faq/my-squash-plants-are-blooming-heavily-arent-producing-many-fruit-why",
     "for": "male flowers first, waiting a few weeks"
    },
@@ -841,11 +841,11 @@
   "doNow": [
    "Stop feeding for now.",
    "Check it gets at least six hours of sun, since shade can do the same thing.",
-   "If you feed again later, follow the label and don't go over it."
+   "If you feed again later, follow the label and don’t go over it."
   ],
   "dont": [
-   "Don't add more plant food to push it to fruit.",
-   "Don't take a big leafy plant as a sign it needs more."
+   "Don’t add more plant food to push it to fruit.",
+   "Don’t take a big leafy plant as a sign it needs more."
   ],
   "watch": "Flowers should appear as the extra food gets used up. It takes patience.",
   "checkAgainDays": 14,
@@ -906,15 +906,15 @@
   "doNow": [
    "Pick split fruit now and use it soon.",
    "When a lot of rain is coming, pick fruit that is nearly ripe.",
-   "Water deeply and evenly, and mulch so the soil doesn't swing from dry to soaked."
+   "Water deeply and evenly, and mulch so the soil doesn’t swing from dry to soaked."
   ],
   "dont": [
-   "Don't let the soil dry out and then flood it.",
-   "Don't leave split fruit on the plant."
+   "Don’t let the soil dry out and then flood it.",
+   "Don’t leave split fruit on the plant."
   ],
   "watch": "New fruit should ripen whole if the soil stays evenly damp. Some big tomato types split more than others.",
   "checkAgainDays": 7,
-  "getHelp": "You don't usually need help with this. Ask if cracked fruit also has dark or fuzzy patches.",
+  "getHelp": "You don’t usually need help with this. Ask if cracked fruit also has dark or fuzzy patches.",
   "sources": [
    {
     "title": "University of Maryland Extension: Cracking of Vegetables",
@@ -959,14 +959,14 @@
   "spreads": false,
   "doNow": [
    "Pick off the affected fruit.",
-   "Water deeply about once a week when it doesn't rain, so the soil stays evenly damp.",
+   "Water deeply about once a week when it doesn’t rain, so the soil stays evenly damp.",
    "Spread mulch around the plant."
   ],
   "dont": [
-   "Don't let the soil swing between dry and soaked.",
-   "Don't give extra plant food. Too much can make it worse."
+   "Don’t let the soil swing between dry and soaked.",
+   "Don’t give extra plant food. Too much can make it worse."
   ],
-  "watch": "Later fruit should be clean once watering is steady. It isn't catching.",
+  "watch": "Later fruit should be clean once watering is steady. It isn’t catching.",
   "checkAgainDays": 10,
   "getHelp": "If it keeps happening with steady water, ask your county extension office about a soil test.",
   "sources": [
@@ -1010,10 +1010,10 @@
    "Snip off the brown tips if they bother you."
   ],
   "dont": [
-   "Don't water more than it needs to make up for dry air.",
-   "Don't let it dry out for long stretches either."
+   "Don’t water more than it needs to make up for dry air.",
+   "Don’t let it dry out for long stretches either."
   ],
-  "watch": "Brown tips won't turn green again. New leaves should stay green to the end.",
+  "watch": "Brown tips won’t turn green again. New leaves should stay green to the end.",
   "checkAgainDays": 14,
   "getHelp": "Ask a Master Gardener helpline if browning spreads into the middle of leaves.",
   "sources": [
@@ -1058,16 +1058,16 @@
   "spreads": false,
   "doNow": [
    "Pick what you can today and taste a leaf first.",
-   "Keep the soil damp and mulched to slow down the ones that haven't started.",
+   "Keep the soil damp and mulched to slow down the ones that haven’t started.",
    "Plan the next sowing for cooler weather in spring or fall."
   ],
   "dont": [
-   "Don't wait for it to go back to normal. It won't.",
-   "Don't crowd the next batch."
+   "Don’t wait for it to go back to normal. It won’t.",
+   "Don’t crowd the next batch."
   ],
   "watch": "Once a stalk is up, that plant is nearly done. Check the others each day in warm weather.",
   "checkAgainDays": 3,
-  "getHelp": "You don't need help with this one. A Master Gardener can suggest kinds that stand heat better where you live.",
+  "getHelp": "You don’t need help with this one. A Master Gardener can suggest kinds that stand heat better where you live.",
   "sources": [
    {
     "title": "University of Maryland Extension: Flower Stalks Form or Bolting of Vegetables",
@@ -1114,12 +1114,12 @@
    "If it lasts after warm weather comes, give a balanced plant food, following the label."
   ],
   "dont": [
-   "Don't keep young plants in small pots for too long before planting.",
-   "Don't overfeed to fix the color."
+   "Don’t keep young plants in small pots for too long before planting.",
+   "Don’t overfeed to fix the color."
   ],
   "watch": "New leaves should come in green once the roots settle and the days warm up.",
   "checkAgainDays": 14,
-  "getHelp": "Ask your county extension office about a soil test if it doesn't clear in warm weather.",
+  "getHelp": "Ask your county extension office about a soil test if it doesn’t clear in warm weather.",
   "sources": [
    {
     "title": "University of Maryland Extension: Nutrient Deficiency of Vegetable Plants",
@@ -1166,12 +1166,12 @@
   "doNow": [
    "Take off the spotted leaves on a dry day and put them in the trash.",
    "Water at the base and keep the leaves dry.",
-   "Mulch under the plant so rain can't splash soil onto it.",
+   "Mulch under the plant so rain can’t splash soil onto it.",
    "Once it is fruiting, remove the lowest few leaf stems so air can move."
   ],
   "dont": [
-   "Don't touch the plants while they are wet.",
-   "Don't put the leaves in a regular compost pile."
+   "Don’t touch the plants while they are wet.",
+   "Don’t put the leaves in a regular compost pile."
   ],
   "watch": "Old spots stay. You want the leaves higher up to stay clean over the next week or two.",
   "checkAgainDays": 7,
@@ -1235,8 +1235,8 @@
    "Tie up floppy stems so air can move."
   ],
   "dont": [
-   "Don't wet the leaves when you water.",
-   "Don't plant tomatoes, potatoes or peppers in the same spot for the next two years."
+   "Don’t wet the leaves when you water.",
+   "Don’t plant tomatoes, potatoes or peppers in the same spot for the next two years."
   ],
   "watch": "Plants can carry on fruiting with some spots. The top leaves should stay mostly clean.",
   "checkAgainDays": 7,
@@ -1292,9 +1292,9 @@
    "Check nearby tomatoes and potatoes every day."
   ],
   "dont": [
-   "Don't compost any of it.",
-   "Don't leave sick plants standing. It rides the wind to other gardens.",
-   "Don't can fruit or store potatoes from a sick plant."
+   "Don’t compost any of it.",
+   "Don’t leave sick plants standing. It rides the wind to other gardens.",
+   "Don’t can fruit or store potatoes from a sick plant."
   ],
   "watch": "There is no cure once it shows. Success means the plants nearby stay clean.",
   "checkAgainDays": 1,
@@ -1354,8 +1354,8 @@
    "Clear away old leaves at the end of the season."
   ],
   "dont": [
-   "Don't give extra plant food. Soft new growth catches it more easily.",
-   "Don't pull out a plant that is still growing and fruiting well."
+   "Don’t give extra plant food. Soft new growth catches it more easily.",
+   "Don’t pull out a plant that is still growing and fruiting well."
   ],
   "watch": "The plant can keep going with some powder on it. New leaves should be mostly green.",
   "checkAgainDays": 10,
@@ -1421,8 +1421,8 @@
    "Water at the base, early in the day."
   ],
   "dont": [
-   "Don't handle the plants while they are wet.",
-   "Don't water over the leaves in the evening."
+   "Don’t handle the plants while they are wet.",
+   "Don’t water over the leaves in the evening."
   ],
   "watch": "It spreads fast in warm, wet weather, so look every day or two. You want new leaves to stay clean on both sides.",
   "checkAgainDays": 2,
@@ -1483,8 +1483,8 @@
    "Pull out plants that are badly hit and throw them away."
   ],
   "dont": [
-   "Don't pick or prune while leaves are wet. That is how it moves around.",
-   "Don't save seed from sick plants."
+   "Don’t pick or prune while leaves are wet. That is how it moves around.",
+   "Don’t save seed from sick plants."
   ],
   "watch": "Dry weather slows it down. New leaves should come in clean.",
   "checkAgainDays": 7,
@@ -1521,7 +1521,7 @@
    "wholePlant"
   ],
   "looks": "Young sprouts flop over because the stem goes thin and soft right at the soil. Some seeds never come up.",
-  "tellApart": "Stretched sprouts lean toward the light but their stems aren't soft. Stems cut clean through at the soil point to a cutworm.",
+  "tellApart": "Stretched sprouts lean toward the light but their stems aren’t soft. Stems cut clean through at the soil point to a cutworm.",
   "favors": [
    "overwatered",
    "wet",
@@ -1538,13 +1538,13 @@
    "If most are gone, start again with new potting mix and clean trays."
   ],
   "dont": [
-   "Don't reuse the old mix.",
-   "Don't start seeds in garden soil or compost.",
-   "Don't feed sprouts until they have a few real leaves."
+   "Don’t reuse the old mix.",
+   "Don’t start seeds in garden soil or compost.",
+   "Don’t feed sprouts until they have a few real leaves."
   ],
   "watch": "Fallen sprouts rarely recover. The ones left should stand firm over the next few days.",
   "checkAgainDays": 2,
-  "getHelp": "If it happens in every tray, ask your state's plant clinic what is behind it.",
+  "getHelp": "If it happens in every tray, ask your state’s plant clinic what is behind it.",
   "sources": [
    {
     "title": "University of Minnesota Extension: How to prevent seedling damping off",
@@ -1606,10 +1606,10 @@
    "Next time, pick a kind labeled as resistant and plant it somewhere else, or in a pot with fresh mix."
   ],
   "dont": [
-   "Don't put tomatoes or their relatives back in that spot for at least three years.",
-   "Don't move soil from there to other beds."
+   "Don’t put tomatoes or their relatives back in that spot for at least three years.",
+   "Don’t move soil from there to other beds."
   ],
-  "watch": "There is no cure. It lives in the soil and doesn't jump from leaf to leaf, so other plants may be fine.",
+  "watch": "There is no cure. It lives in the soil and doesn’t jump from leaf to leaf, so other plants may be fine.",
   "checkAgainDays": 7,
   "getHelp": "Many things cause wilting. Show a cut stem to your county extension office before you give up on the plant.",
   "sources": [
@@ -1658,8 +1658,8 @@
    "Leave ladybugs and their young alone. They eat aphids."
   ],
   "dont": [
-   "Don't reach for bug spray first. It also kills the insects that help you.",
-   "Don't panic. Most plants shrug them off."
+   "Don’t reach for bug spray first. It also kills the insects that help you.",
+   "Don’t panic. Most plants shrug them off."
   ],
   "watch": "Numbers should drop within a week or two as you rinse and helpful insects move in.",
   "checkAgainDays": 4,
@@ -1718,8 +1718,8 @@
    "Move an indoor plant away from the others."
   ],
   "dont": [
-   "Don't use a general bug spray. It can make mites worse.",
-   "Don't let the plant dry out or give it extra plant food."
+   "Don’t use a general bug spray. It can make mites worse.",
+   "Don’t let the plant dry out or give it extra plant food."
   ],
   "watch": "Marked leaves stay marked. New leaves should be clean and webs should not come back.",
   "checkAgainDays": 4,
@@ -1757,7 +1757,7 @@
    "underLeaves"
   ],
   "looks": "A puff of tiny white insects flies up when you brush the plant. Leaves turn yellow and may feel sticky.",
-  "tellApart": "Aphids also leave leaves sticky but don't take off in a cloud.",
+  "tellApart": "Aphids also leave leaves sticky but don’t take off in a cloud.",
   "favors": [
    "hot",
    "dry"
@@ -1771,8 +1771,8 @@
    "Move an indoor plant away from the others."
   ],
   "dont": [
-   "Don't bring a new plant home without tapping it to see if anything flies up.",
-   "Don't use a general bug spray. It kills the insects that eat whiteflies."
+   "Don’t bring a new plant home without tapping it to see if anything flies up.",
+   "Don’t use a general bug spray. It kills the insects that eat whiteflies."
   ],
   "watch": "Fewer should fly up each time you check. Outdoors, helpful insects often catch up later in the season.",
   "checkAgainDays": 5,
@@ -1828,12 +1828,12 @@
    "If one has white bits like grains of rice on its back, leave it. Tiny wasps are already dealing with it."
   ],
   "dont": [
-   "Don't spray the whole plant. Picking them off is usually enough.",
-   "Don't kill the ones carrying white cocoons."
+   "Don’t spray the whole plant. Picking them off is usually enough.",
+   "Don’t kill the ones carrying white cocoons."
   ],
   "watch": "No fresh droppings and no new bare stems. Check every day or two for a week.",
   "checkAgainDays": 2,
-  "getHelp": "Ask for help only if leaves keep disappearing and you can't find what is eating them.",
+  "getHelp": "Ask for help only if leaves keep disappearing and you can’t find what is eating them.",
   "sources": [
    {
     "title": "University of Maryland Extension: Tobacco and Tomato Hornworm on Vegetables",
@@ -1873,16 +1873,16 @@
   "doNow": [
    "Look on both sides of each leaf and pick caterpillars off into soapy water.",
    "Rub off any small yellow or white eggs.",
-   "Cover the plants with a light garden cloth so butterflies can't lay more.",
+   "Cover the plants with a light garden cloth so butterflies can’t lay more.",
    "Soak picked heads in salty water before cooking. Any worms float up."
   ],
   "dont": [
-   "Don't cover plants without checking for caterpillars first.",
-   "Don't worry about a few holes on a big plant."
+   "Don’t cover plants without checking for caterpillars first.",
+   "Don’t worry about a few holes on a big plant."
   ],
   "watch": "New leaves in the middle should be whole. Look at least once a week.",
   "checkAgainDays": 4,
-  "getHelp": "Ask a local expert if young plants are losing a lot of leaf or heads won't form.",
+  "getHelp": "Ask a local expert if young plants are losing a lot of leaf or heads won’t form.",
   "sources": [
    {
     "title": "University of Minnesota Extension: Caterpillars on cole crops",
@@ -1926,7 +1926,7 @@
    "newLeaves"
   ],
   "looks": "Leaves look peppered with tiny round holes. Shiny black or brown specks jump away when you touch the plant.",
-  "tellApart": "Caterpillars and slugs leave bigger, ragged holes, and they don't jump.",
+  "tellApart": "Caterpillars and slugs leave bigger, ragged holes, and they don’t jump.",
   "favors": [
    "hot",
    "dry",
@@ -1940,8 +1940,8 @@
    "Take the cloth off plants that need bees once they flower."
   ],
   "dont": [
-   "Don't leave old plant scraps around. The beetles spend winter there.",
-   "Don't give up on older plants with a few holes."
+   "Don’t leave old plant scraps around. The beetles spend winter there.",
+   "Don’t give up on older plants with a few holes."
   ],
   "watch": "New leaves should have fewer holes. Young eggplants need the most watching.",
   "checkAgainDays": 5,
@@ -1988,12 +1988,12 @@
    "If the vine is dead, seal it in a bag and put it in the trash."
   ],
   "dont": [
-   "Don't cut right through the stem.",
-   "Don't leave dead vines on the ground. The grubs move into the soil."
+   "Don’t cut right through the stem.",
+   "Don’t leave dead vines on the ground. The grubs move into the soil."
   ],
-  "watch": "If it worked, the vine should perk up and grow new leaves. Some plants don't make it.",
+  "watch": "If it worked, the vine should perk up and grow new leaves. Some plants don’t make it.",
   "checkAgainDays": 3,
-  "getHelp": "Send photos of the stem to a Master Gardener if it wilts and you can't find a hole.",
+  "getHelp": "Send photos of the stem to a Master Gardener if it wilts and you can’t find a hole.",
   "sources": [
    {
     "title": "University of Maryland Extension: Squash Vine Borer on Vegetables",
@@ -2030,7 +2030,7 @@
    "allLeaves"
   ],
   "looks": "Small pale dots on leaves that later turn yellow, brown and tattered. Shiny bronze eggs sit in tidy groups under the leaves.",
-  "tellApart": "Vine borers wilt the plant from a hole in the stem. With squash bugs you'll see eggs or bugs on the leaves.",
+  "tellApart": "Vine borers wilt the plant from a hole in the stem. With squash bugs you’ll see eggs or bugs on the leaves.",
   "favors": [],
   "serious": 2,
   "spreads": true,
@@ -2040,8 +2040,8 @@
    "Lay a board near the plant overnight. In the morning, lift it and get rid of the bugs hiding there."
   ],
   "dont": [
-   "Don't leave deep mulch right around the plant if there are lots of bugs. They hide in it.",
-   "Don't leave old vines in the garden after the season."
+   "Don’t leave deep mulch right around the plant if there are lots of bugs. They hide in it.",
+   "Don’t leave old vines in the garden after the season."
   ],
   "watch": "Fewer eggs each time you look, and new leaves without dots.",
   "checkAgainDays": 3,
@@ -2097,8 +2097,8 @@
    "Move stones, boards and thick mulch away from the plants."
   ],
   "dont": [
-   "Don't water in the evening.",
-   "Don't let leaves lie on wet soil."
+   "Don’t water in the evening.",
+   "Don’t let leaves lie on wet soil."
   ],
   "watch": "Fewer slugs under the board each morning and no new holes.",
   "checkAgainDays": 3,
@@ -2140,12 +2140,12 @@
    "Pull nearby nightshade weeds."
   ],
   "dont": [
-   "Don't plant potatoes in the same spot next year.",
-   "Don't leave old potato plants lying around after harvest."
+   "Don’t plant potatoes in the same spot next year.",
+   "Don’t leave old potato plants lying around after harvest."
   ],
   "watch": "Less chewing on new leaves. Potatoes can lose some leaf before they flower and still do well.",
   "checkAgainDays": 3,
-  "getHelp": "Ask your county extension office if a third of the leaves are gone or picking can't keep up.",
+  "getHelp": "Ask your county extension office if a third of the leaves are gone or picking can’t keep up.",
   "sources": [
    {
     "title": "University of Minnesota Extension: Colorado potato beetle",
@@ -2187,8 +2187,8 @@
    "Cover plants with fine netting, but not while they need bees."
   ],
   "dont": [
-   "Don't hang a beetle trap. It draws in more than it catches.",
-   "Don't spray plants that are in flower."
+   "Don’t hang a beetle trap. It draws in more than it catches.",
+   "Don’t spray plants that are in flower."
   ],
   "watch": "Fewer beetles each morning. Healthy, established plants cope with some lacy leaves.",
   "checkAgainDays": 2,
@@ -2239,8 +2239,8 @@
    "Try watering from a tray below for 15 to 30 minutes, then pour off the rest."
   ],
   "dont": [
-   "Don't keep the soil wet all the time.",
-   "Don't let the plant dry out so far that it wilts."
+   "Don’t keep the soil wet all the time.",
+   "Don’t let the plant dry out so far that it wilts."
   ],
   "watch": "Fewer flies each week as the soil stays drier on top.",
   "checkAgainDays": 7,
@@ -2290,8 +2290,8 @@
    "Check around the drain holes too, since they hide there."
   ],
   "dont": [
-   "Don't put it back with your other plants until you've seen none for a couple of weeks.",
-   "Don't hang on to a badly covered plant unless it is special to you."
+   "Don’t put it back with your other plants until you’ve seen none for a couple of weeks.",
+   "Don’t hang on to a badly covered plant unless it is special to you."
   ],
   "watch": "It takes a few rounds. Look once a week until no new fluff appears.",
   "checkAgainDays": 7,

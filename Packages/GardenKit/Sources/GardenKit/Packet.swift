@@ -20,7 +20,8 @@ public enum PacketReader {
         return any ? v : nil
     }
     /// Reads lines of text, top to bottom. Leaves out anything it can't find.
-    public static func read(_ lines: [String], today: Int, lib: Library = .shared) -> PacketFacts {
+    public static func read(_ raw: [String], today: Int, lib: Library = .shared) -> PacketFacts {
+        let lines = raw.map { $0.replacingOccurrences(of: "’", with: "'") }
         var f = PacketFacts(); let all = lines.joined(separator: "\n"), num = #"(\d+(?:\s*\d/\d)?|\d?\s?[½¼¾⅛]|\d/\d)"#, inch = #"\s*(?:"|”|''|in\b|in\.|inch(?:es)?)"#
         f.company = companies.first { all.range(of: $0, options: .caseInsensitive) != nil }
         // Longest plant name wins, so "Cherry tomato" beats "Tomato".

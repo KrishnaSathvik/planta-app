@@ -82,11 +82,11 @@ struct SaidView: View {
             switch s {
             case .plant(let i): if let p = Library.shared[i] { NavigationLink(value: Route.plant(i)) { PhotoView(.asset(i)).frame(height: 190).clipShape(.rect(cornerRadius: 22, style: .continuous)).overlay(alignment: .bottomTrailing) { EmptyView() } }.buttonStyle(Press()).accessibilityLabel("Open \(p.name)") }
             case .window(let i): if let p = Library.shared[i] { NavigationLink(value: Route.plant(i)) { HStack(spacing: 14) { PhotoView(.asset(i)).frame(width: 84, height: 84).clipShape(.rect(cornerRadius: 18, style: .continuous)); Text("Open \(p.name.lowercased())").font(.semi(17)).foregroundStyle(Ink.greenText); Spacer() } }.buttonStyle(Press()); PlantYear(plant: p, climate: c, year: m.today.year, today: m.today) }
-            case .water(let i): if let x = m.garden.space(i), let k = Water.check(x, m.garden, m.weather, on: m.today) { HStack(alignment: .bottom, spacing: 26) { RainGauge(had: k.had, coming: k.coming, need: k.need).frame(width: 48, height: 130).padding(.leading, 6); WaterDays(check: k, today: m.today).frame(height: 130) } }
-            case .frost: if let p = m.garden.place { SeasonBand(climate: c, lat: p.lat, today: m.today); Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("This week", Ink.main)) }
+            case .water(let i): if let x = m.garden.space(i), let k = Water.check(x, m.garden, m.weather, on: m.today) { WaterGauge(had: k.had, coming: k.coming, need: k.need) }
+            case .frost: if let p = m.garden.place { SeasonBand(climate: c, lat: p.lat, today: m.today); Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("Today", Ink.main)) }
             case .forecast: if let w = m.weather { WeekTemps(days: w.days.filter { $0.day >= m.today && $0.day <= m.today + 6 }, today: m.today).frame(height: 190) }
             case .problem(let i): NavigationLink(value: Route.problem(i, nil)) { Row(photo: .asset("problem-\(i)"), Library.shared.problem(i)?.name ?? "") }.buttonStyle(Press())
-            case .jobs: VStack(spacing: 6) { ForEach(m.jobs.prefix(4)) { JobRow(job: $0, canTick: false) } }
+            case .jobs: VStack(spacing: 14) { ForEach(m.jobs.prefix(4)) { JobRow(job: $0, canTick: false) } }
             case .compare(let a, let b): HStack(spacing: 12) { ForEach([a, b], id: \.self) { i in NavigationLink(value: Route.plant(i)) { VStack(alignment: .leading, spacing: 8) { PhotoView(.asset(i)).frame(height: 130).clipShape(.rect(cornerRadius: 20, style: .continuous)); Text(Library.shared[i]?.name ?? "").font(.semi(16)).foregroundStyle(Ink.main) } }.buttonStyle(Press()) } }
             case .none: EmptyView()
             }
@@ -119,10 +119,11 @@ struct WhatsWrongFlow: View {
     @State private var d: WrongDraft
     @State private var other = false
     @State private var shown = 0
+    @State private var more = false
     init(planting: UUID?) { var x = Drafts.wrong ?? WrongDraft(); if let planting { x.planting = planting; x.step = max(1, x.step) }; _d = State(initialValue: x) }
     private var plant: Plant? { d.plant.flatMap { Library.shared[$0] } ?? m.garden.planting(d.planting)?.plant }
     var body: some View {
-        SheetFrame(["Which plant?", "A photo", "What do you see?", "Where is it?", "What it could be"][min(4, d.step)]) {
+        SheetFrame("Step \(min(5, d.step + 1)) of 5") {
             switch d.step {
             case 0: which
             case 1: photo
@@ -146,7 +147,7 @@ struct WhatsWrongFlow: View {
     private var which: some View {
         VStack(alignment: .leading, spacing: 18) {
             Headline("Which plant looks sick?")
-            VStack(spacing: 8) {
+            VStack(spacing: 14) {
                 ForEach(m.garden.growing) { p in Button { d.planting = p.id; d.plant = nil; d.step = 1 } label: { Row(photo: m.garden.picture(p, on: m.today), p.title, m.space(p)) }.buttonStyle(Press()).accessibilityIdentifier("which-\(p.plantID)") }
                 Button { other = true } label: { Row(symbol: "magnifyingglass", "Another plant", "One that isn’t in your garden here") }.buttonStyle(Press()).accessibilityIdentifier("which-other")
             }
@@ -162,8 +163,9 @@ struct WhatsWrongFlow: View {
     private var signs: some View {
         VStack(alignment: .leading, spacing: 20) {
             Headline("What do you see on your \(plant?.many ?? "plant")?", "Pick everything that fits.")
-            let known = Set(Library.shared.problems.filter { q in plant.map { q.affects($0) } ?? true }.flatMap(\.signs))
-            Grid2 { ForEach(Sign.all.filter { known.contains($0.id) }) { s in SignTile(sign: s, on: d.signs.contains(s.id)) { if d.signs.remove(s.id) == nil { d.signs.insert(s.id) } } } }
+            let all = plant.map { Sign.likely(on: $0) } ?? Sign.all, top = all.prefix(8), list = more ? all : all.filter { s in top.contains(s) || d.signs.contains(s.id) }
+            Grid2 { ForEach(list) { s in SignTile(sign: s, on: d.signs.contains(s.id)) { if d.signs.remove(s.id) == nil { d.signs.insert(s.id) } } } }
+            if !more, all.count > 8 { Button("Something else") { withAnimation(.snappy) { more = true } }.buttonStyle(TextButton()).accessibilityIdentifier("moreSigns") }
         }
     }
     private var places: some View {
@@ -194,7 +196,7 @@ struct WhatsWrongFlow: View {
             Part("What to do today") { Numbered(lines: q.doNow) }
             if a.count > 1 {
                 Part("Doesn’t look like it? It could be") {
-                    VStack(spacing: 8) { ForEach(Array(a.enumerated()).filter { $0.offset != shown }.prefix(4), id: \.element.id) { i, x in Button { withAnimation(.snappy) { shown = i } } label: { Row(photo: Pictures.has("problem-\(x.id)") ? .asset("problem-\(x.id)") : nil, symbol: Pictures.has("problem-\(x.id)") ? nil : "leaf", tint: Ink.orange, x.problem.name, x.problem.looks.split(separator: ".").first.map { "\($0)." }) }.buttonStyle(Press()).accessibilityIdentifier("guess-\(i)") } }
+                    VStack(spacing: 14) { ForEach(Array(a.enumerated()).filter { $0.offset != shown }.prefix(4), id: \.element.id) { i, x in Button { withAnimation(.snappy) { shown = i } } label: { Row(photo: Pictures.has("problem-\(x.id)") ? .asset("problem-\(x.id)") : nil, symbol: Pictures.has("problem-\(x.id)") ? nil : "leaf", tint: Ink.orange, x.problem.name, x.problem.looks.split(separator: ".").first.map { "\($0)." }) }.buttonStyle(Press()).accessibilityIdentifier("guess-\(i)") } }
                 }
             }
             Text("This compares what you picked with known problems. It can be wrong. If the plant matters a lot to you, ask your county extension office before you treat it.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true)
@@ -250,8 +252,13 @@ struct SignMark: View {
             case "purple": leaf(Color(hex: 0x7B4B94))
             case "holes": leaf(green); c.blendMode = .destinationOut; for (x, y, r) in [(0.33, 0.4, 0.11), (0.68, 0.36, 0.09), (0.62, 0.66, 0.13)] { dot(x, y, r, .black) }
             case "powder": leaf(green); for (x, y, r) in [(0.36, 0.34, 0.13), (0.64, 0.44, 0.15), (0.4, 0.68, 0.14)] { dot(x, y, r, .white.opacity(0.92)) }
-            case "bugs": leaf(green); for (x, y) in [(0.36, 0.42), (0.62, 0.54)] { dot(x, y, 0.13, .black); dot(x, y - 0.11, 0.07, .black); dot(x - 0.04, y, 0.03, red); dot(x + 0.05, y + 0.04, 0.03, red) }
-            case "webs": leaf(green); var p = Path(); for i in 0..<5 { let a = Double(i) * 0.36 + 0.1; p.move(to: .init(x: w * 0.1, y: h * 0.1)); p.addLine(to: .init(x: w * (0.1 + 0.8 * cos(a)), y: h * (0.1 + 0.8 * sin(a)))) }; for r in [0.25, 0.45, 0.65] { p.addArc(center: .init(x: w * 0.1, y: h * 0.1), radius: w * r, startAngle: .degrees(5), endAngle: .degrees(88), clockwise: false) }; c.stroke(p, with: .color(.gray), lineWidth: 1.2)
+            case "bugs": leaf(green); for (x, y, r) in [(0.36, 0.4, 0.085), (0.6, 0.34, 0.07), (0.56, 0.6, 0.095), (0.38, 0.7, 0.07)] {
+                var p = Path(); for t in [-0.5, 0.0, 0.5] { p.move(to: .init(x: w * (x - r * 1.7), y: h * (y + r * t * 1.6))); p.addLine(to: .init(x: w * (x + r * 1.7), y: h * (y + r * t * 1.6))) }
+                c.stroke(p, with: .color(.black), lineWidth: 1.2); dot(x, y, r, .black); dot(x, y - r * 1.1, r * 0.55, .black) }
+            case "webs": leaf(green); var p = Path(); let o = CGPoint(x: w * 0.5, y: h * 0.5)
+                for i in 0..<8 { let a = Double(i) * .pi / 4 + 0.2; p.move(to: o); p.addLine(to: .init(x: o.x + w * 0.44 * cos(a), y: o.y + h * 0.44 * sin(a))) }
+                for r in [0.16, 0.29, 0.42] { for i in 0...8 { let a = Double(i) * .pi / 4 + 0.2, q = CGPoint(x: o.x + w * r * cos(a), y: o.y + h * r * sin(a)); if i == 0 { p.move(to: q) } else { p.addLine(to: q) } } }
+                c.stroke(p, with: .color(.white.opacity(0.9)), lineWidth: 1.1)
             case "sticky": leaf(green); var p = Path(); p.move(to: .init(x: w * 0.56, y: h * 0.3)); p.addQuadCurve(to: .init(x: w * 0.56, y: h * 0.78), control: .init(x: w * 0.84, y: h * 0.74)); p.addQuadCurve(to: .init(x: w * 0.56, y: h * 0.3), control: .init(x: w * 0.28, y: h * 0.74)); c.fill(p, with: .color(Color(hex: 0x8FC8FF)))
             case "curling": var p = Path(); p.addArc(center: .init(x: w * 0.5, y: h * 0.5), radius: w * 0.36, startAngle: .degrees(-60), endAngle: .degrees(230), clockwise: false); p.addArc(center: .init(x: w * 0.44, y: h * 0.42), radius: w * 0.16, startAngle: .degrees(230), endAngle: .degrees(0), clockwise: true); c.stroke(p, with: .color(green), style: .init(lineWidth: 8, lineCap: .round))
             case "wilting": stem(0.34, green); c.translateBy(x: w * 0.56, y: h * 0.42); c.scaleBy(x: 0.42, y: 0.55); leaf(green)
@@ -310,7 +317,7 @@ struct ProblemView: View {
         Headline(problem.name, problem.looks)
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 8) { HStack(spacing: 4) { ForEach(1...3, id: \.self) { i in Capsule().fill(i <= problem.serious ? Ink.orange : Ink.faint).frame(height: 8) } }; Text(["", "Mild", "Deal with it soon", "Act today"][min(3, max(1, problem.serious))]).font(.semi(16)).foregroundStyle(Ink.main) }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Ink.soft, in: .rect(cornerRadius: 20, style: .continuous))
-            VStack(alignment: .leading, spacing: 8) { HStack(spacing: -4) { ForEach(0..<(problem.spreads ? 4 : 1), id: \.self) { i in Image(systemName: "leaf.fill").font(.system(size: 13)).foregroundStyle(problem.spreads ? Ink.orange : Ink.green) } }.frame(height: 8); Text(problem.spreads ? "Can spread" : "Stays on this plant").font(.semi(16)).foregroundStyle(Ink.main) }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Ink.soft, in: .rect(cornerRadius: 20, style: .continuous))
+            VStack(alignment: .leading, spacing: 8) { HStack(spacing: 5) { ForEach(0..<4, id: \.self) { i in Circle().fill(i == 0 ? Ink.orange : problem.spreads ? Ink.orange.opacity(0.75 - Double(i) * 0.18) : Ink.faint).frame(width: 8, height: 8) } }.frame(height: 8); Text(problem.spreads ? "Can spread" : "Stays on this plant").font(.semi(16)).foregroundStyle(Ink.main) }.padding(16).frame(maxWidth: .infinity, alignment: .leading).background(Ink.soft, in: .rect(cornerRadius: 20, style: .continuous))
         }.dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         if let t = problem.tellApart { Part("How to be sure") { Text(t).font(.read(17)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true) } }
         Part("What to do today") { Numbered(lines: problem.doNow) }

@@ -13,10 +13,9 @@ struct JobView: View {
             PhotoPage(m.picture(j), height: 340) {
                 Headline(j.title, j.why)
                 if j.kind == .water, let s = m.garden.space(j.spaceID), let k = Water.check(s, m.garden, m.weather, on: m.today), s.kind != .pots {
-                    HStack(alignment: .bottom, spacing: 26) { RainGauge(had: k.had, coming: k.coming, need: k.need).frame(width: 54, height: 150).padding(.leading, 6); WaterDays(check: k, today: m.today).frame(height: 150) }
-                    Key(("Fell or poured", Ink.blue), ("On the way", Ink.blue.opacity(0.4)), ("What it needs", Ink.main))
+                    WaterGauge(had: k.had, coming: k.coming, need: k.need)
                 }
-                if j.kind == .cover, let w = m.weather { Part("How cold it could get") { NightLow(low: w.days.filter { $0.day >= m.today }.prefix(3).compactMap(\.low).min() ?? 32, plants: Jobs.atRisk(m.garden, low: 36, on: m.today)) } }
+                if j.kind == .cover, let w = m.weather { Part("How cold it could get") { NightLow(low: w.days.filter { $0.day >= m.today }.prefix(3).compactMap(\.low).min() ?? 32, plants: Jobs.atRisk(m.garden, low: w.days.filter { $0.day >= m.today }.prefix(3).compactMap(\.low).min() ?? 32, on: m.today)) } }
                 if j.kind == .pick, let q = j.plantID.flatMap({ Library.shared[$0] }), let r = q.ready {
                     Part("Ready when you see") { VStack(alignment: .leading, spacing: 14) { ForEach(r.signs, id: \.self) { s in Label { Text(s).font(.med(18)).foregroundStyle(Ink.main) } icon: { Image(systemName: "checkmark").font(.system(size: 15, weight: .bold)).foregroundStyle(Ink.orange) } } } }
                     if let h = r.how { Part("How to pick them") { Text(h).font(.read(18)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true) } }
@@ -53,7 +52,7 @@ struct JobView: View {
                         Text("Freezing, 32°").font(.read(13, .caption)).foregroundStyle(Ink.blueText).fixedSize().offset(x: max(0, x(32) - 40), y: 28)
                     }.frame(height: g.size.height)
                 }.frame(height: 92)
-                if !plants.isEmpty { VStack(spacing: 8) { ForEach(plants) { p in Row(photo: .asset(p.plantID), p.title, "Can’t take frost", arrow: false) } } }
+                if !plants.isEmpty { VStack(spacing: 14) { ForEach(plants) { p in Row(photo: .asset(p.plantID), p.title, "Can’t take frost", arrow: false) } } }
             }.dynamicTypeSize(...DynamicTypeSize.xxLarge)
         }
     }
@@ -66,8 +65,8 @@ struct WeekView: View {
         Page("This week") {
             if let w = m.weather { WeekTemps(days: w.days.filter { $0.day >= m.today && $0.day <= m.today + 6 }, today: m.today).frame(height: 210) } else { Headline("We can’t reach the weather", "These jobs don’t depend on it.") }
             if now.isEmpty && ahead.isEmpty { Headline("A quiet week", "Nothing needs you. Go sit in the garden.") }
-            if !now.isEmpty { Part("Today") { VStack(spacing: 6) { ForEach(now) { JobRow(job: $0) } } } }
-            ForEach(ahead, id: \.day) { d, j in Part(d == m.today + 1 ? "Tomorrow" : Say.weekday(d)) { VStack(spacing: 6) { ForEach(j) { JobRow(job: $0, canTick: false) } } } }
+            if !now.isEmpty { Part("Today") { VStack(spacing: 14) { ForEach(now) { JobRow(job: $0) } } } }
+            ForEach(ahead, id: \.day) { d, j in Part(d == m.today + 1 ? "Tomorrow" : Say.weekday(d)) { VStack(spacing: 14) { ForEach(j) { JobRow(job: $0, canTick: false) } } } }
             if let a = m.weather?.alerts, !a.isEmpty { Part("Warnings from the Weather Service") { ForEach(a, id: \.self) { x in Text(x.headline).font(.read(16)).foregroundStyle(Ink.main) } } }
         }
     }
@@ -83,7 +82,7 @@ struct FrostView: View {
                     let next = d < a ? a : b
                     Headline(d < a ? "Frost usually ends around \(Say.short(a))" : d < b ? "First frost is usually around \(Say.short(b))" : "Frost season in \(p.city)", d < b ? "That’s \(Say.span(next - d)) from today." : nil)
                     SeasonBand(climate: c, lat: p.lat, today: d)
-                    Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("This week", Ink.main))
+                    Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("Today", Ink.main))
                     if let o = odds(c, spring: d < a, y) {
                         Part(o.title, note: "The chance of a night at 32° or colder still to come." .replacingOccurrences(of: "still to come", with: d < a ? "after each date" : "by each date")) {
                             Chart {
@@ -91,7 +90,7 @@ struct FrostView: View {
                                     AreaMark(x: .value("Day", x.date()), y: .value("Chance", v)).foregroundStyle(Ink.blue.opacity(0.18)).interpolationMethod(.monotone)
                                     LineMark(x: .value("Day", x.date()), y: .value("Chance", v)).foregroundStyle(Ink.blue).lineStyle(.init(lineWidth: 4, lineCap: .round)).interpolationMethod(.monotone)
                                 }
-                                ForEach(o.marks, id: \.0) { x, v in PointMark(x: .value("Day", x.date()), y: .value("Chance", v)).symbolSize(110).foregroundStyle(Ink.blue).annotation(position: v > 0.4 ? .topTrailing : .topTrailing, spacing: 2) { Text(Say.short(x)).font(.semi(13, .caption)).foregroundStyle(Ink.main) } }
+                                ForEach(o.marks, id: \.0) { x, v in PointMark(x: .value("Day", x.date()), y: .value("Chance", v)).symbolSize(110).foregroundStyle(Ink.blue).annotation(position: .leading, spacing: 8) { Text(Say.short(x)).font(.semi(13, .caption)).foregroundStyle(Ink.main) } }
                             }
                             .chartYScale(domain: 0...1.12).chartYAxis { AxisMarks(position: .leading, values: [0.1, 0.5, 0.9]) { v in AxisGridLine().foregroundStyle(Ink.line); AxisValueLabel { if let n = v.as(Double.self) { Text("\(Int((n * 10).rounded())) in 10").font(.read(12, .caption)).foregroundStyle(Ink.sub) } } } }
                             .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisValueLabel(format: .dateTime.month(.abbreviated).day()) } }.frame(height: 210).accessibilityLabel("Chance of frost by date")
@@ -99,7 +98,7 @@ struct FrostView: View {
                     }
                 } else { Headline("It rarely freezes in \(p.city)", "There’s no usual frost date to plan around. We use your area’s own planting calendar instead.") }
                 if let w = m.weather, let x = w.days.first(where: { $0.day >= d && ($0.low ?? 99) <= 36 }) { Part("Watch \(Say.near(x.day, from: d))", note: "The low is about \(Int(x.low!.rounded()))°.") { EmptyView() } }
-                Text("From NOAA’s 30 year averages at \(c.station.name.capitalized), about \(Int(c.miles.rounded())) miles away. Low spots and open country can freeze earlier than town.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true)
+                Text("From NOAA’s 30 year averages at \(c.station.name.capitalized), about \(Say.count(max(1, Int(c.miles.rounded())), "mile")) away. Low spots and open country can freeze earlier than town.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true)
             }
         } else { Gone() }
     }

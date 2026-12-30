@@ -14,8 +14,7 @@ struct TodayView: View {
                 YourPlants()
                 Nudge()
             }
-            WeekPart()
-            YearPart()
+            Ahead()
         }
         .navigationTitle("Today")
         .toolbar {
@@ -85,9 +84,9 @@ private struct Also: View {
     @State private var all = false
     var body: some View {
         Part("Then \(jobs.count == 1 ? "one more thing" : "\(Say.words(jobs.count)) small things")") {
-            VStack(spacing: 6) {
-                ForEach(all ? jobs : Array(jobs.prefix(4))) { JobRow(job: $0) }
-                if jobs.count > 4, !all { Button("Show \(jobs.count - 4) more") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()).frame(maxWidth: .infinity, alignment: .leading) }
+            VStack(spacing: 14) {
+                ForEach(all ? jobs : Array(jobs.prefix(3))) { JobRow(job: $0) }
+                if jobs.count > 3, !all { Button("Show \(jobs.count - 3) more") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()).frame(maxWidth: .infinity, alignment: .leading) }
             }
         }
     }
@@ -102,7 +101,10 @@ struct JobRow: View {
             NavigationLink(value: Route.job(job.id)) { Row(photo: m.picture(job), job.title, job.why, arrow: false) }.buttonStyle(Press())
             if canTick {
                 Button { withAnimation(.snappy) { m.act(job) } } label: {
-                    Image(systemName: job.asks ? "chevron.right.circle.fill" : "circle").font(.system(size: 28, weight: .light)).foregroundStyle(job.asks ? Ink.main : Ink.sub).frame(width: 44, height: 56)
+                    Group {
+                        if job.asks, job.kind != .pick { Image(systemName: "chevron.right").font(.system(size: 14, weight: .bold)).foregroundStyle(Ink.faint) }
+                        else { Image(systemName: "circle").font(.system(size: 28, weight: .light)).foregroundStyle(Ink.sub) }
+                    }.frame(width: 44, height: 56)
                 }.buttonStyle(Press()).accessibilityLabel("\(job.did), \(job.title)").accessibilityIdentifier("tick-\(job.kind.rawValue)")
             }
         }
@@ -116,16 +118,9 @@ struct WaterCard: View {
         let l = m.waterLine(check)
         Part(l.title, note: l.note) {
             if check.call == .unknown { EmptyView() } else {
-                VStack(alignment: .leading, spacing: 14) {
-                    HStack(alignment: .bottom, spacing: 26) {
-                        RainGauge(had: check.had, coming: check.coming, need: check.need).frame(width: 54, height: 150).padding(.leading, 6)
-                        WaterDays(check: check, today: m.today).frame(height: 150)
-                    }
-                    Key(("Fell or poured", Ink.blue), ("On the way", Ink.blue.opacity(0.4)), ("What it needs", Ink.main))
-                    HStack(spacing: 20) {
-                        Button("I watered") { m.panel = .water(check.spaceID) }.buttonStyle(TextButton()).accessibilityIdentifier("logWater")
-                        Spacer()
-                    }.padding(.vertical, -8)
+                VStack(alignment: .leading, spacing: 10) {
+                    WaterGauge(had: check.had, coming: check.coming, need: check.need)
+                    Button("I watered") { m.panel = .water(check.spaceID) }.buttonStyle(TextButton()).accessibilityIdentifier("logWater")
                 }
             }
         }
@@ -160,17 +155,30 @@ private struct YourPlants: View {
     private func rank(_ p: Planting) -> Int { let s = m.standing(p); return s.text.hasPrefix("Keep") ? 0 : s.text.hasPrefix("Ready") ? 1 : m.climate.flatMap { p.growth(on: m.today, $0).harvest }.map { 2 + abs($0.from - m.today) } ?? 999 }
 }
 
-private struct WeekPart: View {
+/// What's coming, a line each. The charts are one tap away.
+private struct Ahead: View {
     @Environment(AppModel.self) private var m
     var body: some View {
-        if let w = m.weather {
-            let d = w.days.filter { $0.day >= m.today && $0.day <= m.today + 6 }
-            if d.count > 2 {
-                Part(headline(d), note: m.sky == .old ? "From \(w.updated.formatted(.relative(presentation: .named))). We’ll update it when you’re online." : nil, to: .week) { WeekTemps(days: d, today: m.today).frame(height: 200) }
+        VStack(spacing: 14) {
+            if let w = m.weather {
+                let d = w.days.filter { $0.day >= m.today && $0.day <= m.today + 6 }
+                if d.count > 2 {
+                    let wet = (d.first?.chance ?? 0) >= 0.5
+                    NavigationLink(value: Route.week) { Row(symbol: wet ? "cloud.rain.fill" : "sun.max.fill", tint: wet ? Ink.blue : Ink.orange, headline(d), m.sky == .old ? "From \(w.updated.formatted(.relative(presentation: .named))). We’ll update it when you’re online." : "See your week") }.buttonStyle(Press()).accessibilityIdentifier("week")
+                }
             }
-        } else if m.sky == .loading { Part("Getting your weather") { ProgressView().frame(maxWidth: .infinity, minHeight: 80) } }
-        else if !m.garden.places.isEmpty {
-            Part("We can’t reach the weather", note: "Everything else works. Watering advice comes back when you’re online.") { Button("Try again") { Task { await m.loadWeather(force: true) } }.buttonStyle(TextButton()) }
+            if let c = m.climate, let p = m.garden.place, let a = c.lastFrost(m.today.year) {
+                let y = m.today.year, b = c.firstFrost(y) ?? Day(y, 12, 31), d = m.today
+                NavigationLink(value: Route.frost) {
+                    Row(symbol: "snowflake", tint: Ink.blue, d < a ? "\(Say.span(a - d)) until frost usually ends" : d < b ? "\(Say.span(b - d)) until the first frost" : "The garden is resting until spring", d < a ? "Around \(Say.short(a)) in \(p.city)" : d < b ? "Around \(Say.short(b)) in \(p.city)" : "Frost usually ends around \(Say.short(c.lastFrost(y + 1) ?? a))")
+                }.buttonStyle(Press()).accessibilityIdentifier("frost")
+            }
+        }
+        if m.weather == nil {
+            if m.sky == .loading { Part("Getting your weather") { ProgressView().frame(maxWidth: .infinity, minHeight: 80) } }
+            else if !m.garden.places.isEmpty {
+                Part("We can’t reach the weather", note: "Everything else works. Watering advice comes back when you’re online.") { Button("Try again") { Task { await m.loadWeather(force: true) } }.buttonStyle(TextButton()) }
+            }
         }
     }
     private func headline(_ d: [WeatherDay]) -> String {
@@ -179,20 +187,6 @@ private struct WeekPart: View {
         let wet = d.first { $0.chance >= 0.5 && $0.rain >= 0.1 }
         if let wet, let hot { return "Rain \(Say.near(wet.day, from: m.today)), then up to \(Int(hot.0.rounded()))° \(hot.1 == m.today ? "today" : Say.near(hot.1, from: m.today) == "tomorrow" ? "tomorrow" : "on \(Say.near(hot.1, from: m.today))")" }
         return "Dry all week, up to \(Int((hot?.0 ?? 0).rounded()))°"
-    }
-}
-
-private struct YearPart: View {
-    @Environment(AppModel.self) private var m
-    var body: some View {
-        if let c = m.climate, let p = m.garden.place, c.lastFrost(m.today.year) != nil {
-            let y = m.today.year, a = c.lastFrost(y)!, b = c.firstFrost(y) ?? Day(y, 12, 31), d = m.today
-            let title = d < a ? "\(Say.span(a - d)) until frost usually ends" : d < b ? "\(Say.span(b - d)) until the first frost" : "The garden is resting until spring"
-            Part(title, note: d < a ? "Around \(Say.short(a)) in \(p.city)." : d < b ? "Around \(Say.short(b)) in \(p.city)." : nil, to: .frost) {
-                SeasonBand(climate: c, lat: p.lat, today: d)
-                Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("This week", Ink.main))
-            }
-        }
     }
 }
 

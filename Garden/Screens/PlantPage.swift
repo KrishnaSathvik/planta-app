@@ -140,7 +140,7 @@ private struct Needs: View {
     struct Drops: View { let n: Double
         var body: some View { HStack(alignment: .bottom, spacing: 6) { ForEach(0..<max(1, Int(n.rounded(.up))), id: \.self) { i in Image(systemName: "drop.fill").font(.system(size: 44)).foregroundStyle(Ink.blue) } }.frame(maxHeight: .infinity, alignment: .center).accessibilityHidden(true) } }
     struct EveryDots: View { let gap: Int
-        var body: some View { VStack(spacing: 6) { ForEach(0..<3, id: \.self) { r in HStack(spacing: 6) { ForEach(0..<7, id: \.self) { c in Circle().fill((r * 7 + c) % max(1, gap) == 0 ? Ink.blue : Ink.line).frame(width: 13, height: 13) } } } }.accessibilityHidden(true) } }
+        var body: some View { VStack(spacing: 14) { ForEach(0..<3, id: \.self) { r in HStack(spacing: 6) { ForEach(0..<7, id: \.self) { c in Circle().fill((r * 7 + c) % max(1, gap) == 0 ? Ink.blue : Ink.line).frame(width: 13, height: 13) } } } }.accessibilityHidden(true) } }
     struct WeeksLine: View { let low: Int, high: Int
         var body: some View { let a = Double(low) / 7, b = Double(high) / 7, n = max(16, Int(b.rounded(.up)))
             HStack(alignment: .bottom, spacing: 2) { ForEach(0..<n, id: \.self) { i in Capsule().fill(Double(i) >= a - 1 && Double(i) < b ? Ink.orange : Double(i) < a - 1 ? Ink.green : Ink.line).frame(height: 14 + 40 * min(1, Double(i + 1) / max(1, a))) } }.frame(maxHeight: .infinity, alignment: .bottom).accessibilityHidden(true) } }
@@ -174,15 +174,29 @@ private struct SizePart: View {
                         let top = max(76, tall * 1.04), k = g.size.height / top
                         HStack(alignment: .bottom, spacing: 10) {
                             Image(systemName: "figure.stand").resizable().scaledToFit().frame(height: 67 * k).foregroundStyle(Ink.faint)
-                            VStack(spacing: 4) {
-                                RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Ink.green).frame(width: 34, height: max(4, tall * k))
-                            }
+                            Sprig(tall: tall).fill(Ink.green).frame(width: min(40, max(16, plant.width * k)), height: max(10, tall * k))
                         }.frame(width: g.size.width, height: g.size.height, alignment: .bottom)
                     }.frame(width: 104, height: 150)
                     Text("Next to you").font(.read(13, .caption)).foregroundStyle(Ink.sub)
                 }
             }.accessibilityHidden(true)
         }
+    }
+}
+
+/// A plain plant shape: a stem with a pair of leaves for every foot or so.
+private struct Sprig: Shape {
+    let tall: Double
+    func path(in r: CGRect) -> Path {
+        var p = Path(); let n = min(6, max(1, Int((tall / 11).rounded()))), step = r.height / (CGFloat(n) + 0.35), leaf = min(step * 1.25, r.width * 0.62)
+        p.addRoundedRect(in: .init(x: r.midX - 1.5, y: r.minY + leaf * 0.5, width: 3, height: r.height - leaf * 0.5), cornerSize: .init(width: 1.5, height: 1.5))
+        func blade(_ at: CGPoint, _ side: CGFloat, _ l: CGFloat) {
+            let tip = CGPoint(x: at.x + side * l * 0.86, y: at.y - l * 0.5)
+            p.move(to: at); p.addQuadCurve(to: tip, control: .init(x: at.x + side * l * 0.2, y: at.y - l * 0.75)); p.addQuadCurve(to: at, control: .init(x: at.x + side * l * 0.85, y: at.y + l * 0.12))
+        }
+        for i in 0..<n { let y = r.maxY - step * (CGFloat(i) + 0.55), l = leaf * (1 - CGFloat(i) * 0.07); blade(.init(x: r.midX, y: y), -1, l); blade(.init(x: r.midX, y: y - step * 0.2), 1, l) }
+        p.move(to: .init(x: r.midX, y: r.minY + leaf * 0.75)); p.addQuadCurve(to: .init(x: r.midX, y: r.minY), control: .init(x: r.midX - leaf * 0.36, y: r.minY + leaf * 0.35)); p.addQuadCurve(to: .init(x: r.midX, y: r.minY + leaf * 0.75), control: .init(x: r.midX + leaf * 0.36, y: r.minY + leaf * 0.35))
+        return p
     }
 }
 
@@ -203,12 +217,13 @@ private struct HowPart: View {
 private struct ReadyPart: View {
     let plant: Plant, ready: Plant.Ready
     var body: some View {
-        Part("Pick it when it looks like this") {
+        let own = Pictures.has("\(plant.id)-ripe")
+        Part(own ? "Pick it when it looks like this" : "How you’ll know it’s ready") {
             VStack(alignment: .leading, spacing: 16) {
-                PhotoView(.asset(Pictures.has("\(plant.id)-ripe") ? "\(plant.id)-ripe" : plant.id)).frame(height: 190).clipShape(.rect(cornerRadius: 22, style: .continuous))
+                if own { PhotoView(.asset("\(plant.id)-ripe")).frame(height: 190).clipShape(.rect(cornerRadius: 22, style: .continuous)) }
                 ForEach(ready.signs, id: \.self) { s in Label { Text(s).font(.med(17)).foregroundStyle(Ink.main) } icon: { Image(systemName: "checkmark").font(.system(size: 14, weight: .bold)).foregroundStyle(Ink.orange) } }
                 if let h = ready.how { Text(h).font(.read(16)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true) }
-                if let k = ready.keep { Text("Keeps: \(k.small)").font(.read(16)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true) }
+                if let k = ready.keep { Text("To keep it: \(k.small)").font(.read(16)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true) }
             }
         }
     }
