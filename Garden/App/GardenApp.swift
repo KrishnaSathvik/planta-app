@@ -106,7 +106,7 @@ struct ExampleBar: View {
     @Environment(AppModel.self) private var m
     var body: some View {
         HStack(spacing: 8) {
-            ViewThatFits(in: .horizontal) { Text("This is an example garden"); Text("Example garden") }.font(.med(15, .footnote)).foregroundStyle(Ink.main).lineLimit(1)
+            ViewThatFits(in: .horizontal) { Text("This is an example garden"); Text("Example garden"); Text("Example") }.font(.med(15, .footnote)).foregroundStyle(Ink.main).lineLimit(1)
             Spacer(minLength: 4)
             Button("Set up mine") { m.leaveExample() }.font(.semi(15, .footnote)).foregroundStyle(Ink.greenText).frame(minHeight: 44).contentShape(.rect).accessibilityIdentifier("leaveExample")
         }
