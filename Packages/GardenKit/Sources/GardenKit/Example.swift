@@ -48,7 +48,7 @@ public enum Example {
         note(.sprouted, D(5, 22), cucumber, nil, nil, nil, "5 of 6 came up", "cucumber-seedling"); note(.flowered, D(6, 24), cucumber, nil, nil, nil, nil, "cucumber-flower"); note(.photo, D(7, 12), cucumber, nil, nil, nil, nil, "cucumber")
         note(.photo, D(7, 14), basil, nil, nil, nil, "Pesto again", "basil"); note(.photo, D(5, 30), strawberry, nil, nil, nil, "First berries!", "strawberry"); note(.photo, D(5, 24), id(24), nil, nil, nil, "Best salad all year", "leaf-lettuce"); note(.photo, D(7, 16), marigold, nil, nil, nil, nil, "marigold")
         note(.photo, D(7, 10), cherry, nil, nil, nil, "Kids ate them all", "cherry-tomato")
-        note(.problem, D(7, 21), tomato, nil, nil, nil, "Spots on the low leaves", "problem-septoria"); note(.cared, D(7, 21), tomato, nil, nil, nil, "Cut off the spotted leaves"); note(.better, D(7, 28) - 0, tomato, nil, nil, nil, nil)
+        note(.problem, D(7, 21), tomato, nil, nil, nil, "Spots on the low leaves", "spotted-leaf"); note(.cared, D(7, 21), tomato, nil, nil, nil, "Cut off the spotted leaves"); note(.better, D(7, 28) - 0, tomato, nil, nil, nil, nil)
         es.removeAll { $0.kind == .better }
         for (m, k, l) in [(5, 6, 0.4), (5, 13, 0.7), (5, 20, 0.9), (5, 28, 0.8), (6, 4, 0.5)] { note(.picked, D(m, k), id(24), nil, l) }
         for (m, k, l) in [(5, 24, 0.5), (5, 30, 0.9), (6, 6, 0.6)] { note(.picked, D(m, k), id(25), nil, l) }
@@ -77,7 +77,7 @@ public enum Example {
             g.plantings.removeAll { $0.id == broccoli }
         }
         g.entries = es
-        var t = Trouble(plantingID: tomato, problemID: "septoria", signs: ["spots", "yellow"], started: D(7, 21), photo: "asset:problem-septoria", next: D(7, 28)); t.id = trouble; t.done = [0, 1]; g.troubles = d >= D(7, 21) && d < D(9, 1) ? [t] : []
+        var t = Trouble(plantingID: tomato, problemID: "septoria", signs: ["spots", "yellow"], started: D(7, 21), photo: "asset:spotted-leaf", next: D(7, 28)); t.id = trouble; t.done = [0, 1]; g.troubles = d >= D(7, 21) && d < D(9, 1) ? [t] : []
         func seed(_ p: String, _ v: String, _ co: String, _ yr: Int, _ amt: String, _ sown: Int? = nil, _ came: Int? = nil) { var k = SeedPacket(plantID: p, name: Library.shared[p]!.name, variety: v, company: co, year: yr); k.id = id(200 + g.seeds.count); k.amount = amt; k.sown = sown; k.came = came; g.seeds.append(k) }
         seed("carrot", "Danvers", "Seed Savers Exchange", y, "Full"); seed("leaf-lettuce", "Black Seeded Simpson", "Botanical Interests", y, "Half", 24, 21); seed("spinach", "Bloomsdale", "Ferry-Morse", y - 1, "Half"); seed("radish", "Cherry Belle", "Burpee", y, "Half", 30, 27); seed("cucumber", "Marketmore", "High Mowing", y - 2, "A few", 6, 5); seed("onion", "Walla Walla", "Territorial Seed", y - 2, "Half"); seed("sunflower", "Autumn Beauty", "Botanical Interests", y - 1, "Full")
         for (m, k, w, gr, a) in [(2, 20, "Seeds", "Seeds", 14.6), (3, 6, "Compost, 6 bags", "Soil", 33.0), (4, 10, "Strawberry plants", "Plants", 12.0), (5, 11, "Tomato, pepper and herb plants", "Plants", 31.5), (5, 13, "Stakes and twine", "Tools", 11.2), (6, 3, "Straw", "Soil", 8.0)] as [(Int, Int, String, String, Double)] where D(m, k) <= d { g.expenses.append(Expense(day: D(m, k), what: w, group: gr, dollars: a)) }

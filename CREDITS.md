@@ -69,6 +69,7 @@ All photos allow use in an app. Those marked CC BY need the credit shown, and th
 | problem-potato-beetle.jpg | Barry Cottam | CC BY 4.0 | https://www.inaturalist.org/observations/141207225 |
 | problem-powdery-mildew.jpg | Serenella Linares | CC BY 4.0 | https://www.inaturalist.org/observations/7953847 |
 | problem-septoria.jpg | B. Phalan | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Septoria_lycopersici_-_B._Phalan_-_343803521.jpeg |
+| spotted-leaf.jpg | Ken Kneidel | CC0 | https://www.inaturalist.org/photos/296572290 |
 | problem-slugs.jpg | Liubov Ilminska | CC0 | https://www.inaturalist.org/observations/116863595 |
 | problem-spider-mites.jpg | 余世文 | CC0 | https://www.inaturalist.org/observations/266321452 |
 | problem-split-fruit.jpg | Fructibus | CC0 | https://commons.wikimedia.org/wiki/File:Cracked_tomato_2017_B1.jpg |

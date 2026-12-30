@@ -43,7 +43,7 @@ struct Shot {
 enum Gallery {
     static let t = Example.tomato
     static let fall = Day(2027, 10, 14), cold = Day(2027, 12, 30)
-    static func wrong(_ step: Int) -> () -> Void { { Drafts.wrong = .init(planting: t, photo: "asset:problem-septoria", signs: step < 2 ? [] : ["spots", "yellow"], places: step < 3 ? [] : ["lowLeaves"], step: step) } }
+    static func wrong(_ step: Int) -> () -> Void { { Drafts.wrong = .init(planting: t, photo: "asset:spotted-leaf", signs: step < 2 ? [] : ["spots", "yellow"], places: step < 3 ? [] : ["lowLeaves"], step: step) } }
     static func empty(_ g: inout Garden) { g.plantings = []; g.entries = []; g.troubles = []; g.trips = []; g.seeds = []; g.expenses = []; g.settings.saved = [] }
     static let journey1: [Shot] = [
         Shot("start-1-welcome"), Shot("start-2-where", before: { Drafts.start = 1 }), Shot("start-3-space", before: { Drafts.start = 2 }), Shot("start-4-sun", before: { Drafts.start = 3 }), Shot("start-5-love", before: { Drafts.start = 4 }), Shot("start-6-plan", before: { Drafts.start = 5 }),

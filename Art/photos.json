@@ -1354,5 +1354,17 @@
    0.55,
    0.6
   ]
+ },
+ {
+  "file": "spotted-leaf.jpg",
+  "shows": "Septoria leaf spot on a tomato leaf",
+  "source": "https://www.inaturalist.org/photos/296572290",
+  "author": "Ken Kneidel",
+  "licence": "CC0",
+  "credit": null,
+  "focus": [
+   0.5,
+   0.5
+  ]
  }
 ]
