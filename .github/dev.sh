@@ -4,7 +4,7 @@
 xcodebuild -version | sed -n 1p
 N=$(xcrun simctl list devices available | grep -oE 'iPhone 1[78] Pro \(' | sed 's/ ($//' | tail -1); echo "on $N"
 D="platform=iOS Simulator,name=$N"; [ -z "$ROLE" ] && [ "$(uname -m)" = arm64 ] && ROLE=arm; ROUND=$(cat .github/round${ROLE:+-$ROLE}.txt 2>/dev/null)
-say() { gh api repos/$GITHUB_REPOSITORY/check-runs -f name="note-$(uname -m)" -f head_sha="$(git rev-parse HEAD)" -f status=completed -f conclusion=neutral -f "output[title]=$1" -f "output[summary]=$(date -u)" --jq .id >/dev/null; }
+say() { gh api repos/$GITHUB_REPOSITORY/check-runs -f name="note-${ROLE:-$(uname -m)}" -f head_sha="$(git rev-parse HEAD)" -f status=completed -f conclusion=neutral -f "output[title]=$1" -f "output[summary]=$(date -u)" --jq .id >/dev/null; }
 say "building"
 lim() { local t=$1; shift; "$@" & local p=$!; ( sleep $t; kill $p 2>/dev/null ) & local w=$!; wait $p; local r=$?; kill $w 2>/dev/null; return $r; }
 J=""; [ "$(uname -m)" = arm64 ] || J="-jobs 3"
