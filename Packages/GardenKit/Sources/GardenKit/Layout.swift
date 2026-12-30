@@ -51,7 +51,12 @@ public struct Plan: Hashable, Sendable {
 
     /// How many of each to grow for a small household, before looking at the room there is.
     static let usual: [String: Int] = ["tomato": 2, "cherry-tomato": 1, "bell-pepper": 3, "hot-pepper": 2, "cucumber": 2, "zucchini": 1, "bush-beans": 32, "peas": 36, "leaf-lettuce": 6, "spinach": 18, "kale": 3, "broccoli": 4, "cabbage": 2, "carrot": 48, "radish": 24, "beet": 32, "onion": 18, "garlic": 18, "potato": 4, "sweet-potato": 4, "corn": 16, "eggplant": 2, "okra": 4, "pumpkin": 1, "watermelon": 1, "basil": 3, "cilantro": 9, "parsley": 2, "mint": 1, "rosemary": 1, "thyme": 1, "chives": 4, "dill": 2, "curry-leaf": 1, "strawberry": 6, "blueberry": 1, "raspberry": 2]
-    public static func count(_ p: Plant, in s: Space) -> Int { let u = usual[p.id] ?? (p.kind == .flower ? 4 : 1); return s.kind == .pots ? max(1, Int(Double(1) * ((p.spacing ?? 12) < 8 ? 144 / pow(p.spacing ?? 4, 2) / 2 : 1))) : s.indoors ? 1 : u }
+    public static func count(_ p: Plant, in s: Space) -> Int {
+        if s.indoors { return 1 }
+        guard s.kind == .pots else { return usual[p.id] ?? (p.kind == .flower ? 4 : 1) }
+        let sp = p.spacing ?? 12
+        return sp < 8 ? max(1, Int(72 / (sp * sp))) : 1
+    }
 
     public static func make(_ wants: [String], _ g: Garden, spaces: [Space], on d: Day, lib: Library = .shared) -> Plan {
         guard let c = g.climate else { return Plan(rows: [], left: []) }
@@ -59,7 +64,8 @@ public struct Plan: Hashable, Sendable {
         let ps = wants.compactMap { lib[$0] }
         // Big plants first, then small ones into the gaps.
         for p in ps.sorted(by: { ($1.spacing ?? 0) < ($0.spacing ?? 0) }) {
-            let fits = spaces.map { ($0, p.fit($0)) }; let good = fits.filter { $0.1.works }.map(\.0).sorted { a, b in (a.kind == .bed || a.kind == .ground ? 0 : 1) < (b.kind == .bed || b.kind == .ground ? 0 : 1) }
+            let fits = spaces.map { ($0, p.fit($0)) }; func far(_ s: Space) -> Int { s.kind == .bed || s.kind == .ground ? 0 : 1 }
+            let good: [Space] = fits.filter { $0.1.works }.map(\.0).sorted { far($0) < far($1) }
             guard !good.isEmpty else { if case .no(let why)? = fits.first?.1 { left.append(.init(plant: p, why: why)) } else { left.append(.init(plant: p, why: "There's no spot for it yet.")) }; continue }
             if p.indoor { let q = Planting(plantID: p.id, spaceID: good[0].id, count: 1, way: .plant, planned: d); g.plantings.append(q); rows.append(.init(plant: p, planting: q, window: nil, harvest: nil)); continue }
             guard let w = best(p, c, on: d) else { left.append(.init(plant: p, why: "We don't have checked dates for it here.")); continue }

@@ -74,10 +74,18 @@ public enum Example {
     }
     /// Made-up weather that goes with the example. Rain comes tonight.
     public static func weather(_ d: Day = summer, frost: Bool = false, now: Date = .now) -> Weather {
-        if frost { let hi = [64.0, 61, 58, 66, 55, 49, 52, 58, 61, 63], lo = [46.0, 44, 41, 45, 38, 31, 34, 40, 43, 45]
-            return Weather(days: (0..<14).map { i in WeatherDay(day: d - 14 + i, high: 68 - Double(i % 5), low: 47 - Double(i % 4), rain: i == 6 ? 0.8 : i == 10 ? 0.3 : 0, chance: 0, seen: true) } + (0..<8).map { i in WeatherDay(day: d + i, high: hi[(i + 4) % 10], low: lo[(i + 5) % 10], rain: 0, chance: 0.05, wind: 9, seen: false) }, temperature: 54, updated: now) }
-        let past = [0.0, 0.5, 0, 0, 0.9, 0.2, 0, 0.6, 0, 0.1, 0, 0, 0, 0], hi = [88.0, 84, 83, 86, 87, 90, 91, 88], lo = [71.0, 68, 65, 66, 68, 70, 71, 69], rain = [0.8, 0.15, 0, 0, 0, 0.2, 0, 0], ch = [0.8, 0.5, 0.1, 0.05, 0.1, 0.4, 0.2, 0.1]
-        return Weather(days: past.enumerated().map { i, r in WeatherDay(day: d - 14 + i, high: 86 + Double(i % 4), low: 68 + Double(i % 3), rain: r, chance: r > 0 ? 1 : 0, seen: true) } + (0..<8).map { i in WeatherDay(day: d + i, high: hi[i], low: lo[i], rain: rain[i], chance: ch[i], wind: 11, humidity: 66, seen: false) }, temperature: 86, updated: now, rainStarts: 21)
+        var days: [WeatherDay] = []
+        if frost {
+            let hi: [Double] = [55, 49, 52, 58, 61, 63, 64, 61], lo: [Double] = [31, 34, 40, 43, 45, 46, 44, 41]
+            for i in 0..<14 { days.append(WeatherDay(day: d - 14 + i, high: 68 - Double(i % 5), low: 47 - Double(i % 4), rain: i == 6 ? 0.8 : i == 10 ? 0.3 : 0, chance: 0, seen: true)) }
+            for i in 0..<8 { days.append(WeatherDay(day: d + i, high: hi[i], low: lo[i], rain: 0, chance: 0.05, wind: 9, seen: false)) }
+            return Weather(days: days, temperature: 54, updated: now)
+        }
+        let past: [Double] = [0, 0.5, 0, 0, 0.9, 0.2, 0, 0.6, 0, 0.1, 0, 0, 0, 0], hi: [Double] = [88, 84, 83, 86, 87, 90, 91, 88], lo: [Double] = [71, 68, 65, 66, 68, 70, 71, 69]
+        let rain: [Double] = [0.8, 0.15, 0, 0, 0, 0.2, 0, 0], chance: [Double] = [0.8, 0.5, 0.1, 0.05, 0.1, 0.4, 0.2, 0.1]
+        for i in 0..<14 { days.append(WeatherDay(day: d - 14 + i, high: 86 + Double(i % 4), low: 68 + Double(i % 3), rain: past[i], chance: past[i] > 0 ? 1 : 0, seen: true)) }
+        for i in 0..<8 { days.append(WeatherDay(day: d + i, high: hi[i], low: lo[i], rain: rain[i], chance: chance[i], wind: 11, humidity: 66, seen: false)) }
+        return Weather(days: days, temperature: 86, updated: now, rainStarts: 21)
     }
     public static let packet = ["SEED SAVERS EXCHANGE", "HEIRLOOM", "CARROT", "Danvers", "Certified Organic", "75 days", "Direct sow outdoors 1/4\" deep, 2 weeks before last frost.", "Thin to 3\" apart.", "Germinates in 12-21 days.", "Full Sun", "Packed for 2027", "Net Wt 1 g"]
 }

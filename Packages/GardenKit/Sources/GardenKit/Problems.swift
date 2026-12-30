@@ -48,9 +48,14 @@ public enum Diagnosis {
         guard !signs.isEmpty else { return [] }
         let all = lib.problems.filter { $0.affects(p) }.compactMap { q -> Guess? in
             let hit = q.signs.enumerated().filter { signs.contains($0.element) }; guard !hit.isEmpty else { return nil }
-            var s = hit.reduce(0.0) { $0 + max(0.4, 1 - Double($1.offset) * 0.18) } / Double(signs.count) * 3 // the most telling sign comes first
+            var s = 0.0
+            for h in hit { s += max(0.4, 1 - Double(h.offset) * 0.18) } // the most telling sign comes first
+            s = s / Double(signs.count) * 3
             if q.signs.first.map({ signs.contains($0) }) ?? false { s += 0.7 }
-            if !places.isEmpty { let n = places.intersection(q.place).count; s += n > 0 ? 1.3 : q.place.contains("wholePlant") || q.place.contains("allLeaves") ? 0.1 : -1.2 }
+            if !places.isEmpty {
+                let all = q.place.contains("wholePlant") || q.place.contains("allLeaves")
+                if !places.isDisjoint(with: q.place) { s += 1.3 } else { s += all ? 0.1 : -1.2 }
+            }
             let fav = conditions.intersection(q.favors); s += min(1.2, Double(fav.count) * 0.6)
             if !q.plants.contains("any"), !q.plants.contains("indoor") { s += 0.5 } // known on this very plant
             var why = [String](); why += fav.sorted().compactMap { because[$0] }
@@ -58,6 +63,10 @@ public enum Diagnosis {
         }.sorted { ($1.score, $0.id) < ($0.score, $1.id) }
         guard let top = all.first else { return [] }
         let gap = top.score - (all.dropFirst().first?.score ?? 0)
-        return all.prefix(6).enumerated().map { i, g in var g = g; g.sure = i > 0 ? (g.score > top.score - 0.35 && g.score > 3 ? .likely : .could) : (g.score > 4.6 && gap > 0.6 ? .veryLikely : g.score > 3 ? .likely : .could); return g }
+        func sure(_ i: Int, _ s: Double) -> Guess.Sure {
+            if i == 0 { return s > 4.6 && gap > 0.6 ? .veryLikely : s > 3 ? .likely : .could }
+            return s > top.score - 0.35 && s > 3 ? .likely : .could
+        }
+        return all.prefix(6).enumerated().map { i, g in var g = g; g.sure = sure(i, g.score); return g }
     }
 }

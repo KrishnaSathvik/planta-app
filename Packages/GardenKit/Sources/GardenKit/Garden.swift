@@ -117,7 +117,12 @@ public struct Garden: Codable, Hashable, Sendable {
     public var growing: [Planting] { current.filter(\.active) }
     public func history(_ id: UUID) -> [Entry] {
         let s = planting(id)?.spaceID, from = planting(id)?.started
-        return entries.filter { $0.plantingID == id || ($0.plantingID == nil && $0.spaceID != nil && $0.spaceID == s && from.map { f in $0.day >= f } ?? false) }.sorted { $0.day > $1.day }
+        func mine(_ e: Entry) -> Bool {
+            if e.plantingID == id { return true }
+            guard e.plantingID == nil, let s, e.spaceID == s, let from else { return false }
+            return e.day >= from
+        }
+        return entries.filter(mine).sorted { $0.day > $1.day }
     }
     public func lastWatered(_ s: UUID, _ p: UUID? = nil) -> Day? { entries.filter { $0.kind == .watered && $0.spaceID == s && ($0.plantingID == nil || p == nil || $0.plantingID == p) }.map(\.day).max() }
     public func lastPicked(_ p: UUID) -> Day? { entries.filter { $0.kind == .picked && $0.plantingID == p }.map(\.day).max() }
