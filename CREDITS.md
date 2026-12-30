@@ -22,7 +22,7 @@ All photos allow use in an app. Those marked CC BY need the credit shown, and th
 | bush-beans-young.jpg | Gabriel Reinoso Franchino | CC BY 4.0 | https://www.inaturalist.org/observations/409998774 |
 | bush-beans.jpg | Anderson C. Porto | CC BY 4.0 | https://www.inaturalist.org/observations/419086645 |
 | cabbage.jpg | lannguyentranm | Pexels License | https://www.pexels.com/photo/36785117/ |
-| carrot.jpg | filirovska | Pexels License | https://www.pexels.com/photo/8245614/ |
+| carrot.jpg | Eva Bronzini | Pexels License | https://www.pexels.com/photo/close-up-of-carrots-growing-in-ground-5501763/ |
 | cherry-tomato.jpg | See the source page | Pexels License | https://www.pexels.com/photo/vibrant-cherry-tomatoes-in-lush-greenhouse-34316700/ |
 | chives.jpg | matvei-2160105320 | Pexels License | https://www.pexels.com/photo/37750148/ |
 | cilantro.jpg | verolova | Pexels License | https://www.pexels.com/photo/38457037/ |

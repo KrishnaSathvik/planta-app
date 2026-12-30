@@ -272,7 +272,7 @@ struct HarvestPanel: View {
         let p = m.garden.planting(planting), ps = m.garden.growing.filter { !($0.plant?.indoor ?? true) && $0.plant?.kind != .flower }
         SheetFrame("Log a harvest") {
             if let p {
-                PhotoView(.asset(p.plantID == "tomato" ? "tomato-ripe" : p.plantID)).frame(height: 180).clipShape(.rect(cornerRadius: 24, style: .continuous))
+                PhotoView(.asset(p.plantID)).frame(height: 180).clipShape(.rect(cornerRadius: 24, style: .continuous))
                 Headline("How much did you pick?", p.title)
                 VStack(spacing: 18) {
                     Text(byCount ? "\(Int(pieces))" : Say.pounds(lb)).font(.head(54, .largeTitle)).foregroundStyle(Ink.orangeText).contentTransition(.numericText()).frame(maxWidth: .infinity).accessibilityIdentifier("amount")

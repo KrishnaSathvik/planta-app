@@ -51,7 +51,7 @@ extension AppModel {
         case .trip: return .asset("watering")
         default: break
         }
-        if j.kind == .pick, let id = j.plantID { return .asset(id == "tomato" ? "tomato-ripe" : id) }
+        if j.kind == .pick, let id = j.plantID { return .asset(id) }
         if j.kind == .look, let t = garden.troubles.first(where: { $0.id == j.troubleID }), let p = t.checks.last?.photo { return Picture(p) }
         if let p = garden.planting(j.plantings.first), p.active { return garden.picture(p, on: today) }
         if let id = j.plantID { return .asset(id) }
