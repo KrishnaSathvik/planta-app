@@ -1,15 +1,19 @@
 name: kit
-# Tests the thinking part of the app on Linux.
+# Tests the thinking part of the app on Linux. The second job asks the real weather services.
 on: { push: { paths: ['Packages/**', '.github/workflows/kit.yml'] } }
 permissions: { contents: read }
 concurrency: { group: 'kit-${{ github.ref }}', cancel-in-progress: true }
 jobs:
   test:
+    strategy: { fail-fast: false, matrix: { what: [rules, live] } }
+    name: ${{ matrix.what }}
     runs-on: ubuntu-latest
     container: swift:6.2
     timeout-minutes: 20
-    env: { LIVE: '1' }
     steps:
       - uses: actions/checkout@v4
-      - shell: bash
-        run: swift test --package-path Packages/GardenKit 2>&1 | grep -vE '^\[[0-9]+/[0-9]+\]|^◇|Fetching|started\.$' | cut -c1-900 > out.txt; code=${PIPESTATUS[0]}; cat out.txt | head -700; exit $code
+      - shell: bash {0}
+        run: |
+          [ ${{ matrix.what }} = live ] && export LIVE=1 && F='--filter Live'
+          swift test --package-path Packages/GardenKit $F > out.txt 2>&1; code=$?
+          grep -vE '^\[[0-9]+/[0-9]+\]|^◇|Fetching|started\.$' out.txt | cut -c1-900 | awk '!/error:|warning:/ || !s[$0]++' | head -600; exit $code
