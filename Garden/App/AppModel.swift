@@ -115,9 +115,15 @@ import WidgetKit
         let low: Bool = { if case .water? = k?.call { true } else { false } }(), a = c?.lastFrost(y), b = c?.firstFrost(y)
         let next = Jobs.ahead(d, days: 7, garden, weather).first
         return Glance(day: d.description, items: j.prefix(6).map { .init(id: $0.id, title: $0.title, why: $0.why, photo: $0.plantID, kind: $0.kind.rawValue) }, water: line, waterLow: low,
-                      weeks: b.flatMap { $0 > d && (a.map { d >= $0 } ?? true) ? "\(Say.span($0 - d)) until the first frost" : nil } ?? a.flatMap { $0 > d ? "\(Say.span($0 - d)) until frost usually ends" : nil } ?? (a == nil ? nil : "The garden is resting"),
+                      weeks: countdown(a, b, d), example: garden.example,
                       quiet: next.map { "Next up \(Say.near($0.day, from: d)): \($0.jobs[0].title.prefix(1).lowercased() + $0.jobs[0].title.dropFirst())" } ?? "Nothing needs you this week", rain: k?.days.map { $0.rain + $0.watered } ?? [], need: k?.need ?? 1,
                       frostStart: a.map { Double($0.dayOfYear) / 365 }, frostEnd: b.map { Double($0.dayOfYear) / 365 }, today: Double(d.dayOfYear) / 365)
+    }
+    /// The same words Today uses for how far off frost is.
+    private func countdown(_ a: Day?, _ b: Day?, _ d: Day) -> String? {
+        if let a, d < a { return "\(Say.span(a - d)) until frost usually ends" }
+        if let b, d < b { return "\(Say.span(b - d)) until the first frost" }
+        return a == nil ? nil : "The garden is resting"
     }
     func erase() { store.erase(); own = nil; garden = Garden(); weather = nil; sky = .none; chat = []; paths = [:]; Reminders.clear(); WidgetCenter.shared.reloadAllTimelines(); phase = .start; tab = .today }
 }
