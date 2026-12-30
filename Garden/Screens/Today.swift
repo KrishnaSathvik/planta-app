@@ -14,7 +14,7 @@ struct TodayView: View {
                 YourPlants()
                 Nudge()
             }
-            Ahead()
+            if m.inside { GrowOutside() } else { Ahead() }
         }
         .navigationTitle("Today")
         .toolbar {
@@ -25,8 +25,8 @@ struct TodayView: View {
     }
     private func photo(_ j: [Job]) -> Picture {
         if let f = j.first { return m.picture(f) }
-        if let c = m.climate, c.usualHigh(m.today) < 45 { return .asset("winter") }
-        return m.garden.growing.first.map { m.garden.picture($0, on: m.today) } ?? .asset("welcome")
+        if !m.inside, let c = m.climate, c.usualHigh(m.today) < 45 { return .asset("winter") }
+        return m.garden.growing.first.map { m.garden.picture($0, on: m.today) } ?? .asset(m.inside ? "monstera" : "welcome")
     }
     private var checks: [WaterCheck] { m.garden.here.filter { !$0.indoors && $0.kind != .pots }.compactMap { Water.check($0, m.garden, m.weather, on: m.today) } }
 }
@@ -67,7 +67,7 @@ private struct AllDone: View {
         let next = Jobs.ahead(m.today, days: 14, m.garden, m.weather).first
         VStack(alignment: .leading, spacing: 8) {
             Text(Say.full(m.today)).font(.med(15, .subheadline)).foregroundStyle(Ink.sub)
-            Headline("Nothing to do today", next.map { "Next up \(Say.near($0.day, from: m.today)): \($0.jobs[0].title.small)." } ?? later ?? "Enjoy the garden. We’ll tell you when something needs you.")
+            Headline("Nothing to do today", next.map { "Next up \(Say.near($0.day, from: m.today)): \($0.jobs[0].title.small)." } ?? later ?? "Enjoy your plants. We’ll tell you when something needs you.")
         }
     }
 }
@@ -76,9 +76,19 @@ private struct FirstPlants: View {
     @Environment(AppModel.self) private var m
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Headline("Your garden is ready for its first plants", "Pick what you’d like to eat and we’ll work out where it goes and when.")
-            Button("Plan my garden") { m.panel = .plan }.buttonStyle(MainButton())
-            Button("See what I can plant now") { m.tab = .explore }.buttonStyle(SoftButton())
+            if m.inside {
+                Headline("Ready for your first plant", "Pick one or two. We’ll tell you when to check the soil and how to keep them happy.")
+                Button("Choose my plants") { m.panel = .plan }.buttonStyle(MainButton())
+                Button("I have one already") { m.panel = .add(nil, nil) }.buttonStyle(SoftButton())
+            } else if m.climate?.hasDates == false {
+                Headline("Tell us when you plant something", "We have no planting dates for \(m.garden.place?.city ?? "your area"), but we’ll take care of the rest from the day it goes in: watering, care and problems.")
+                Button("I planted something") { m.panel = .add(m.garden.settings.saved.sorted().first, nil) }.buttonStyle(MainButton()).accessibilityIdentifier("plantedSomething")
+                Button("Look through the plants") { m.tab = .explore }.buttonStyle(SoftButton())
+            } else {
+                Headline("Your garden is ready for its first plants", "Pick what you’d love to grow and we’ll work out where it goes and when.")
+                Button("Plan my garden") { m.panel = .plan }.buttonStyle(MainButton())
+                Button("See what I can plant now") { m.tab = .explore }.buttonStyle(SoftButton())
+            }
         }
     }
 }
@@ -136,7 +146,7 @@ private struct YourPlants: View {
     @Environment(AppModel.self) private var m
     @ScaledMetric(relativeTo: .body) private var width: CGFloat = 156
     var body: some View {
-        let ps = m.garden.growing.filter { !(m.garden.space($0.spaceID)?.indoors ?? false) }.sorted { rank($0) < rank($1) }
+        let ps = m.garden.growing.sorted { rank($0) < rank($1) }
         if !ps.isEmpty {
             Part("How your plants are doing") {
                 ScrollView(.horizontal) {
@@ -157,7 +167,13 @@ private struct YourPlants: View {
             }
         }
     }
-    private func rank(_ p: Planting) -> Int { let s = m.standing(p); return s.text.hasPrefix("Keep") ? 0 : s.text.hasPrefix("Ready") ? 1 : m.climate.flatMap { p.growth(on: m.today, $0).harvest }.map { 2 + abs($0.from - m.today) } ?? 999 }
+    private func rank(_ p: Planting) -> Int { let s = m.standing(p); return s.text.hasPrefix("Keep") ? 0 : s.text.hasPrefix("Ready") ? 1 : s.text.hasSuffix("soil today") ? 2 : p.growth(on: m.today, m.climate(p)).harvest.map { 3 + abs($0.from - m.today) } ?? 999 }
+}
+
+/// For someone with only indoor plants: a way outside when they want one, and nothing about frost until then.
+private struct GrowOutside: View {
+    @Environment(AppModel.self) private var m
+    var body: some View { Button { m.panel = .addSpace } label: { Row(symbol: "sun.max.fill", tint: Ink.orange, "Want to grow outside too?", "Add pots or a bed, and we’ll look up your planting dates") }.buttonStyle(Press()).accessibilityIdentifier("growOutside") }
 }
 
 /// What's coming, a line each. The charts are one tap away.
@@ -181,7 +197,7 @@ private struct Ahead: View {
         }
         if m.weather == nil {
             if m.sky == .loading { Part("Getting your weather") { ProgressView().frame(maxWidth: .infinity, minHeight: 80) } }
-            else if !m.garden.places.isEmpty {
+            else if m.climate != nil {
                 Part("We can’t reach the weather", note: "Everything else works. Watering advice comes back when you’re online.") { Button("Try again") { Task { await m.loadWeather(force: true) } }.buttonStyle(TextButton()) }
             }
         }

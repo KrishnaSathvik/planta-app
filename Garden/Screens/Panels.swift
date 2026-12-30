@@ -24,6 +24,7 @@ struct AddFlow: View {
     @State private var count: Double?
     @State private var day: Day?
     @State private var already = false
+    @State private var far = FarAlong.growing
     @State private var picking = false
     @State private var variety: String?
     var body: some View {
@@ -39,20 +40,19 @@ struct AddFlow: View {
         VStack(alignment: .leading, spacing: 20) {
             Headline(m.garden.space(spaceID).map { "What goes in the \($0.name.lowercased())?" } ?? "What are you adding?")
             Button { picking = true } label: { Row(symbol: "magnifyingglass", "Find a plant", "Search all 50") }.buttonStyle(Press()).accessibilityIdentifier("findPlant")
-            if let c = m.climate {
-                let s = m.garden.space(spaceID)
-                if s?.indoors == true { VStack(spacing: 14) { ForEach(Library.shared.plants.filter { $0.fit(s!).works }) { p in Button { plant = p.id } label: { Row(photo: .asset(p.id), p.name, p.blurb) }.buttonStyle(Press()).accessibilityIdentifier("choose-\(p.id)") } } }
-                else {
+            let s = m.garden.space(spaceID), rooms = s.map { [$0] } ?? m.garden.here
+            if !rooms.isEmpty, rooms.allSatisfy(\.indoors) { VStack(spacing: 14) { ForEach(Library.shared.plants.filter { p in rooms.contains { p.fit($0).works } }.sorted { ($0.indoor ? 0 : 1, $0.name) < ($1.indoor ? 0 : 1, $1.name) }) { p in Button { plant = p.id } label: { Row(photo: .asset(p.id), p.name, p.blurb) }.buttonStyle(Press()).accessibilityIdentifier("choose-\(p.id)") } } }
+            else if let c = m.climate {
                     let a = Picks.now(c, on: m.today, spaces: s.map { [$0] } ?? m.garden.here, likes: m.garden.settings.likes)
                     Part(a.isEmpty ? "Coming up" : "Good right now") { VStack(spacing: 14) { ForEach(a.isEmpty ? Picks.soon(c, on: m.today, spaces: s.map { [$0] } ?? m.garden.here, within: 200) : a) { k in Button { plant = k.plant.id } label: { Row(photo: .asset(k.plant.id), k.plant.name, k.timing.say(m.today).text) }.buttonStyle(Press()).accessibilityIdentifier("choose-\(k.plant.id)") } } }
-                }
             }
         }
     }
     private func space(_ p: Plant) -> Space? { m.garden.space(spaceID) ?? m.garden.here.first { p.fit($0) == .good } ?? m.garden.here.first { p.fit($0).works } }
-    private func how(_ p: Plant) -> Way { way ?? m.climate.flatMap { Plan.best(p, $0, on: m.today)?.way } ?? p.ways.first ?? .plant }
+    private func room(_ p: Plant) -> Bool { p.indoor || space(p)?.indoors == true }
+    private func how(_ p: Plant) -> Way { if let way { return way }; if room(p), p.ways.contains(.plant) { return .plant }; return m.climate.flatMap { Plan.best(p, $0, on: m.today)?.way } ?? p.ways.first ?? .plant }
     private func number(_ p: Plant, _ s: Space) -> Int { count.map { Int($0) } ?? min(Plan.count(p, in: s), max(1, room(p, s))) }
-    private func start(_ p: Plant) -> Day { if let day { return day }; guard !already, let c = m.climate, !p.indoor else { return m.today }; return max(m.today, p.timing(c, on: m.today, ways: [how(p)]).window?.from ?? m.today) }
+    private func start(_ p: Plant) -> Day { if let day { return day }; guard !already, let c = m.climate, !room(p) else { return m.today }; return max(m.today, p.timing(c, on: m.today, ways: [how(p)]).window?.from ?? m.today) }
     private func room(_ p: Plant, _ s: Space) -> Int { s.indoors ? 20 : GardenKit.Layout.room(for: p, in: s, m.garden, from: start(p), to: start(p) + 60) }
     private func fits(_ p: Plant, _ s: Space) -> Bool { p.fit(s).works }
     @ViewBuilder private func form(_ p: Plant) -> some View {
@@ -69,15 +69,16 @@ struct AddFlow: View {
             Part("Where?") { VStack(spacing: 10) { ForEach(m.garden.here) { s in let f = p.fit(s); Choice(s.name, said(f, p, s), on: space(p)?.id == s.id) { spaceID = s.id; count = nil }.disabled(!f.works).opacity(f.works ? 1 : 0.55).accessibilityIdentifier("in-\(s.name)") } } }
             if space(p) == nil { Text("None of your spots suit \(p.many).").font(.med(16)).foregroundStyle(Ink.orangeText) }
             if let s = space(p) {
-                if p.ways.count > 1, !p.indoor { Part("How are you starting?") { VStack(spacing: 10) { ForEach(p.ways, id: \.self) { w in Choice(w == .plant ? Say.capital(p.plantWord.map { $0.hasSuffix("s") ? $0 : $0 + "s" } ?? "small plants") : w == .seedOutdoors ? "Seeds, straight in the soil" : "Seeds, inside first", w == .plant ? "Bought or already grown" : w == .seedIndoors ? "About \(p.frost?.indoorsWeeks.map { "\($0[0]) to \($0[1])" } ?? "6") weeks inside, then out" : nil, on: how(p) == w) { way = w; day = nil }.accessibilityIdentifier("way-\(w.rawValue)") } } } }
+                if !already, p.ways.filter({ !s.indoors || $0 != .seedIndoors }).count > 1, !p.indoor { Part("How are you starting?") { VStack(spacing: 10) { ForEach(p.ways.filter { !s.indoors || $0 != .seedIndoors }, id: \.self) { w in Choice(w == .plant ? Say.capital(p.plantWord.map { $0.hasSuffix("s") ? $0 : $0 + "s" } ?? "small plants") : w == .seedOutdoors ? "Seeds, straight in the soil" : "Seeds, inside first", w == .plant ? "Bought or already grown" : w == .seedIndoors ? "About \(p.frost?.indoorsWeeks.map { "\($0[0]) to \($0[1])" } ?? "6") weeks inside, then out" : nil, on: how(p) == w) { way = w; day = nil }.accessibilityIdentifier("way-\(w.rawValue)") } } } }
                 let r = room(p, s)
                 Part("How many?", note: s.indoors ? nil : r <= 0 ? "There’s no room there until something finishes. You can still plan it." : "There’s room for \(r).") { Count("Plants", Binding { Double(number(p, s)) } set: { count = $0 }, 1...200, number(p, s) == 1 ? "plant" : "plants", step: number(p, s) >= 20 ? 4 : 1) }
                 Part("When?") {
                     VStack(alignment: .leading, spacing: 14) {
                         Toggle(isOn: $already) { Text("They’re already growing").font(.med(17)).foregroundStyle(Ink.main) }.tint(Ink.green).onChange(of: already) { day = nil }.accessibilityIdentifier("already")
-                        DayPick(title: already ? "Since" : "Start on", day: Binding { start(p) } set: { day = $0 }, past: already).id(already)
-                        if !p.indoor, !already, let c = m.climate, let t = warning(p, c) { Label(t, systemImage: "exclamationmark.circle.fill").font(.med(15, .subheadline)).foregroundStyle(Ink.orangeText).fixedSize(horizontal: false, vertical: true) }
-                        if let c = m.climate, let h = p.harvest(start: start(p), way: how(p), variety: days(p), climate: c), p.kind != .flower { Text("You’d pick from \(Say.about(h.from)).").font(.med(17)).foregroundStyle(Ink.greenText).accessibilityIdentifier("eat") }
+                        if already { if p.asksHowFar { Flow { ForEach(FarAlong.allCases, id: \.self) { f in Pill(text: f.say(p), on: far == f) { far = f }.accessibilityIdentifier("far-\(f.rawValue)") } } } }
+                        else { DayPick(title: "Start on", day: Binding { start(p) } set: { day = $0 }, past: false) }
+                        if !room(p), !already, let c = m.climate, let t = warning(p, c) { Label(t, systemImage: "exclamationmark.circle.fill").font(.med(15, .subheadline)).foregroundStyle(Ink.orangeText).fixedSize(horizontal: false, vertical: true) }
+                        if !already, let c = s.indoors ? Climate.indoors : m.climate, let h = p.harvest(start: start(p), way: how(p), variety: days(p), climate: c), p.kind != .flower { Text("You’d pick from \(Say.about(h.from)).").font(.med(17)).foregroundStyle(Ink.greenText).accessibilityIdentifier("eat") }
                     }
                 }
                 if !p.varieties.isEmpty { Part("Which kind?", note: "Only if you know it.") { Flow { ForEach(p.varieties, id: \.name) { v in Pill(text: v.name, on: variety == v.name) { variety = variety == v.name ? nil : v.name } } } } }
@@ -87,10 +88,14 @@ struct AddFlow: View {
     private func days(_ p: Plant) -> Int? { p.varieties.first { $0.name == variety }?.days }
     private func said(_ f: Fit, _ p: Plant, _ s: Space) -> String { switch f { case .good: s.size; case .notes(let n): n.joined(separator: " "); case .no(let w): w } }
     private func warning(_ p: Plant, _ c: Climate) -> String? {
-        let d = start(p), t = p.timing(c, on: d, ways: [how(p)]); switch t { case .now, .late, .anytime: return nil; case .unknown: return "We don’t have checked dates for this here."; case .soon(let w, _), .later(let w, _): return "That’s outside the usual time. The next good start is \(Say.short(w.from))\(w.from.year > d.year ? ", \(w.from.year)" : "")." }
+        let d = start(p), t = p.timing(c, on: d, ways: [how(p)]); switch t { case .now, .late, .anytime: return nil; case .unknown: return "We don’t have planting dates for this here, so ask locally if now is a good time."; case .soon(let w, _), .later(let w, _): return "That’s outside the usual time. The next good start is \(Say.short(w.from))\(w.from.year > d.year ? ", \(w.from.year)" : "")." }
     }
     private func save(_ p: Plant, _ s: Space) {
-        let w = how(p), n = number(p, s), d = start(p); var q = Planting(plantID: p.id, variety: variety, varietyDays: days(p), spaceID: s.id, count: n, way: w, planned: d, started: already || d <= m.today ? d : nil)
+        if already {
+            var q = p.already(far, in: s, count: number(p, s), on: m.today, among: m.garden); q.variety = variety
+            m.change { $0.plantings.append(q) }; m.panel = nil; m.go(.planting(q.id), in: .garden); m.say("Added. We’ll tell you what it needs and when."); return
+        }
+        let w = how(p), n = number(p, s), d = start(p); var q = Planting(plantID: p.id, variety: variety, varietyDays: days(p), spaceID: s.id, count: n, way: w, planned: d, started: d <= m.today ? d : nil)
         if s.kind == .bed || s.kind == .ground { q.spots = GardenKit.Layout.place(p, count: n, in: s, around: GardenKit.Layout.spots(m.garden, s, from: q.outside, to: q.outside + 60)) ?? [] }
         if s.kind == .pots, (p.spacing ?? 12) < 8 { q.seedsSown = n; q.count = 1 }
         m.change { g in g.plantings.append(q); if q.started != nil { g.entries.append(Note(day: d, kind: .planted, plantingID: q.id, spaceID: s.id, plantID: p.id)) } }
@@ -112,17 +117,25 @@ struct SpaceForm: View {
     @State private var sun = 8.0
     @State private var covered = false
     @State private var sure = false
+    /// Growing outside for the first time: we need the town before the dates make sense.
+    @State private var asking = false
+    @State private var town: Place?
     init(id: UUID?) { self.id = id }
     var body: some View {
+        if asking {
+            NavigationStack { WhereStep(place: $town, next: { if let town { m.settle(town); save(kinds.first ?? .bed); Task { await m.loadWeather(force: true) } } }, action: "Add it").toolbar { ToolbarItem(placement: .topBarLeading) { Button("Back", systemImage: "chevron.left") { asking = false } } } }
+        } else { form }
+    }
+    private var form: some View {
         let k = kinds.first ?? .bed
-        SheetFrame(id == nil ? "New growing spot" : "Change it") {
+        return SheetFrame(id == nil ? "New growing spot" : "Change it") {
             if id == nil { Part("What is it?") { VStack(spacing: 10) { ForEach(SpaceKind.allCases, id: \.self) { x in Choice(x.usualName, x.say, on: k == x) { kinds = [x] }.accessibilityIdentifier("kind-\(x.rawValue)") } } } }
             Part("What do you call it?") { TextField(k.usualName, text: $name).font(.read(18)).padding(.horizontal, 18).frame(minHeight: 54).background(Ink.soft, in: .rect(cornerRadius: 16, style: .continuous)).accessibilityIdentifier("spaceName") }
             if k == .bed || k == .ground { SizePick(width: $width, length: $length) }
             if k == .pots { PotPick(pots: $pots, gallons: $gallons) }
             if k != .sill, k != .room { Part("How much sun does it get?") { SunPick(sun: $sun) }; Toggle(isOn: $covered) { VStack(alignment: .leading, spacing: 2) { Text("Something keeps the rain off").font(.semi(17)).foregroundStyle(Ink.main); Text("A roof, a balcony above or a cover.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) } }.tint(Ink.blue) }
             if id != nil { Button("Remove this spot") { sure = true }.font(.semi(17)).foregroundStyle(Ink.orangeText).frame(minHeight: 44).accessibilityIdentifier("removeSpace") }
-        } foot: { Button(id == nil ? "Add it" : "Save") { save(k) }.buttonStyle(MainButton()).accessibilityIdentifier("saveSpace") }
+        } foot: { let need = m.climate == nil && k != .sill && k != .room; Button(id != nil ? "Save" : need ? "Next" : "Add it") { if need { asking = true } else { save(k) } }.buttonStyle(MainButton()).accessibilityIdentifier("saveSpace") }
         .onAppear { if let s = m.garden.space(id) { kinds = [s.kind]; name = s.name; width = s.width / 12; length = s.length / 12; pots = s.pots; gallons = s.potGallons; sun = [8, 6, 4, 2].min { abs($0 - s.sunHours) < abs($1 - s.sunHours) } ?? 8; covered = s.covered } }
         .confirmationDialog("Remove it from your garden?", isPresented: $sure, titleVisibility: .visible) { Button("Remove", role: .destructive) { m.panel = nil; m.pop(); m.change { g in if let i = g.spaces.firstIndex(where: { $0.id == id }) { g.spaces[i].closed = true; for k in g.plantings.indices where g.plantings[k].spaceID == id && g.plantings[k].ended == nil { g.plantings[k].ended = m.today; g.plantings[k].ending = .removed } } } } } message: { Text("What grew there stays in your past plants.") }
     }
@@ -146,9 +159,9 @@ struct PlanFlow: View {
     var body: some View {
         let base = m.garden
         if step == 0 {
-            SheetFrame("Plan my garden") {
-                Headline("What would you like to eat?", likes.isEmpty ? "We’ll fit it around what’s already growing." : "\(Say.capital(Say.words(likes.count))) picked.")
-                LikeGrid(likes: $likes, garden: base, all: all)
+            SheetFrame(m.inside ? "Choose plants" : "Plan my garden") {
+                Headline(m.inside ? "Which plants would you love?" : "What would you love to grow?", likes.isEmpty ? (m.garden.growing.isEmpty ? "Pick a few to start with." : m.inside ? "One or two at a time is plenty." : "We’ll fit it around what’s already growing.") : "\(Say.capital(Say.words(likes.count))) picked.")
+                LikeGrid(likes: $likes, garden: base, all: all, pets: base.settings.pets)
                 if !all { Button("Show every plant") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()) }
             } foot: { Button("Make my plan") { step = 1 }.buttonStyle(MainButton()).disabled(likes.isEmpty).accessibilityIdentifier("next") }
         } else {
@@ -156,7 +169,7 @@ struct PlanFlow: View {
                 PlanStep(plan: Plan.make(likes, base, spaces: base.here, on: m.today), garden: base, done: { p in
                     if let p { m.change { g in g.plantings += p.rows.map(\.planting); g.settings.likes.formUnion(likes) }; m.say("Your plan is set.") }
                     m.panel = nil; m.tab = .plan; m.paths[.plan] = []
-                }, action: "Add this to my garden")
+                }, change: { step = 0 }, action: m.inside ? "Add these to my plants" : "Add this to my garden")
                 .navigationTitle("Your plan").toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { m.panel = nil }.accessibilityIdentifier("close") }; ToolbarItem(placement: .topBarTrailing) { Button("Change") { step = 0 }.accessibilityIdentifier("changePlan") } }
             }
         }
@@ -292,7 +305,7 @@ struct HarvestPanel: View {
                 PhotoPick(name: $photo, height: 200, say: "Add a photo")
             } else {
                 Headline("What did you pick?")
-                VStack(spacing: 14) { ForEach(ps.sorted { ($0.growth(on: m.today, m.climate!).stage == .ready ? 0 : 1) < ($1.growth(on: m.today, m.climate!).stage == .ready ? 0 : 1) }) { q in Button { planting = q.id } label: { Row(photo: m.garden.picture(q, on: m.today), q.title, m.standing(q).text) }.buttonStyle(Press()).accessibilityIdentifier("harvest-\(q.plantID)") } }
+                VStack(spacing: 14) { ForEach(ps.sorted { ($0.growth(on: m.today, m.climate($0)).stage == .ready ? 0 : 1) < ($1.growth(on: m.today, m.climate($1)).stage == .ready ? 0 : 1) }) { q in Button { planting = q.id } label: { Row(photo: m.garden.picture(q, on: m.today), q.title, m.standing(q).text) }.buttonStyle(Press()).accessibilityIdentifier("harvest-\(q.plantID)") } }
                 if ps.isEmpty { Text("Nothing’s growing yet. Add a plant first.").font(.read(17)).foregroundStyle(Ink.sub) }
             }
         } foot: { if let p { Button("Save") { save(p) }.buttonStyle(MainButton()).accessibilityIdentifier("saveHarvest") } }
@@ -395,7 +408,8 @@ struct EndPanel: View {
     @State private var how: Ending?
     @State private var text = ""
     var body: some View {
-        if let p = m.garden.planting(id), let c = m.climate {
+        if let p = m.garden.planting(id) {
+            let c = m.climate(p)
             SheetFrame("Finished") {
                 Headline("How did the \(p.plant?.many ?? "plant") end?")
                 VStack(spacing: 10) { ForEach([(Ending.harvested, "It did its job", "Picked or enjoyed"), (.died, "It died", "It happens to everyone"), (.removed, "I pulled it out", nil), (.notSprouted, "It never came up", nil)] as [(Ending, String, String?)], id: \.0) { e, n, s in Choice(n, s, on: how == e) { how = e }.accessibilityIdentifier("end-\(e.rawValue)") } }
@@ -423,7 +437,7 @@ struct PlacePanel: View {
     @Environment(AppModel.self) private var m
     @State private var place: Place?
     var body: some View {
-        NavigationStack { WhereStep(place: $place, next: { guard var p = place else { return }; p.name = p.city; m.change { g in g.places.append(p); g.placeID = p.id }; m.weather = nil; m.panel = nil; m.say("Now showing \(p.city)."); Task { await m.loadWeather(force: true) } }, action: "Add this place").toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { m.panel = nil } } } }
+        NavigationStack { WhereStep(place: $place, next: { guard var p = place else { return }; if m.climate == nil { m.settle(p) } else { p.name = p.city; m.change { g in g.places.append(p); g.placeID = p.id } }; m.weather = nil; m.panel = nil; m.say("Now showing \(p.city)."); Task { await m.loadWeather(force: true) } }, action: m.climate == nil ? "Use this town" : "Add this place").toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { m.panel = nil } } } }
     }
 }
 struct ExpensePanel: View {

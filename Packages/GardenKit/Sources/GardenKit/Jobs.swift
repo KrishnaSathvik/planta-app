@@ -123,7 +123,7 @@ public enum Jobs {
         return out
     }
     static func word(_ q: Plant, _ n: Int) -> String { switch q.plantWord { case "sets": "sets"; case "cloves": "cloves"; case "slips": "slips"; case "seed potatoes": "pieces"; default: n == 1 ? "plant" : "plants" } }
-    /// Why a start date passed, and what still works, so this never argues with what the Plant tab says.
+    /// Why a start date passed, and what still works, so this never argues with what the Explore tab says.
     static func late(_ q: Plant, _ p: Planting, _ d: Day, _ c: Climate) -> String {
         let last = lastDay(q, p, c), seeds = p.way != .plant
         if seeds, let w = q.timing(c, on: d, ways: [.plant]).window, q.timing(c, on: d, ways: [.plant]).isNow { return "It’s too late for seeds, but small plants can go in until \(Say.short(w.stretch ?? w.to))." }

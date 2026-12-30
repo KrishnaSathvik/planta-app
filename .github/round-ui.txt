@@ -1,1 +1,1 @@
-ui:WalkTests/testGoingAway ui:WalkTests/testSeason ui:FirstOpenTests/testSetUpWithRealZip
+ui:FirstOpenTests

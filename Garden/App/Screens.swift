@@ -4,6 +4,8 @@ import GardenKit
 struct ScreenFor: View {
     @Environment(AppModel.self) private var m
     let route: Route
+    /// Who published the planting dates for it where this gardener lives.
+    private func planting(_ p: Plant) -> [Source] { guard let c = m.climate?.calendar else { return [] }; return c.sources(for: p.id).map { Source(title: $0.title, url: $0.url, why: "planting dates in \(c.name)") } }
     var body: some View {
         switch route {
         case .job(let i): JobView(id: i)
@@ -14,7 +16,7 @@ struct ScreenFor: View {
         case .howTo(let i): with(i) { HowToView(plant: $0) }
         case .kinds(let i): with(i) { KindsView(plant: $0) }
         case .troubles(let i): with(i) { TroublesView(plant: $0) }
-        case .sources(let i): if i == "seeds" { SourcesView(title: "How long seeds keep", sources: SeedLife.sources) } else { with(i) { SourcesView(title: "Where our facts about \($0.many) come from", sources: $0.sources) } }
+        case .sources(let i): if i == "seeds" { SourcesView(title: "How long seeds keep", sources: SeedLife.sources) } else { with(i) { SourcesView(title: "Where our facts about \($0.many) come from", sources: planting($0) + $0.sources) } }
         case .browse(let k): BrowseView(kind: Kind(rawValue: k) ?? .vegetable)
         case .food(let i): if let f = Food.all.first(where: { $0.id == i }) { FoodView(food: f) } else { Gone() }
         case .compare(let a, let b): CompareView(a: a, b: b)
@@ -49,7 +51,6 @@ struct ScreenFor: View {
         case .reminders: RemindersView()
         case .places: PlacesView()
         case .about: AboutView()
-        case .pro: ProView()
         case .data: DataView()
         default: Gone()
         }

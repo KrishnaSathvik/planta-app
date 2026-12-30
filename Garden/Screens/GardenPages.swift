@@ -41,7 +41,7 @@ struct PhotosView: View {
             let i = min(e.count - 1, max(0, Int((at * Double(e.count - 1)).rounded()))), x = e[i]
             Page("\(p.title) in photos", spacing: 20) {
                 PhotoView(Picture(x.photo)).frame(height: 460).clipShape(.rect(cornerRadius: 26, style: .continuous)).id(i).transition(.opacity)
-                VStack(alignment: .leading, spacing: 4) { Text(Say.short(x.day)).font(.head(29)).foregroundStyle(Ink.main); Text([p.started.map { "Day \(max(1, x.day - $0 + 1))" }, x.text].compactMap { $0 }.joined(separator: ". ")).font(.read(17)).foregroundStyle(Ink.sub) }
+                VStack(alignment: .leading, spacing: 4) { Text(Say.short(x.day)).font(.head(29)).foregroundStyle(Ink.main); Text([(p.added == nil ? p.started : nil).map { "Day \(max(1, x.day - $0 + 1))" }, x.text].compactMap { $0 }.joined(separator: ". ")).font(.read(17)).foregroundStyle(Ink.sub) }
                 if e.count > 1 {
                     HStack(spacing: 8) { ForEach(e.indices, id: \.self) { k in Button { withAnimation { at = Double(k) / Double(e.count - 1) } } label: { PhotoView(Picture(e[k].photo)).frame(height: 62).frame(maxWidth: .infinity).clipShape(.rect(cornerRadius: 12, style: .continuous)).overlay { if k == i { RoundedRectangle(cornerRadius: 12, style: .continuous).stroke(Ink.green, lineWidth: 3) } } }.buttonStyle(Press()).accessibilityLabel(Say.short(e[k].day)) } }
                 }
@@ -91,7 +91,7 @@ struct PastView: View {
             Headline("\(Say.capital(Say.words(ps.count))) finished in \(String(y))", "When you plan again, put each kind in a different spot than last time. It keeps some soil diseases from building up.")
             VStack(spacing: 16) { ForEach(ps) { p in
                 let lb = m.garden.entries.filter { $0.plantingID == p.id && $0.kind == .picked }.reduce(0) { $0 + ($1.amount ?? 0) }
-                NavigationLink(value: Route.planting(p.id)) { Row(photo: m.garden.picture(p, on: m.today), [p.title, p.variety].compactMap { $0 }.joined(separator: ", "), "\(p.started.map { Say.range($0, p.ended!) } ?? ""), \(m.space(p).lowercased())") { VStack(alignment: .trailing, spacing: 2) { Text(lb > 0 ? Say.pounds(lb) : ending(p)).font(.semi(16)).foregroundStyle(lb > 0 ? Ink.orangeText : Ink.sub) } } }.buttonStyle(Press())
+                NavigationLink(value: Route.planting(p.id)) { Row(photo: m.garden.picture(p, on: m.today), [p.title, p.variety].compactMap { $0 }.joined(separator: ", "), "\(p.started.map { p.added == nil ? Say.range($0, p.ended!) : "Until \(Say.short(p.ended!))" } ?? ""), \(m.space(p).lowercased())") { VStack(alignment: .trailing, spacing: 2) { Text(lb > 0 ? Say.pounds(lb) : ending(p)).font(.semi(16)).foregroundStyle(lb > 0 ? Ink.orangeText : Ink.sub) } } }.buttonStyle(Press())
             } }
             if b.grown > 0 { NavigationLink(value: Route.year(y)) { Row(symbol: "book.pages", "Look back at \(String(y))", "The whole year on one page") }.buttonStyle(Press()) }
         }

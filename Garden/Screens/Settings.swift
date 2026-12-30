@@ -8,15 +8,14 @@ struct SettingsView: View {
         let s = m.garden.settings
         Page("Settings") {
             VStack(spacing: 12) {
-                link(.places, "mappin.and.ellipse", "Where you garden", m.garden.place.map { "\($0.city), \($0.state)" } ?? "Not set", "places")
+                link(.places, "mappin.and.ellipse", "Where you garden", m.garden.place.flatMap { $0.known ? "\($0.city), \($0.state)" : nil } ?? "Not needed for plants indoors", "places")
                 link(.reminders, "bell", "Reminders", s.remind ? "On, around \(hour(s.remindHour))" : "Off", "reminders")
                 Toggle(isOn: Binding { s.pets } set: { v in m.change { $0.settings.pets = v } }) { Row(symbol: "pawprint", "I have a cat or dog", "Warn me about harmful plants", arrow: false) }.tint(Ink.green).accessibilityIdentifier("petsToggle")
                 Button { m.panel = .prices } label: { Row(symbol: "tag", "Store prices", s.prices.isEmpty ? "For working out what you saved" : "\(Say.count(s.prices.count, "price")) set") }.buttonStyle(Press())
                 link(.data, "externaldrive", "Your data", "Make a copy, or delete everything", "data")
-                link(.pro, "sparkles", "What may cost money later", "Nothing is for sale yet", "pro")
                 link(.about, "info.circle", "Sources and photo credits", "Where the facts and pictures come from", "about")
             }
-            Text("\(Brand.name) keeps everything on this phone. It asks the US weather services about your area, never about you.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true)
+            Text("\(Brand.name) keeps everything on this phone. For the forecast and frost dates it asks the US weather services about your area, never about you.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true)
         }
     }
     private func link(_ r: Route, _ s: String, _ t: String, _ sub: String, _ id: String) -> some View { NavigationLink(value: r) { Row(symbol: s, t, sub) }.buttonStyle(Press()).accessibilityIdentifier("set-\(id)") }
@@ -55,14 +54,15 @@ struct PlacesView: View {
     @Environment(AppModel.self) private var m
     var body: some View {
         Page("Where you garden") {
-            ForEach(m.garden.places) { p in
+            if m.climate == nil { Headline("You haven’t set a place", "Plants inside don’t need one. Add your town when you want to grow something outside, so we can look up frost and planting dates.") }
+            ForEach(m.garden.places.filter(\.known)) { p in
                 let on = p.id == m.garden.place?.id
                 VStack(alignment: .leading, spacing: 14) {
-                    Choice(p.name == "Home" ? "\(p.city), \(p.state)" : "\(p.name), \(p.city)", p.climate.lastFrost(m.today.year).flatMap { a in p.climate.firstFrost(m.today.year).map { "Frost free from \(Say.short(a)) to \(Say.short($0))" } } ?? "Rarely freezes", on: on) { m.change { $0.placeID = p.id }; m.weather = nil; Task { await m.loadWeather(force: true) } }
+                    Choice(p.name == "Home" ? "\(p.city), \(p.state)" : "\(p.name), \(p.city)", p.climate.lastFrost(m.today.year).flatMap { a in p.climate.firstFrost(m.today.year).map { "Frost free from \(Say.short(a)) to \(Say.short($0))" } } ?? (p.climate.calendar != nil ? "Hardly ever freezes" : "No planting dates for this area yet"), on: on) { m.change { $0.placeID = p.id }; m.weather = nil; Task { await m.loadWeather(force: true) } }
                     if on { SeasonBand(climate: p.climate, lat: p.lat, today: m.today); Text("Weather station: \(p.climate.station.name.capitalized), \(Say.count(max(1, Int(p.climate.miles.rounded())), "mile")) away").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }
                 }
             }
-        } foot: { Button("Add another place") { m.panel = .place }.buttonStyle(MainButton()).accessibilityIdentifier("addPlace") }
+        } foot: { Button(m.climate == nil ? "Set my town" : "Add another place") { m.panel = .place }.buttonStyle(MainButton()).accessibilityIdentifier("addPlace") }
     }
 }
 
@@ -81,23 +81,6 @@ struct DataView: View {
         .confirmationDialog("Delete your whole garden?", isPresented: $sure, titleVisibility: .visible) { Button("Delete everything", role: .destructive) { m.erase() } } message: { Text("Plants, notes and photos in this app are gone for good.") }
     }
     private func make() { let u = URL.temporaryDirectory.appending(path: "My garden \(m.today).json"), e = JSONEncoder(); e.outputFormatting = [.prettyPrinted, .sortedKeys]; if let d = try? e.encode(m.garden), (try? d.write(to: u, options: .atomic)) != nil { copy = u } else { m.say("The copy couldn’t be made.") } }
-}
-
-struct ProView: View {
-    var body: some View {
-        Page("Later") {
-            Headline("Nothing is for sale yet", "Everything you see works for free. These extras cost money to run, so they’d be part of a paid plan if they’re added.")
-            VStack(alignment: .leading, spacing: 22) {
-                item("camera.viewfinder", "Name any plant from a photo", "For now, your iPhone’s own Look Up can name many of them.")
-                item("cross.case", "Check a sick plant from a photo", "For now, you pick what you see and we compare it with known problems.")
-                item("text.bubble", "Ask anything, in any words", "For now, answers come from the facts already in the app.")
-            }
-            Part("What we have in mind") { HStack(spacing: 12) { price("$5.99", "a month"); price("$29.99", "a year") } }
-            Text("You can’t buy this here, and nothing will be charged.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub)
-        }
-    }
-    private func item(_ s: String, _ t: String, _ d: String) -> some View { HStack(alignment: .top, spacing: 16) { Image(systemName: s).font(.system(size: 24)).foregroundStyle(Ink.greenText).frame(width: 32); VStack(alignment: .leading, spacing: 3) { Text(t).font(.semi(17)).foregroundStyle(Ink.main); Text(d).font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }.fixedSize(horizontal: false, vertical: true) } }
-    private func price(_ a: String, _ b: String) -> some View { VStack(alignment: .leading, spacing: 2) { Text(a).font(.head(28)).foregroundStyle(Ink.main); Text(b).font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }.padding(18).frame(maxWidth: .infinity, alignment: .leading).background(Ink.soft, in: .rect(cornerRadius: 20, style: .continuous)) }
 }
 
 struct AboutView: View {

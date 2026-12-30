@@ -41,6 +41,8 @@ private struct TimingPart: View {
                     PlantYear(plant: plant, climate: c, year: year(t), today: m.today)
                 }
             }
+        } else if !m.garden.places.isEmpty {
+            Part("When to plant it depends on where you live", note: "Tell us your town and we’ll look up the dates.") { Button("Set my town") { m.panel = .place }.buttonStyle(SoftButton()).accessibilityIdentifier("setTown") }
         }
     }
     private func year(_ t: Timing) -> Int { if case .later(let w, _) = t, w.from.year > m.today.year, m.today.month > 9 { return w.from.year }; return m.today.year }
@@ -51,11 +53,11 @@ private struct TimingPart: View {
         case .soon(let w, _): "Wait until \(Say.near(w.from, from: m.today))"
         case .later(let w, _): w.from.year > m.today.year ? "Next time is \(Say.month(w.from))" : "Not yet. It goes in from \(Say.short(w.from))"
         case .anytime: "Any time is fine"
-        case .unknown: "We don’t have checked dates here"
+        case .unknown: "No planting dates for it here yet"
         }
     }
     private func note(_ t: Timing, _ c: Climate, _ city: String) -> String {
-        guard let w = t.window else { return "The rest of this page still holds. Ask your county extension office for dates." }
+        guard let w = t.window else { return "We only use published dates, and found none for \(city). The rest of this page still holds. Your county extension office can tell you when." }
         let start = max(w.from, m.today), h = plant.harvest(start: start, way: w.way, climate: c)
         let eat = h.map { plant.kind == .flower ? "" : " \(w.from > m.today ? "You’d pick" : "Start today and you’d pick") from \(Say.about($0.from))." } ?? ""
         return "\(w.way.verb(plant)) in \(city) \(Say.range(w.from, w.to))\(w.from.year > m.today.year ? ", \(w.from.year)" : "").\(eat)"
@@ -273,7 +275,7 @@ private struct More: View {
         VStack(spacing: 14) {
             if !plant.varieties.isEmpty { NavigationLink(value: Route.kinds(plant.id)) { Row(symbol: "square.stack.3d.up", "Kinds to look for", plant.varieties.map(\.name).prefix(3).joined(separator: ", ")) }.buttonStyle(Press()) }
             if let other { NavigationLink(value: Route.compare(plant.id, other)) { Row(symbol: "arrow.left.arrow.right", "Compare with another plant", "Side by side: sun, room, time to food") }.buttonStyle(Press()).accessibilityIdentifier("compare") }
-            NavigationLink(value: Route.sources(plant.id)) { Row(symbol: "book.closed", "Where these facts come from", "\(plant.sources.count) sources, mostly state universities") }.buttonStyle(Press())
+            NavigationLink(value: Route.sources(plant.id)) { Row(symbol: "book.closed", "Where these facts come from", "\(plant.sources.count + (m.climate?.calendar?.sources(for: plant.id).count ?? 0)) sources, mostly state universities") }.buttonStyle(Press())
         }
     }
     private var other: String? { Library.shared.plants.first { $0.kind == plant.kind && $0.id != plant.id && $0.goodFor.contains(plant.goodFor.first ?? "") }?.id ?? Library.shared.plants.first { $0.kind == plant.kind && $0.id != plant.id }?.id }
@@ -408,11 +410,11 @@ struct Tiles: View {
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: type.isAccessibilitySize ? 1 : 2), spacing: 22) {
             ForEach(plants) { p in
-                let s = m.climate.map { p.timing($0, on: m.today).say(m.today) }
+                let s = p.indoor ? p.light.map { ("\(Say.capital($0.level)) light", Ink.sub) } : m.timing(p).map { ($0.text, $0.color) }
                 NavigationLink(value: Route.plant(p.id)) {
                     VStack(alignment: .leading, spacing: 9) {
                         PhotoView(.asset(p.id)).frame(height: 178).clipShape(.rect(cornerRadius: 22, style: .continuous))
-                        VStack(alignment: .leading, spacing: 2) { Text(p.name).font(.semi(17)).foregroundStyle(Ink.main); if let s { Text(s.text).font(.med(14, .footnote)).foregroundStyle(s.color) } }.multilineTextAlignment(.leading)
+                        VStack(alignment: .leading, spacing: 2) { Text(p.name).font(.semi(17)).foregroundStyle(Ink.main); if let s { Text(s.0).font(.med(14, .footnote)).foregroundStyle(s.1) } }.multilineTextAlignment(.leading)
                     }.frame(maxWidth: .infinity, alignment: .leading)
                 }.buttonStyle(Press())
             }
@@ -490,7 +492,7 @@ struct PlantPicker: View {
             ScrollView {
                 LazyVStack(spacing: 6) {
                     let a = text.isEmpty ? Library.shared.plants.sorted { $0.name < $1.name } : Library.shared.search(text)
-                    ForEach(a) { p in Button { done(p.id) } label: { Row(photo: .asset(p.id), p.name, m.climate.map { p.timing($0, on: m.today).say(m.today).text }, arrow: false) }.buttonStyle(Press()).accessibilityIdentifier("pick-\(p.id)") }
+                    ForEach(a) { p in Button { done(p.id) } label: { Row(photo: .asset(p.id), p.name, p.indoor ? "Houseplant" : m.timing(p)?.text, arrow: false) }.buttonStyle(Press()).accessibilityIdentifier("pick-\(p.id)") }
                     if a.isEmpty { Text("We don’t know that one yet.").font(.read(17)).foregroundStyle(Ink.sub).padding(.top, 30) }
                 }.padding(.horizontal, 20).padding(.bottom, 24)
             }

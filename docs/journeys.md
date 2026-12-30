@@ -2,8 +2,9 @@
 
 Written before the screens, as a person who has never kept a tomato alive. Each screen does one thing, shows one obvious next step and has a way back.
 
-**First open to first plan.** I see a living garden and one sentence. I tap "Set up my garden". Four questions: where, what space, how much sun, what I'd love to grow. No account.
+**First open to first plan.** The first screen says the app's name and three things it does: what to plant and when, when to water, and what's wrong with a sick plant. I tap "Set up my plants". What I have comes first: a bed, pots, a plot, a windowsill, a room. If any of it is outside I'm asked where and how sunny. Then what's growing already (easy to skip), then what I'd love to grow. No account.
 Each answer teaches me one thing back (my frost dates, how much fits, what the sun allows). Then I see my bed from above with my plants in it, and one date: the first thing to do.
+If I only have houseplants I'm never asked for a town and never hear about frost. If I have tomatoes in the ground, they're growing on day one, not a job to plant. If nobody has published dates for what I picked where I live, the app says so and lets me pick others or start anyway.
 If I'm not ready, I can look around an example garden first and leave it with one tap.
 
 **A normal day.** I open Today over coffee. One job on top with the plant's picture and the reason. A few small ones under it. Whether to water, as a picture. How my plants are doing. If there's nothing to do, it says so and tells me when to come back.
@@ -24,10 +25,10 @@ If I'm not ready, I can look around an example garden first and leave it with on
 | Tab | Question it answers |
 |---|---|
 | Today | What does my garden need now? |
-| Plant | What can I grow, and is it the right time? |
+| Explore | What can I grow, and is it the right time? |
 | Garden | What's growing, where, and how is it doing? |
-| Season | What's coming, and how did it go? |
-| Help (own button) | What is this? What's wrong? Read this packet. Answer my question. |
+| Plan | What do I grow next, what do I need, and what's ahead? |
+| Help (own button) | What is this? What's wrong? Answer my question. |
 
 Settings sit behind the gear on Today. Nothing is more than three taps deep.
 

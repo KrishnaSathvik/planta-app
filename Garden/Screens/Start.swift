@@ -110,7 +110,7 @@ struct StartFlow: View {
     }
 }
 extension SpaceKind {
-    var usualName: String { switch self { case .bed: "Raised bed"; case .pots: "Pots"; case .ground: "Garden plot"; case .sill: "Windowsill"; case .room: "Indoors" } }
+    var usualName: String { switch self { case .bed: "Raised bed"; case .pots: "Pots"; case .ground: "Garden plot"; case .sill: "Windowsill"; case .room: "House" } }
     var say: String { switch self { case .bed: "A box of soil"; case .pots: "Patio, balcony or steps"; case .ground: "Straight in the soil"; case .sill: "Herbs by the window"; case .room: "Houseplants, any room" } }
     var photo: String { switch self { case .bed: "space-bed"; case .pots: "space-pots"; case .ground: "space-ground"; case .sill: "space-sill"; case .room: "monstera" } }
 }
@@ -128,7 +128,7 @@ struct WhereStep: View {
     var body: some View {
         Page("", spacing: 24) {
             Headline("Where’s your garden?", "Frost dates and planting times are different in every town.")
-                .onAppear { if let p = Drafts.place, place == nil { place = p; text = "65101" } }
+                .onAppear { if let p = Drafts.place, place == nil { place = p; text = p.state == "MO" ? "65101" : p.city } }
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 10) {
                     TextField("ZIP code or town", text: $text).font(.read(18)).textContentType(.postalCode).autocorrectionDisabled().submitLabel(.search).onSubmit { find() }.padding(.horizontal, 18).frame(minHeight: 54).background(Ink.soft, in: .rect(cornerRadius: 16, style: .continuous)).accessibilityIdentifier("whereField")

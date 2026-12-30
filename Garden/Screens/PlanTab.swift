@@ -2,29 +2,37 @@ import SwiftUI
 import Charts
 import GardenKit
 
-/// What's coming, and how did it go?
-struct SeasonTab: View {
+/// What do I grow next, what do I need for it, and what's ahead?
+struct PlanTab: View {
     @Environment(AppModel.self) private var m
     var body: some View {
-        let y = m.today.year, b = YearBook(m.garden, year: y, today: m.today)
+        let y = m.today.year, b = YearBook(m.garden, year: y, today: m.today), any = !m.garden.current.isEmpty
         PageScroll {
             VStack(alignment: .leading, spacing: 34) {
-                NextMonths()
-                if b.pounds > 0 { Harvested(book: b) }
-                VStack(spacing: 14) {
-                    Button { m.panel = .plan } label: { Row(symbol: "wand.and.sparkles", "Plan my garden", "Pick what you’d like to eat, we’ll fit it in") }.buttonStyle(Press()).accessibilityIdentifier("plan")
-                    let list = Shopping.list(m.garden, on: m.today)
-                    NavigationLink(value: Route.shopping) { Row(symbol: "cart", "Shopping list", list.isEmpty ? "Nothing to buy for your plan" : "\(Say.count(list.filter { !m.garden.shopping.bought.contains($0.id) }.count, "thing")) to get") }.buttonStyle(Press()).accessibilityIdentifier("shopping")
-                    if b.grown > 0 { NavigationLink(value: Route.year(y)) { Row(symbol: "book.pages", "Your \(String(y)) so far", "\(Say.count(b.kinds, "kind", "kinds")) grown, \(Say.count(b.gardenDays, "day")) in the garden") }.buttonStyle(Press()).accessibilityIdentifier("year") }
-                    NavigationLink(value: Route.money) { Row(symbol: "dollarsign.circle", "Money", "What you spent and what you’d have paid") }.buttonStyle(Press()).accessibilityIdentifier("money")
-                    if let t = m.garden.trips.first(where: { $0.back >= m.today }) { NavigationLink(value: Route.trip(t.id)) { Row(symbol: "suitcase", "Your trip", Say.range(t.leave, t.back)) }.buttonStyle(Press()).accessibilityIdentifier("trip") } else { Button { m.panel = .trip } label: { Row(symbol: "suitcase", "Going away?", "Get the garden ready") }.buttonStyle(Press()).accessibilityIdentifier("newTrip") }
-                    NavigationLink(value: Route.calculator) { Row(symbol: "square.stack.3d.down.right", "How much soil do I need?", "Work out the bags") }.buttonStyle(Press()).accessibilityIdentifier("soil")
-                    NavigationLink(value: Route.winter) { Row(symbol: "snowflake", "Through the winter", "What to do when nothing grows") }.buttonStyle(Press()).accessibilityIdentifier("winter")
+                VStack(alignment: .leading, spacing: 18) {
+                    if !any { PhotoView(.asset(m.inside ? "monstera" : "space-ground")).frame(height: 220).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
+                    Headline(any ? "What would you like to grow next?" : m.inside ? "Choose your first plants" : "Plan your garden", m.inside ? "Pick the plants you’d love. We’ll check your light and make a list to take to the store." : "Pick what you’d love to grow. We’ll work out where it goes, when to start and what to buy.")
+                    Button(m.inside ? "Choose plants" : "Plan my garden") { m.panel = .plan }.buttonStyle(MainButton()).accessibilityIdentifier("plan")
+                    let list = Shopping.list(m.garden, on: m.today), open = list.filter { !m.garden.shopping.bought.contains($0.id) }
+                    NavigationLink(value: Route.shopping) { Row(symbol: "cart", "Shopping list", open.isEmpty ? "Nothing to buy right now" : "\(Say.count(open.count, "thing")) to get: \(Say.list(Array(open.prefix(2).map(\.name)) + (open.count > 2 ? ["more"] : [])).small)") }.buttonStyle(Press()).accessibilityIdentifier("shopping")
                 }
-                if let c = m.climate, let p = m.garden.place { Daylight(lat: p.lat, climate: c) }
+                if m.inside { let ps = m.garden.growing.filter { $0.plant?.indoor == true }; if !ps.isEmpty { SpaceView.Checks(plants: ps) } } else { NextMonths() }
+                if b.pounds > 0 { Harvested(book: b) }
+                Part("Get ready") { VStack(spacing: 14) {
+                    if let t = m.garden.trips.first(where: { $0.back >= m.today }) { NavigationLink(value: Route.trip(t.id)) { Row(symbol: "suitcase", "Your trip", Say.range(t.leave, t.back)) }.buttonStyle(Press()).accessibilityIdentifier("trip") } else { Button { m.panel = .trip } label: { Row(symbol: "suitcase", "Going away?", "Keep your plants alive while you’re gone") }.buttonStyle(Press()).accessibilityIdentifier("newTrip") }
+                    if !m.inside {
+                        NavigationLink(value: Route.calculator) { Row(symbol: "square.stack.3d.down.right", "How much soil do I need?", "Work out the bags") }.buttonStyle(Press()).accessibilityIdentifier("soil")
+                        if m.climate?.lastFrost(y) != nil { NavigationLink(value: Route.winter) { Row(symbol: "snowflake", "Through the winter", "What to do when nothing grows") }.buttonStyle(Press()).accessibilityIdentifier("winter") }
+                    }
+                } }
+                if b.grown > 0 { Part("Look back") { VStack(spacing: 14) {
+                    NavigationLink(value: Route.year(y)) { Row(symbol: "book.pages", "Your \(String(y)) so far", "\(Say.count(b.kinds, "kind", "kinds")) grown, \(Say.count(b.gardenDays, "day")) in the garden") }.buttonStyle(Press()).accessibilityIdentifier("year")
+                    if !m.inside { NavigationLink(value: Route.money) { Row(symbol: "dollarsign.circle", "Money", "What you spent, and what the store would have charged") }.buttonStyle(Press()).accessibilityIdentifier("money") }
+                } } }
+                if !m.inside, let c = m.climate, let p = m.garden.place { Daylight(lat: p.lat, climate: c) }
             }.frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 36)
         }
-        .background(Ink.page).navigationTitle("Season").navigationBarTitleDisplayMode(.inline)
+        .background(Ink.page).navigationTitle("Plan").navigationBarTitleDisplayMode(.inline)
     }
 
     /// Everything planned or growing, on one line each.
@@ -32,15 +40,10 @@ struct SeasonTab: View {
         @Environment(AppModel.self) private var m
         var body: some View {
             if let c = m.climate {
-                let ps = m.garden.current.filter { !($0.plant?.indoor ?? true) && !($0.plant?.perennial ?? true) }.sorted { ($0.expected(c)?.from ?? $0.outside) < ($1.expected(c)?.from ?? $1.outside) }
-                if ps.isEmpty {
-                    PhotoView(.asset("space-ground")).frame(height: 240).clipShape(.rect(cornerRadius: 26, style: .continuous))
-                    Headline("Plan your season", "Pick what you’d like to eat. We’ll work out where it goes, when to start and what to buy.")
-                    Button("Plan my garden") { m.panel = .plan }.buttonStyle(MainButton())
-                } else {
+                let ps = m.garden.current.filter { !($0.plant?.indoor ?? true) && !($0.plant?.perennial ?? true) && m.garden.space($0.spaceID)?.indoors == false }.sorted { ($0.expected(c)?.from ?? $0.outside) < ($1.expected(c)?.from ?? $1.outside) }
+                if !ps.isEmpty {
                     VStack(alignment: .leading, spacing: 18) {
-                        Headline(title(ps, c))
-                        Lanes(plantings: ps, from: Day(m.today.year, m.today.month, 1) - (ps.contains { $0.started != nil } ? 31 : 0), months: ps.contains { $0.started != nil } ? 6 : 9)
+                        Part(title(ps, c)) { Lanes(plantings: ps, from: Day(m.today.year, m.today.month, 1) - (ps.contains { $0.started != nil } ? 31 : 0), months: ps.contains { $0.started != nil } ? 6 : 9) }
                         Key(("Growing", Ink.green), ("Picking time", Ink.orange), ("Frost date", Ink.blue))
                         NavigationLink(value: Route.timeline) { Text("See the whole year") }.buttonStyle(TextButton()).accessibilityIdentifier("timeline")
                     }

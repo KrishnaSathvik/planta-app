@@ -62,9 +62,10 @@ extension AppModel {
     func space(_ p: Planting) -> String { garden.space(p.spaceID)?.name ?? "" }
     /// "Ready to pick", "First ones in 12 days"
     func standing(_ p: Planting) -> (text: String, color: Color) {
-        guard let c = climate else { return ("", Ink.sub) }
+        let c = climate(p)
         if garden.troubles.contains(where: { $0.plantingID == p.id && $0.closed == nil }) { return ("Keep an eye on it", Ink.orangeText) }
         let g = p.growth(on: today, c)
+        if p.active, let w = nextWater(p) { return (w, w.hasSuffix("today") ? Ink.blueText : Ink.sub) }
         if p.waiting { return p.planned < today ? ("Not planted yet", Ink.orangeText) : ("Plant \(Say.near(p.planned, from: today))", Ink.sub) }
         if g.stage == .ready { if let l = garden.lastPicked(p.id), today - l <= 1 { return (l == today ? "Picked today" : "Picked yesterday", Ink.sub) }; return ("Ready to pick", Ink.orangeText) }
         if let h = g.harvest, h.from > today, p.plant?.kind != .flower { return ("\(Say.span(h.from - today)) to go", Ink.sub) }

@@ -78,7 +78,7 @@ struct HousePlants: View {
 extension AppModel {
     /// "Check in 3 days" for a houseplant.
     func nextWater(_ p: Planting) -> String? {
-        guard let q = p.plant, q.indoor else { return nil }; let gap = Water.gapInside(q, on: today)?.first ?? 9, last = garden.lastWatered(p.spaceID, p.id) ?? p.started ?? today, d = last + gap
+        guard let q = p.plant, q.indoor || garden.space(p.spaceID)?.indoors == true else { return nil }; let gap = Water.gapInside(q, on: today)?.first ?? 9, last = garden.lastWatered(p.spaceID, p.id) ?? p.started ?? today, d = last + gap
         return d <= today ? "Check the soil today" : "Check the soil \(Say.near(d, from: today))"
     }
 }
@@ -239,8 +239,8 @@ struct PlantingView: View {
     let id: UUID
     @State private var ask = false
     var body: some View {
-        if let p = m.garden.planting(id), let q = p.plant, let c = m.climate {
-            let g = p.growth(on: m.today, c), open = m.garden.troubles.first { $0.plantingID == id && $0.closed == nil }
+        if let p = m.garden.planting(id), let q = p.plant {
+            let c = m.climate(p), g = p.growth(on: m.today, c), open = m.garden.troubles.first { $0.plantingID == id && $0.closed == nil }
             PhotoPage(m.garden.picture(p, on: m.today), height: 380) {
                 Headline(p.title, about(p))
                 if let t = open { NavigationLink(value: Route.recovery(t.id)) { Row(photo: t.checks.last?.photo.map { Picture($0) }, "You’re watching a problem", t.problemID.flatMap { Library.shared.problem($0)?.name } ?? "Not sure what it is yet") }.buttonStyle(Press()).padding(12).background(Ink.orangeSoft, in: .rect(cornerRadius: 22, style: .continuous)).accessibilityIdentifier("watching") }
@@ -253,7 +253,7 @@ struct PlantingView: View {
                 Happened(p: p)
                 VStack(spacing: 14) {
                     NavigationLink(value: Route.plant(q.id)) { Row(symbol: "leaf", "All about \(q.many)", "Care, neighbors and picking") }.buttonStyle(Press())
-                    if !q.indoor, q.days != nil, p.ended == nil { NavigationLink(value: Route.whatIf(id)) { Row(symbol: "slider.horizontal.3", "What if I change the date?", "See how picking time moves") }.buttonStyle(Press()).accessibilityIdentifier("whatIf") }
+                    if !q.indoor, q.days != nil, p.ended == nil, m.garden.space(p.spaceID)?.indoors != true { NavigationLink(value: Route.whatIf(id)) { Row(symbol: "slider.horizontal.3", "What if I change the date?", "See how picking time moves") }.buttonStyle(Press()).accessibilityIdentifier("whatIf") }
                 }
             }
             .toolbar { ToolbarItem(placement: .topBarTrailing) { Menu("More", systemImage: "ellipsis") {
@@ -268,6 +268,7 @@ struct PlantingView: View {
         let s = m.space(p).lowercased(), k = p.variety.map { "\($0), " } ?? ""
         if let e = p.ended { return "\(k)grew in the \(s) and finished \(Say.short(e))." }
         if p.waiting { return "\(Say.capital(k + "planned for the \(s)"))." }
+        if p.added != nil { return Say.capital("\(k)\(Say.count(p.count, "plant")) in the \(s), growing since before you added it.") }
         return Say.capital("\(k)\(Say.count(p.count, "plant")) in the \(s) since \(Say.short(p.started!))\(p.started!.year != m.today.year ? ", \(p.started!.year)" : "").")
     }
     private func stageTitle(_ g: Growth, _ q: Plant) -> String {
@@ -287,7 +288,7 @@ struct PlantingView: View {
         @Environment(AppModel.self) private var m
         let p: Planting
         var body: some View {
-            Part(p.planned > m.today ? "Goes in \(Say.near(p.planned, from: m.today))" : "Planned for \(Say.short(p.planned))", note: p.expected(m.climate!).map { "You’d pick from \(Say.about($0.from))." }) {
+            Part(p.planned > m.today ? "Goes in \(Say.near(p.planned, from: m.today))" : "Planned for \(Say.short(p.planned))", note: p.expected(m.climate(p)).map { "You’d pick from \(Say.about($0.from))." }) {
                 VStack(spacing: 10) {
                     Button("It’s planted") { m.change { g in if let i = g.plantings.firstIndex(where: { $0.id == p.id }) { g.plantings[i].started = m.today; g.entries.append(GardenKit.Entry(day: m.today, kind: .planted, plantingID: p.id, spaceID: p.spaceID, plantID: p.plantID)) } }; m.say("Planted. Good luck to them.") }.buttonStyle(MainButton()).accessibilityIdentifier("planted")
                     NavigationLink(value: Route.howTo(p.plantID)) { Text("Show me how") }.buttonStyle(SoftButton())

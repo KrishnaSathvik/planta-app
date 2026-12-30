@@ -54,7 +54,7 @@ struct ExploreTab: View {
                         }
                     } else {
                         let next = Picks.soon(c, on: m.today, spaces: s, within: 200).first
-                        Headline(c.hasDates ? "Nothing goes in the ground right now" : "We don’t have checked dates for your area", next.flatMap { n in n.timing.window.map { "\(Say.capital(n.plant.many)) are next, from \(Say.short($0.from))." } } ?? "You can still look up how each plant grows.")
+                        Headline(c.hasDates ? "Nothing goes in the ground right now" : "We don’t have planting dates for \(m.garden.place?.city ?? "your area")", next.flatMap { n in n.timing.window.map { "\(Say.capital(n.plant.many)) are next, from \(Say.short($0.from))." } } ?? "We only use published dates, and found none here. You can still look up how each plant grows, and add what you plant.")
                         PhotoView(.asset(m.today.month < 3 || m.today.month > 10 ? "winter" : "space-bed")).frame(height: 260).clipShape(.rect(cornerRadius: 26, style: .continuous))
                     }
                 }
@@ -137,7 +137,7 @@ struct ExploreTab: View {
             if a.isEmpty {
                 VStack(alignment: .leading, spacing: 14) {
                     Headline("We don’t know “\(text)” yet", "We’d rather say so than guess. We know 50 plants well. Try another name, or look through them below.")
-                    PlantTab.Browse()
+                    ExploreTab.Browse()
                 }
             } else { VStack(spacing: 12) { ForEach(a) { PlantRow(plant: $0) } } }
         }
@@ -189,7 +189,6 @@ struct PlantRow: View {
     @Environment(AppModel.self) private var m
     let plant: Plant
     var body: some View {
-        let s = m.climate.map { plant.timing($0, on: m.today).say(m.today) }
-        NavigationLink(value: Route.plant(plant.id)) { Row(photo: .asset(plant.id), plant.name, s?.text ?? plant.blurb) }.buttonStyle(Press())
+        NavigationLink(value: Route.plant(plant.id)) { Row(photo: .asset(plant.id), plant.name, plant.indoor ? plant.blurb : m.timing(plant)?.text ?? plant.blurb) }.buttonStyle(Press())
     }
 }

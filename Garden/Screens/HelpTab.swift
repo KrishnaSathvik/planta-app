@@ -12,16 +12,15 @@ struct HelpTab: View {
             PageScroll {
                 VStack(alignment: .leading, spacing: 30) {
                     if m.chat.isEmpty {
-                        Headline("What do you need a hand with?")
+                        Headline("What do you need a hand with?", "Tap a photo, or type any question below.")
                         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: type.isAccessibilitySize ? 1 : 2), spacing: 20) {
                             tile("A plant looks sick", "Find the cause and what to do", "problem-septoria", "wrong") { m.panel = .whatsWrong(nil) }
                             tile("What plant is this?", "Name it from a photo", "monstera", "identify") { m.panel = .identify }
-                            tile("Read a seed packet", "We’ll fill in the details", "seedtray", "packet") { m.panel = .packet }
-                            tile("I’m going away", "Keep it alive while you’re gone", "watering", "trip") { m.panel = .trip }
                         }
                         Part("People often ask") {
                             VStack(alignment: .leading, spacing: 0) {
-                                ForEach(Ask.ideas, id: \.self) { q in Button { send(q) } label: { Row(q, nil) }.buttonStyle(Press()).accessibilityIdentifier("ask-\(q)"); if q != Ask.ideas.last { Rule() } }
+                                let ideas = Ask.ideas(m.garden)
+                                ForEach(ideas, id: \.self) { q in Button { send(q) } label: { Row(q, nil) }.buttonStyle(Press()).accessibilityIdentifier("ask-\(q)"); if q != ideas.last { Rule() } }
                             }
                         }
                     } else {
@@ -101,6 +100,7 @@ struct SaidView: View {
         case .whatsWrong(let i): m.panel = .whatsWrong(m.garden.growing.first { $0.plantID == i }?.id)
         case .trip: m.panel = .trip
         case .planNow: m.tab = .explore
+        case .place: m.panel = .place
         case .missed(let i): m.go(.missed(i))
         case .soil: m.go(.calculator)
         }

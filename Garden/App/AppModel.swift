@@ -26,7 +26,14 @@ import WidgetKit
     var today: Day { garden.example ? exampleDay : Day(now) }
     var exampleDay = Example.summer
     var noBar = false // only for pictures of someone's own first day
-    var climate: Climate? { garden.climate }
+    /// The weather someone gardens in. Nothing until they say where, which only matters for growing outside.
+    var climate: Climate? { garden.place?.known == true ? garden.climate : nil }
+    /// All their plants live indoors, so frost, rain and planting seasons stay out of the way.
+    var inside: Bool { garden.allInside }
+    /// Room warmth for a plant indoors, the weather outside for the rest.
+    func climate(_ p: Planting) -> Climate { garden.climate(for: p) ?? .indoors }
+    /// "Good time now" for a plant, or what we'd need to know first.
+    func timing(_ p: Plant) -> (text: String, color: Color)? { if p.indoor { return ("Any time", Ink.greenText) }; guard let c = climate else { return garden.places.isEmpty ? nil : ("Needs your town first", Ink.sub) }; return p.timing(c, on: today).say(today) }
     var jobs: [Job] { Jobs.on(today, garden, weather) }
     func job(_ id: String) -> Job? { jobs.first { $0.id == id } ?? Jobs.ahead(today, days: 7, garden, weather).flatMap(\.jobs).first { $0.id == id } }
 
@@ -54,9 +61,12 @@ import WidgetKit
     func showExample(_ g: Garden? = nil, weather w: Weather? = nil, day: Day = Example.summer) { if !garden.example { own = garden; ownWeather = weather }; exampleDay = day; garden = g ?? Example.garden(day); weather = w ?? Example.weather(day); sky = .fresh; chat = []; paths = [:]; panel = nil; tab = .today; phase = .ready }
     func leaveExample() { garden = own ?? Garden(); weather = ownWeather; own = nil; chat = []; paths = [:]; panel = nil; tab = .today; sky = weather == nil ? .none : .old; phase = garden.places.isEmpty ? .start : .ready; if phase == .ready { Task { await loadWeather() } } }
 
+    /// The first real town, for someone who started with plants indoors. Their plants stay where they are.
+    func settle(_ p: Place) { change { g in var p = p; if let i = g.places.firstIndex(where: { !$0.known }) { p.id = g.places[i].id; g.places[i] = p } else { g.places.append(p) }; g.placeID = p.id } }
+
     // MARK: Weather
     func loadWeather(force: Bool = false) async {
-        guard !garden.example, let p = garden.place, !loading else { return }
+        guard !garden.example, let p = garden.place, p.known, !loading else { return }
         if weather == nil, let w = WeatherStore.saved(for: p) { weather = w; sky = .old }
         if !force, let w = weather, now.timeIntervalSince(w.updated) < 3 * 3600, sky != .failed { sky = .fresh; after(); return }
         loading = true; if weather == nil { sky = .loading }; defer { loading = false }
@@ -116,6 +126,12 @@ import WidgetKit
         let k = garden.here.filter { !$0.indoors }.compactMap { Water.check($0, garden, weather, on: d) }.first, line = k.map { waterLine($0).title } ?? "Nothing to water outside"
         let low: Bool = { if case .water? = k?.call { true } else { false } }(), a = c?.lastFrost(y), b = c?.firstFrost(y)
         let next = Jobs.ahead(d, days: 7, garden, weather).first
+        if inside {
+            // Indoors there's no rain to count, so the jar is full until something is due a check.
+            let due = j.first { $0.kind == .water }, soon = Jobs.ahead(d, days: 21, garden, nil).first { $0.jobs.contains { $0.kind == .water } }
+            return Glance(day: d.description, items: j.prefix(6).map { .init(id: $0.id, title: $0.title, why: $0.why, photo: $0.plantID, kind: $0.kind.rawValue) }, water: due?.title ?? soon.map { "No watering until \(Say.near($0.day, from: d))" } ?? "Nothing to water today", waterLow: due != nil, weeks: nil, example: garden.example,
+                          quiet: next.map { "Next up \(Say.near($0.day, from: d)): \($0.jobs[0].title.small)" } ?? "Nothing needs you this week", rain: due == nil ? [1] : [0.2], need: 1, frostStart: nil, frostEnd: nil, today: Double(d.dayOfYear) / 365)
+        }
         return Glance(day: d.description, items: j.prefix(6).map { .init(id: $0.id, title: $0.title, why: $0.why, photo: $0.plantID, kind: $0.kind.rawValue) }, water: line, waterLow: low,
                       weeks: countdown(a, b, d), example: garden.example,
                       quiet: next.map { "Next up \(Say.near($0.day, from: d)): \($0.jobs[0].title.prefix(1).lowercased() + $0.jobs[0].title.dropFirst())" } ?? "Nothing needs you this week", rain: k?.days.map { $0.rain + $0.watered } ?? [], need: k?.need ?? 1,

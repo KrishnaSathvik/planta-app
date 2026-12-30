@@ -29,10 +29,12 @@ struct Shot {
     var name: String, tab = MainTab.today, routes: [Route] = [], panel: Panel?, day = Example.summer, frost = false, noWeather = false
     var adjust: (inout Garden) -> Void = { _ in }
     var before: () -> Void = {}
-    init(_ n: String, _ t: MainTab = .today, _ r: Route..., panel: Panel? = nil, day: Day = Example.summer, frost: Bool = false, noWeather: Bool = false, adjust: @escaping (inout Garden) -> Void = { _ in }, before: @escaping () -> Void = {}) { name = n; tab = t; routes = r; self.panel = panel; self.day = day; self.frost = frost; self.noWeather = noWeather; self.adjust = adjust; self.before = before }
+    /// Someone's own garden, so without the bar that says it's an example.
+    var own = false
+    init(_ n: String, _ t: MainTab = .today, _ r: Route..., panel: Panel? = nil, day: Day = Example.summer, frost: Bool = false, noWeather: Bool = false, adjust: @escaping (inout Garden) -> Void = { _ in }, before: @escaping () -> Void = {}, own: Bool = false) { self.own = own; name = n; tab = t; routes = r; self.panel = panel; self.day = day; self.frost = frost; self.noWeather = noWeather; self.adjust = adjust; self.before = before }
     func go(_ m: AppModel) {
-        Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.start = 0; Drafts.place = nil; Drafts.shift = 0; Drafts.trip = nil; before()
-        var g = Example.garden(day); adjust(&g); m.noBar = g.plantings.isEmpty || name == "today-first-day"; m.fixedNow = day.date(hour: 9); m.showExample(g, weather: Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
+        Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.begin = nil; Drafts.place = nil; Drafts.shift = 0; Drafts.trip = nil; before()
+        var g = Example.garden(day); adjust(&g); m.noBar = own || g.plantings.isEmpty || name == "today-first-day"; m.fixedNow = day.date(hour: 9); m.showExample(g, weather: g.place.flatMap { $0.state == "MO" ? nil : Gallery.usual($0.climate, day) } ?? Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
         if noWeather { m.weather = nil; m.sky = .failed }
         // A job's name changes with the day, so pictures ask for it by kind.
         let r: [Route] = routes.map { x in if case .job(let k) = x, let j = m.jobs.first(where: { $0.kind.rawValue == k }) { .job(j.id) } else { x } }
@@ -45,8 +47,37 @@ enum Gallery {
     static let fall = Day(2027, 10, 14), cold = Day(2027, 12, 30)
     static func wrong(_ step: Int) -> () -> Void { { Drafts.wrong = .init(planting: t, photo: "asset:spotted-leaf", signs: step < 2 ? [] : ["spots", "yellow"], places: step < 3 ? [] : ["lowLeaves"], step: step) } }
     static func empty(_ g: inout Garden) { g.plantings = []; g.entries = []; g.troubles = []; g.trips = []; g.seeds = []; g.expenses = []; g.settings.saved = [] }
+    /// First open, part way through, for the pictures.
+    static func start(_ s: StartStep, _ f: @escaping (inout StartDraft) -> Void) -> () -> Void { { var d = StartDraft(); f(&d); d.step = s; Drafts.begin = d } }
+    static func new(_ d: inout StartDraft) { d.place = Example.garden().place; d.kinds = [.bed, .pots]; d.likes = ["tomato", "basil", "carrot", "leaf-lettuce", "cucumber"] }
+    /// Only houseplants and a sunny windowsill.
+    static func rooms(_ d: inout StartDraft) { d.kinds = [.sill, .room]; d.growing = [Already(id: "pothos", count: 2, kind: .room), Already(id: "snake-plant", count: 1, kind: .room), Already(id: "monstera", count: 1, kind: .room)]; d.likes = ["peace-lily", "basil"] }
+    /// Things in the ground already, in July.
+    static func planted(_ d: inout StartDraft) { d.place = Example.garden().place; d.kinds = [.bed, .pots]; d.growing = [Already(id: "tomato", count: 3, kind: .bed), Already(id: "leaf-lettuce", count: 6, far: .picking, kind: .bed), Already(id: "basil", count: 2, far: .small, kind: .pots)]; d.likes = ["carrot", "kale"] }
+    static func town(_ city: String, _ st: String, _ la: Double, _ lo: Double, _ county: String? = nil, _ up: Double? = nil) -> Place { Place(name: "Home", city: city, state: st, county: county, lat: la, lon: lo, climate: Climate.at(lat: la, lon: lo, state: st, county: county, elevation: up)) }
+    static let honolulu = town("Honolulu", "HI", 21.31, -157.86), miami = town("Miami", "FL", 25.77, -80.19, "Miami-Dade County"), volcano = town("Volcano", "HI", 19.44, -155.23, nil, 3750)
+    static func at(_ p: Place, _ likes: [String]) -> (inout StartDraft) -> Void { { d in d.place = p; d.kinds = [.bed]; d.likes = likes } }
+    /// The garden those answers make, as Today first shows it.
+    static func made(_ f: @escaping (inout StartDraft) -> Void, on day: Day, plan: Bool = true) -> (inout Garden) -> Void { { g in var d = StartDraft(); f(&d); g = d.planted(on: day); if plan { g.plantings += Plan.make(d.likes, g, spaces: g.spaces, on: day).rows.map(\.planting) }; g.example = true } }
+    /// Ordinary weather for a place, so a picture of Honolulu isn't drawn with Missouri's.
+    static func usual(_ c: Climate, _ d: Day) -> Weather { Weather(days: (-14...7).map { i in WeatherDay(day: d + i, high: c.usualHigh(d) + Double((i + 14) % 3) - 1, low: c.usualLow(d) - Double((i + 14) % 2), rain: i % 5 == 0 ? 0.15 : 0, chance: i % 5 == 0 ? 0.3 : 0.1, seen: i < 0) }, temperature: c.usualHigh(d) - 3, updated: d.date(hour: 8)) }
+    static let winter = Day(2027, 1, 5)
+    /// The same first open for people with other gardens.
+    static let journey9: [Shot] = [
+        Shot("home-1-what", before: start(.space, rooms)), Shot("home-2-have", before: start(.growing, rooms)), Shot("home-3-love", before: start(.love, rooms)), Shot("home-4-plan", before: start(.plan, rooms)),
+        Shot("home-today", adjust: made(rooms, on: Example.summer), own: true), Shot("home-explore", .explore, adjust: made(rooms, on: Example.summer), own: true), Shot("home-garden", .garden, adjust: made(rooms, on: Example.summer), own: true), Shot("home-plan", .plan, adjust: made(rooms, on: Example.summer), own: true), Shot("home-help", .help, adjust: made(rooms, on: Example.summer), own: true)
+    ]
+    static let journey10: [Shot] = [
+        Shot("have-1-growing", before: start(.growing, planted)), Shot("have-2-love", before: start(.love, planted)), Shot("have-3-plan", before: start(.plan, planted)), Shot("have-today", adjust: made(planted, on: Example.summer, plan: false), own: true), Shot("have-garden", .garden, adjust: made(planted, on: Example.summer, plan: false), own: true),
+        Shot("january-plan", day: winter, before: start(.plan, new)), Shot("january-today", day: winter, adjust: made(new, on: winter), own: true), Shot("january-explore", .explore, day: winter, adjust: made(new, on: winter), own: true), Shot("january-plan-tab", .plan, day: winter, adjust: made(new, on: winter), own: true)
+    ]
+    static let journey11: [Shot] = [
+        Shot("honolulu-where", day: winter, before: { Drafts.begin = StartDraft(); Drafts.begin!.kinds = [.bed]; Drafts.begin!.step = .place; Drafts.place = honolulu }), Shot("honolulu-plan", day: winter, before: start(.plan, at(honolulu, ["tomato", "basil", "leaf-lettuce", "carrot"]))), Shot("honolulu-today", day: winter, adjust: made(at(honolulu, ["tomato", "basil", "leaf-lettuce", "carrot"]), on: winter), own: true), Shot("honolulu-no-dates", day: winter, before: start(.plan, at(honolulu, ["okra", "mint"]))),
+        Shot("miami-plan", day: winter, before: start(.plan, at(miami, ["tomato", "basil", "leaf-lettuce", "carrot"]))), Shot("miami-today", day: winter, adjust: made(at(miami, ["tomato", "basil", "leaf-lettuce", "carrot"]), on: winter), own: true),
+        Shot("volcano-where", day: winter, before: { Drafts.begin = StartDraft(); Drafts.begin!.kinds = [.bed]; Drafts.begin!.step = .place; Drafts.place = volcano }), Shot("volcano-no-dates", day: winter, before: start(.plan, at(volcano, ["tomato", "leaf-lettuce"]))), Shot("volcano-today", day: winter, adjust: made(at(volcano, ["tomato", "leaf-lettuce"]), on: winter, plan: false), own: true)
+    ]
     static let journey1: [Shot] = [
-        Shot("start-1-welcome"), Shot("start-2-where", before: { Drafts.start = 1; Drafts.place = Example.garden().place }), Shot("start-3-space", before: { Drafts.start = 2 }), Shot("start-4-sun", before: { Drafts.start = 3 }), Shot("start-5-love", before: { Drafts.start = 4 }), Shot("start-6-plan", before: { Drafts.start = 5 }),
+        Shot("start-1-welcome", before: start(.welcome) { _ in }), Shot("start-2-what", before: start(.space, new)), Shot("start-3-where", before: { Drafts.begin = StartDraft(); Drafts.begin!.kinds = [.bed]; Drafts.begin!.step = .place; Drafts.place = Example.garden().place }), Shot("start-4-sun", before: start(.sun, new)), Shot("start-5-growing", before: start(.growing, new)), Shot("start-6-love", before: start(.love, new)), Shot("start-7-plan", before: start(.plan, new)),
         Shot("today-first-day", adjust: { g in let x = g.example; g = Example.firstDay(); g.example = x }), Shot("today-start-empty", adjust: empty)
     ]
     static let journey2: [Shot] = [
@@ -74,7 +105,7 @@ enum Gallery {
     static let journey8: [Shot] = [
         Shot("widgets"), Shot("settings", .today, .settings), Shot("reminders", .today, .settings, .reminders, adjust: { $0.settings.remind = true }), Shot("places", .today, .settings, .places), Shot("new-place", panel: .place), Shot("your-data", .today, .settings, .data), Shot("credits", .today, .settings, .about)
     ]
-    static let all: [Shot] = [journey1, journey2, journey3, journey4, journey5, journey6, journey7, journey8].flatMap { $0 }
+    static let all: [Shot] = [journey1, journey2, journey3, journey4, journey5, journey6, journey7, journey8, journey9, journey10, journey11].flatMap { $0 }
 }
 
 /// The widgets at the size they have on an iPhone, for one picture.
@@ -105,8 +136,8 @@ enum Tall {
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
         for s in Gallery.all where only?.contains(s.name) ?? true {
             let m = AppModel(store: Store(file: URL.temporaryDirectory.appending(path: "tall.json"))); s.go(m); m.panel = nil
-            let v: AnyView = s.name == "widgets" ? AnyView(WidgetWall()) : s.name.hasPrefix("start-") ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
-            await draw(s.name, v, s.panel != nil || s.name.hasPrefix("start-") ? 130 : s.routes.isEmpty ? (s.tab == .explore ? 290 : s.tab == .help ? 300 : s.tab == .plan ? 245 : 210) : 190, scene, out, dark, big)
+            let v: AnyView = s.name == "widgets" ? AnyView(WidgetWall()) : Drafts.begin != nil ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
+            await draw(s.name, v, s.panel != nil || Drafts.begin != nil ? 130 : s.routes.isEmpty ? (s.tab == .explore ? 290 : s.tab == .help ? 300 : s.tab == .plan ? 245 : 210) : 190, scene, out, dark, big)
         }
         try? Data().write(to: out.appending(path: "done"))
     }
