@@ -52,6 +52,8 @@ extension AppModel {
         default: break
         }
         if j.kind == .pick, let id = j.plantID { return .asset(id) }
+        // No summer leaves on a winter day.
+        if let c = climate, c.usualHigh(today) < 48, !j.plantings.contains(where: { garden.planting($0)?.plant?.indoor == true }), garden.space(j.spaceID)?.indoors != true { return .asset("winter") }
         if j.kind == .look, let t = garden.troubles.first(where: { $0.id == j.troubleID }), let p = t.checks.last?.photo { return Picture(p) }
         if let p = garden.planting(j.plantings.first), p.active { return garden.picture(p, on: today) }
         if let id = j.plantID { return .asset(id) }

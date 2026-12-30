@@ -70,7 +70,7 @@ struct Year_: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(glance.weeks ?? "Your growing year").font(.title3.bold())
-            HStack(alignment: .bottom, spacing: 2) { ForEach(0..<26, id: \.self) { i in let x = (Double(i) + 0.5) / 26, free = x > (glance.frostStart ?? 0) && x < (glance.frostEnd ?? 1), here = Int(glance.today * 26) == i, h = 0.55 + 0.45 * sin((x - 0.22) * 2 * .pi); Capsule().fill(here ? .white : (free ? Ink.green : Ink.blue).opacity(x < glance.today ? 0.45 : 1)).frame(height: max(8, 50 * h) + (here ? 8 : 0)) } }.frame(height: 60, alignment: .bottom)
+            YearLine(a: glance.frostStart, b: glance.frostEnd, today: glance.today).frame(height: 44)
         }.padding(.horizontal, 8)
     }
 }

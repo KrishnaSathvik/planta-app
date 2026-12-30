@@ -313,7 +313,7 @@ struct PlanStep: View {
     }
     private func title(_ r: Plan.Row, _ s: Space) -> String {
         let same = r.plant.many == r.plant.name.lowercased() || r.plant.many == r.plant.short.lowercased()
-        return "\(amount(r, s)) \(same && !(s.kind == .pots && r.planting.count == 1) ? "\(r.plant.one) plants" : r.plant.many)"
+        return "\(amount(r, s)) \(same && !(s.kind == .pots && r.planting.count == 1 && r.planting.seedsSown == nil) ? "\(r.plant.one) plants" : r.plant.many)"
     }
     private func amount(_ r: Plan.Row, _ s: Space) -> String { s.kind == .pots && r.planting.count == 1 ? (r.planting.seedsSown.map { "One pot of \($0)" } ?? "One pot of") : "\(r.planting.count)" }
     private func when(_ r: Plan.Row) -> String {

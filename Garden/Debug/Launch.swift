@@ -72,9 +72,29 @@ enum Gallery {
         Shot("frost-tonight", day: fall, frost: true), Shot("job-cover", .today, .job("cover"), day: fall, frost: true), Shot("frost-dates", .today, .frost), Shot("trip-new", .season, panel: .trip), Shot("trip", .season, .trip(Example.garden().trips[0].id)), Shot("winter-today", day: cold, frost: true, adjust: { g in for i in g.plantings.indices where g.space(g.plantings[i].spaceID)?.indoors == false && g.plantings[i].plant?.perennial == false { g.plantings[i].ended = Day(2027, 10, 20); g.plantings[i].ending = .harvested }; g.troubles = []; g.trips = [] }), Shot("winter", .season, .winter, day: cold, frost: true)
     ]
     static let journey8: [Shot] = [
-        Shot("settings", .today, .settings), Shot("reminders", .today, .settings, .reminders, adjust: { $0.settings.remind = true }), Shot("places", .today, .settings, .places), Shot("new-place", panel: .place), Shot("your-data", .today, .settings, .data), Shot("later", .today, .settings, .pro), Shot("credits", .today, .settings, .about)
+        Shot("widgets"), Shot("settings", .today, .settings), Shot("reminders", .today, .settings, .reminders, adjust: { $0.settings.remind = true }), Shot("places", .today, .settings, .places), Shot("new-place", panel: .place), Shot("your-data", .today, .settings, .data), Shot("later", .today, .settings, .pro), Shot("credits", .today, .settings, .about)
     ]
     static let all: [Shot] = [journey1, journey2, journey3, journey4, journey5, journey6, journey7, journey8].flatMap { $0 }
+}
+
+/// The widgets at the size they have on an iPhone, for one picture.
+struct WidgetWall: View {
+    var body: some View {
+        let g = Glance.sample
+        ZStack {
+            PhotoView(.asset("welcome")).frame(width: 402, height: 874).clipped().overlay(.black.opacity(0.25))
+            VStack(spacing: 22) {
+                VStack(spacing: 14) {
+                    Text("Wednesday, July 28").font(.system(size: 20, weight: .semibold)); Text("9:41").font(.system(size: 86, weight: .semibold))
+                    HStack(spacing: 18) { WaterFace(forced: .accessoryCircular, glance: g).frame(width: 58, height: 58); TodayFace(forced: .accessoryRectangular, glance: g).frame(width: 190, height: 62, alignment: .leading) }.tint(.white)
+                }.foregroundStyle(.white).environment(\.colorScheme, .dark).padding(.bottom, 22)
+                tile(364) { TodayFace(forced: .systemMedium, glance: g) }
+                HStack(spacing: 24) { tile(170) { TodayFace(forced: .systemSmall, glance: g) }; tile(170) { WaterFace(forced: .systemSmall, glance: g) } }
+                tile(364) { SeasonFace(glance: g) }
+            }
+        }.ignoresSafeArea()
+    }
+    private func tile(_ w: CGFloat, @ViewBuilder _ v: () -> some View) -> some View { v().padding(16).frame(width: w, height: 170).background(Ink.page, in: .rect(cornerRadius: 24, style: .continuous)) }
 }
 
 /// Pictures of whole screens, top to bottom, saved as files.
@@ -85,8 +105,8 @@ enum Tall {
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
         for s in Gallery.all where only?.contains(s.name) ?? true {
             let m = AppModel(store: Store(file: URL.temporaryDirectory.appending(path: "tall.json"))); s.go(m); m.panel = nil
-            let v: AnyView = s.name.hasPrefix("start-") ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
-            await draw(s.name, v, s.panel != nil || s.name.hasPrefix("start-") ? 130 : s.routes.isEmpty ? (s.tab == .plant ? 290 : s.tab == .help ? 300 : 210) : 190, scene, out, dark, big)
+            let v: AnyView = s.name == "widgets" ? AnyView(WidgetWall()) : s.name.hasPrefix("start-") ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
+            await draw(s.name, v, s.panel != nil || s.name.hasPrefix("start-") ? 130 : s.routes.isEmpty ? (s.tab == .plant ? 290 : s.tab == .help ? 300 : s.tab == .season ? 245 : 210) : 190, scene, out, dark, big)
         }
         try? Data().write(to: out.appending(path: "done"))
     }
