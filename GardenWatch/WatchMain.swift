@@ -61,16 +61,25 @@ struct Water_: View {
         let had = glance.rain.prefix(7).reduce(0, +), top = max(glance.need * 1.35, had)
         HStack(alignment: .bottom, spacing: 14) {
             GeometryReader { g in ZStack(alignment: .bottom) { Ink.soft; Ink.blue.frame(height: g.size.height * had / top) }.clipShape(.rect(topLeadingRadius: 5, bottomLeadingRadius: 16, bottomTrailingRadius: 16, topTrailingRadius: 5)).overlay(alignment: .top) { Capsule().fill(.white).frame(width: 44, height: 3).offset(y: g.size.height * (1 - glance.need / top)) } }.frame(width: 36, height: 120)
-            Text(glance.water).font(.title3.bold()).frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(glance.water).font(.title3.bold())
+                Text("\(one(had)) of \(one(glance.need)) inches in the last week").font(.footnote).foregroundStyle(.secondary)
+            }.frame(maxWidth: .infinity, alignment: .leading)
         }.padding(.horizontal, 8).accessibilityElement(children: .combine)
     }
+    private func one(_ d: Double) -> String { d.formatted(.number.precision(.fractionLength(0...1))) }
 }
 struct Year_: View {
     let glance: Glance
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text(glance.weeks ?? "Your growing year").font(.title3.bold())
-            YearLine(a: glance.frostStart, b: glance.frostEnd, today: glance.today).frame(height: 44)
+            VStack(spacing: 4) {
+                YearLine(a: glance.frostStart, b: glance.frostEnd, today: glance.today).frame(height: 44)
+                HStack { Text("Jan"); Spacer(); Text("Jun"); Spacer(); Text("Dec") }.font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
+            }
+            if let a = glance.frostStart, let b = glance.frostEnd { Text("Safe from frost from about \(day(a)) to \(day(b))").font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
         }.padding(.horizontal, 8)
     }
+    private func day(_ part: Double) -> String { Date(timeIntervalSince1970: 1_798_761_600 + (part * 365).rounded() * 86_400).formatted(Date.FormatStyle(timeZone: .gmt).month(.abbreviated).day()) }
 }
