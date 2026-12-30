@@ -78,8 +78,8 @@ struct Year_: View {
                 YearLine(a: glance.frostStart, b: glance.frostEnd, today: glance.today).frame(height: 44)
                 HStack { Text("Jan"); Spacer(); Text("Jun"); Spacer(); Text("Dec") }.font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
             }
-            if let a = glance.frostStart, let b = glance.frostEnd { Text("Safe from frost from about \(day(a)) to \(day(b))").font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
+            if let a = glance.frostStart, let b = glance.frostEnd { Text("Frost usually ends \(day(a)) and comes back \(day(b))").font(.footnote).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true) }
         }.padding(.horizontal, 8)
     }
-    private func day(_ part: Double) -> String { Date(timeIntervalSince1970: 1_798_761_600 + (part * 365).rounded() * 86_400).formatted(Date.FormatStyle(timeZone: .gmt).month(.abbreviated).day()) }
+    private func day(_ part: Double) -> String { Date(timeIntervalSince1970: 1_798_761_600 + ((part * 365).rounded() - 1) * 86_400).formatted(Date.FormatStyle(timeZone: .gmt).month(.abbreviated).day()) }
 }
