@@ -93,7 +93,7 @@ struct FrostView: View {
                                 ForEach(o.marks, id: \.0) { x, v in PointMark(x: .value("Day", x.date()), y: .value("Chance", v)).symbolSize(110).foregroundStyle(Ink.blue).annotation(position: .leading, spacing: 8) { Text(Say.short(x)).font(.semi(13, .caption)).foregroundStyle(Ink.main) } }
                             }
                             .chartYScale(domain: 0...1.12).chartYAxis { AxisMarks(position: .leading, values: [0.1, 0.5, 0.9]) { v in AxisGridLine().foregroundStyle(Ink.line); AxisValueLabel { if let n = v.as(Double.self) { Text("\(Int((n * 10).rounded())) in 10").font(.read(12, .caption)).foregroundStyle(Ink.sub) } } } }
-                            .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisValueLabel(format: .dateTime.month(.abbreviated).day()) } }.frame(height: 210).accessibilityLabel("Chance of frost by date")
+                            .chartXAxis { AxisMarks(values: .automatic(desiredCount: 4)) { AxisValueLabel(format: .dateTime.month(.abbreviated).day()) } }.frame(height: 210).dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityLabel("Chance of frost by date")
                         }
                     }
                 } else { Headline("It rarely freezes in \(p.city)", "There’s no usual frost date to plan around. We use your area’s own planting calendar instead.") }
