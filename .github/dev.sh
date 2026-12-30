@@ -7,7 +7,8 @@ D="platform=iOS Simulator,name=$N"; [ -z "$ROLE" ] && [ "$(uname -m)" = arm64 ] 
 say() { gh api repos/$GITHUB_REPOSITORY/check-runs -f name="note-$(uname -m)" -f head_sha="$(git rev-parse HEAD)" -f status=completed -f conclusion=neutral -f "output[title]=$1" -f "output[summary]=$(date -u)" --jq .id >/dev/null; }
 say "building"
 lim() { local t=$1; shift; "$@" & local p=$!; ( sleep $t; kill $p 2>/dev/null ) & local w=$!; wait $p; local r=$?; kill $w 2>/dev/null; return $r; }
-lim 1500 xcodebuild build-for-testing -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO ONLY_ACTIVE_ARCH=YES SWIFT_COMPILATION_MODE=incremental -IDEBuildingContinueBuildingAfterErrors=YES > ../log.txt 2>&1; r=$?
+J=""; [ "$(uname -m)" = arm64 ] || J="-jobs 3"
+lim 1500 xcodebuild build-for-testing $J -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO ONLY_ACTIVE_ARCH=YES SWIFT_COMPILATION_MODE=incremental -IDEBuildingContinueBuildingAfterErrors=YES > ../log.txt 2>&1; r=$?
 grep -E '(error|warning): ' ../log.txt | grep -v 'appintents\|SwiftCompile\|^@__swiftmacro\|not stripping' | sed "s#$PWD/##" | sort -u | head -260
 echo "build ended with $r"; tail -5 ../log.txt
 [ $r = 0 ] || exit 0
