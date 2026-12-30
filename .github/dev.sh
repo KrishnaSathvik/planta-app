@@ -8,7 +8,10 @@ say() { gh api repos/$GITHUB_REPOSITORY/check-runs -f name="note-$(uname -m)" -f
 say "building"
 lim() { local t=$1; shift; "$@" & local p=$!; ( sleep $t; kill $p 2>/dev/null ) & local w=$!; wait $p; local r=$?; kill $w 2>/dev/null; return $r; }
 J=""; [ "$(uname -m)" = arm64 ] || J="-jobs 3"
-lim 1500 xcodebuild build-for-testing $J -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO ONLY_ACTIVE_ARCH=YES SWIFT_COMPILATION_MODE=incremental -IDEBuildingContinueBuildingAfterErrors=YES > ../log.txt 2>&1; r=$?
+build() { lim 1500 xcodebuild build-for-testing $J -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO ONLY_ACTIVE_ARCH=YES SWIFT_COMPILATION_MODE=incremental -IDEBuildingContinueBuildingAfterErrors=YES > ../log.txt 2>&1; r=$?; }
+build
+# A half finished earlier build can leave old pieces behind: start those over once.
+if grep -q "linker command failed" ../log.txt; then grep -A6 "Undefined symbols" ../log.txt | head -12; rm -rf ../dd/Build/Intermediates.noindex/Garden.build; build; fi
 grep -E '(error|warning): ' ../log.txt | grep -v 'appintents\|SwiftCompile\|^@__swiftmacro\|not stripping' | sed "s#$PWD/##" | sort -u | head -260
 echo "build ended with $r"; tail -5 ../log.txt
 [ $r = 0 ] || exit 0
