@@ -110,6 +110,7 @@ struct WhereStep: View {
         Task {
             do { place = try await f() } catch let e as Finder.Trouble {
                 trouble = switch e { case .notFound: "We couldn’t find that. Try your ZIP code."; case .notUS: "We only have planting dates for the United States so far."; case .offline: "We couldn’t reach the map just now. Check your connection and try again."; case .denied: "Location is off for this app. Type your ZIP code instead." }
+                if ProcessInfo.processInfo.arguments.contains("-test") { trouble! += " \(Finder.why)" }
             } catch { trouble = "That didn’t work. Try your ZIP code." }
             busy = false
         }

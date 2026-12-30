@@ -5,21 +5,32 @@ import GardenKit
 /// Turns a ZIP code, a town or the phone's location into a place with frost dates.
 enum Finder {
     enum Trouble: Error { case notFound, notUS, offline, denied }
+    /// What went wrong last, for tests.
+    static var why = ""
     static func place(_ text: String) async throws -> Place {
         guard let r = MKGeocodingRequest(addressString: text.allSatisfy(\.isNumber) ? "\(text), USA" : text) else { throw Trouble.notFound }
-        do { let m = try await r.mapItems; guard let i = m.first else { throw Trouble.notFound }; return try await make(i.location) } catch let e as Trouble { throw e } catch { throw (error as NSError).domain == NSURLErrorDomain ? Trouble.offline : Trouble.notFound }
+        do { let m = try await r.mapItems; guard let i = m.first else { throw Trouble.notFound }; return try await make(i.location, i) } catch let e as Trouble { throw e } catch { why = "\(error as NSError)"; throw (error as NSError).domain == NSURLErrorDomain ? Trouble.offline : Trouble.notFound }
     }
     /// The map service sometimes needs a second try.
     private static func named(_ l: CLLocation) async throws -> CLPlacemark? {
         for wait in [1.0, 2.5] { if let x = try? await CLGeocoder().reverseGeocodeLocation(l).first { return x }; try await Task.sleep(for: .seconds(wait)) }
         return try await CLGeocoder().reverseGeocodeLocation(l).first
     }
-    static func make(_ l: CLLocation) async throws -> Place {
-        let m: CLPlacemark; do { guard let x = try await named(l) else { throw Trouble.notFound }; m = x } catch let e as Trouble { throw e } catch { throw Trouble.offline }
+    /// City and state from what the search itself said, for when the second lookup doesn't answer.
+    private static func said(_ i: MKMapItem?) -> (String, String)? {
+        guard let a = i?.addressRepresentations, a.region?.identifier == "US", let city = a.cityName, let line = a.cityWithContext ?? a.fullAddress(includingRegion: false, singleLine: true),
+              let st = line.components(separatedBy: CharacterSet.alphanumerics.inverted).last(where: { $0.count == 2 && $0 == $0.uppercased() && $0.allSatisfy(\.isLetter) }) else { return nil }
+        return (city, st)
+    }
+    static func make(_ l: CLLocation, _ i: MKMapItem? = nil) async throws -> Place {
+        func place(_ city: String, _ st: String, _ county: String?) -> Place {
+            // Rounded to about half a mile. The app never needs the house.
+            let la = (l.coordinate.latitude * 100).rounded() / 100, lo = (l.coordinate.longitude * 100).rounded() / 100
+            return Place(name: "Home", city: city, state: st, county: county, lat: la, lon: lo, climate: Climate.at(lat: la, lon: lo, state: st, county: county))
+        }
+        let m: CLPlacemark; do { guard let x = try await named(l) else { throw Trouble.notFound }; m = x } catch let e as Trouble { throw e } catch { if let (c, st) = said(i) { return place(c, st, nil) }; why = "\(error as NSError)"; throw Trouble.offline }
         guard m.isoCountryCode == "US", let st = m.administrativeArea else { throw Trouble.notUS }
-        // Rounded to about half a mile. The app never needs the house.
-        let la = (l.coordinate.latitude * 100).rounded() / 100, lo = (l.coordinate.longitude * 100).rounded() / 100, city = m.locality ?? m.subAdministrativeArea ?? st
-        return Place(name: "Home", city: city, state: st, county: m.subAdministrativeArea, lat: la, lon: lo, climate: Climate.at(lat: la, lon: lo, state: st, county: m.subAdministrativeArea))
+        return place(m.locality ?? m.subAdministrativeArea ?? st, st, m.subAdministrativeArea)
     }
 }
 

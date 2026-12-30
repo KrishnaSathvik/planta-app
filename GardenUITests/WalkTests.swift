@@ -12,7 +12,7 @@ import XCTest
     func tab(_ n: String) { let b = app.tabBars.buttons[n]; XCTAssertTrue(b.waitForExistence(timeout: 10), "tab \(n)"); b.tap() }
     func see(_ s: String, _ t: TimeInterval = 10, line: UInt = #line) { 
         let ok = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", s)).firstMatch.waitForExistence(timeout: t)
-        XCTAssertTrue(ok, ok ? "" : "missing: \(s), app is \(app.state.rawValue), it shows: \(app.staticTexts.allElementsBoundByIndex.prefix(14).map(\.label).joined(separator: " / "))", line: line)
+        XCTAssertTrue(ok, ok ? "" : "missing: \(s), app is \(app.state.rawValue), it shows: \(app.staticTexts.allElementsBoundByIndex.prefix(16).map(\.label).joined(separator: " / "))", line: line)
      }
     /// Scrolls until a thing can be tapped, then taps it.
     func tap(_ id: String, line: UInt = #line) {
