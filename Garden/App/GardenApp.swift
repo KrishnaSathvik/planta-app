@@ -84,7 +84,7 @@ struct MainTabs: View {
     }
     private func stack<V: View>(_ t: MainTab, @ViewBuilder _ v: () -> V) -> some View {
         NavigationStack(path: Binding { m.paths[t] ?? [] } set: { m.paths[t] = $0 }) {
-            v().safeAreaInset(edge: .bottom, spacing: 0) { if m.garden.example { ExampleBar() } }
+            v().safeAreaInset(edge: .bottom, spacing: 0) { if m.garden.example, !m.noBar { ExampleBar() } }
                 .navigationDestination(for: Route.self) { ScreenFor(route: $0).environment(\.pageDepth, 1) }
         }
     }

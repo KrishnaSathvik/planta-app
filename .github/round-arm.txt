@@ -1,1 +1,1 @@
-ui:WalkTests/testToday ui:WalkTests/testSickPlant ui:WalkTests/testAsk ui:WalkTests/testSeason ui:WalkTests/testOnePlant ui:WalkTests/testGoingAway watch
+tall-light:today-first-day,garden-empty tall-dark:today-first-day,garden-empty phone-light:today-first-day,garden-empty phone-dark:today-first-day,garden-empty tall-big:today-first-day,garden-empty ui:WalkTests/testToday ui:WalkTests/testSickPlant ui:WalkTests/testAsk ui:WalkTests/testSeason ui:WalkTests/testOnePlant ui:WalkTests/testGoingAway watch

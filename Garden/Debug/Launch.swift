@@ -32,7 +32,7 @@ struct Shot {
     init(_ n: String, _ t: MainTab = .today, _ r: Route..., panel: Panel? = nil, day: Day = Example.summer, frost: Bool = false, noWeather: Bool = false, adjust: @escaping (inout Garden) -> Void = { _ in }, before: @escaping () -> Void = {}) { name = n; tab = t; routes = r; self.panel = panel; self.day = day; self.frost = frost; self.noWeather = noWeather; self.adjust = adjust; self.before = before }
     func go(_ m: AppModel) {
         Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.start = 0; Drafts.place = nil; Drafts.shift = 0; before()
-        var g = Example.garden(day); adjust(&g); m.fixedNow = day.date(hour: 9); m.showExample(g, weather: Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
+        var g = Example.garden(day); adjust(&g); m.noBar = g.plantings.isEmpty; m.fixedNow = day.date(hour: 9); m.showExample(g, weather: Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
         if noWeather { m.weather = nil; m.sky = .failed }
         // A job's name changes with the day, so pictures ask for it by kind.
         let r: [Route] = routes.map { x in if case .job(let k) = x, let j = m.jobs.first(where: { $0.kind.rawValue == k }) { .job(j.id) } else { x } }

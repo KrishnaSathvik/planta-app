@@ -25,6 +25,7 @@ import WidgetKit
     var now: Date { fixedNow ?? .now }
     var today: Day { garden.example ? exampleDay : Day(now) }
     var exampleDay = Example.summer
+    var noBar = false // only for pictures of someone's own first day
     var climate: Climate? { garden.climate }
     var jobs: [Job] { Jobs.on(today, garden, weather) }
     func job(_ id: String) -> Job? { jobs.first { $0.id == id } ?? Jobs.ahead(today, days: 7, garden, weather).flatMap(\.jobs).first { $0.id == id } }
