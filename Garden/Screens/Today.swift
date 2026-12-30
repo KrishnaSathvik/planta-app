@@ -12,6 +12,7 @@ struct TodayView: View {
                 if jobs.count > 1 { Also(jobs: Array(jobs.dropFirst())) }
                 ForEach(checks, id: \.spaceID) { WaterCard(check: $0) }
                 YourPlants()
+                Nudge()
             }
             WeekPart()
             YearPart()
@@ -191,6 +192,22 @@ private struct YearPart: View {
                 SeasonBand(climate: c, lat: p.lat, today: d)
                 Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("This week", Ink.main))
             }
+        }
+    }
+}
+
+/// Asked once, after there's something worth being reminded about.
+private struct Nudge: View {
+    @Environment(AppModel.self) private var m
+    @AppStorage("askedReminders") private var asked = false
+    var body: some View {
+        if !asked, !m.garden.settings.remind, !m.garden.example, !m.garden.plantings.isEmpty {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Want a nudge when something’s due?").font(.mid(21, .title3)).foregroundStyle(Ink.main)
+                Text("One reminder a day at most, plus a warning before frost.").font(.read(16)).foregroundStyle(Ink.sub)
+                Button("Turn on reminders") { asked = true; m.change { $0.settings.remind = true }; Task { _ = await Reminders.ask(); m.after() } }.buttonStyle(MainButton()).accessibilityIdentifier("remindOn")
+                Button("No thanks") { withAnimation { asked = true } }.buttonStyle(TextButton()).frame(maxWidth: .infinity).accessibilityIdentifier("remindNo")
+            }.fixedSize(horizontal: false, vertical: true).padding(18).background(Ink.soft, in: .rect(cornerRadius: 24, style: .continuous))
         }
     }
 }

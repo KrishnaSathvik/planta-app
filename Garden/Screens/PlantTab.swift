@@ -9,7 +9,7 @@ struct PlantTab: View {
     var body: some View {
         PageScroll {
             VStack(alignment: .leading, spacing: 32) {
-                if text.isEmpty { Now(); Foods(); Soon(); Browse() } else { Found(text: text) }
+                if text.isEmpty { if inside { Inside() } else { Now(); Foods(); Soon() }; Browse() } else { Found(text: text) }
             }
             .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 36)
         }
@@ -17,6 +17,17 @@ struct PlantTab: View {
         .navigationTitle("Plant").navigationBarTitleDisplayMode(.inline)
         .searchable(text: $text, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .always), prompt: "Find a plant")
         .autocorrectionDisabled()
+    }
+
+    /// Someone who only has a windowsill or a room gets plants that live there.
+    private var inside: Bool { let s = m.garden.here; return !s.isEmpty && s.allSatisfy(\.indoors) }
+    struct Inside: View {
+        @Environment(AppModel.self) private var m
+        var body: some View {
+            let s = m.garden.here, a = Library.shared.plants.filter { p in s.contains { p.fit($0).works } && !(m.garden.settings.pets && p.pets?.harmful == true) }.sorted { ($0.difficulty, $0.name) < ($1.difficulty, $1.name) }
+            Headline("These do well inside", m.garden.settings.pets ? "Any time of year. We left out the ones that can harm pets." : "Any time of year. The easiest come first.")
+            Tiles(plants: a)
+        }
     }
 
     struct Now: View {
