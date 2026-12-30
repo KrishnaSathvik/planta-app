@@ -9,7 +9,7 @@ extension Font {
     static func semi(_ size: CGFloat = 16, _ style: Font.TextStyle = .body) -> Font { .custom("GardenText-SemiBold", size: size, relativeTo: style) }
 }
 
-enum App {
+enum Brand {
     /// Read from the one place the name is set, Config/Name.xcconfig.
     static let name = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "Garden"
 }
@@ -95,7 +95,6 @@ struct Footer<Content: View>: View {
 struct PhotoPage<Content: View, Foot: View>: View {
     let photo: Picture
     var height: CGFloat = 340
-    var credit = true
     @ViewBuilder var content: Content
     @ViewBuilder var foot: Foot
     init(_ photo: Picture, height: CGFloat = 340, @ViewBuilder content: () -> Content, @ViewBuilder foot: () -> Foot) { self.photo = photo; self.height = height; self.content = content(); self.foot = foot() }
@@ -185,7 +184,7 @@ struct Row<Trailing: View>: View {
 extension Row where Trailing == EmptyView { init(photo: Picture? = nil, symbol: String? = nil, tint: Color = Ink.greenText, _ title: String, _ sub: String? = nil, arrow: Bool = true) { self.init(photo: photo, symbol: symbol, tint: tint, title, sub, arrow: arrow, trailing: { EmptyView() }) } }
 
 /// A few words in color saying how something stands.
-struct Mark: View { let text: String; var color: Color = Ink.greenText
+struct Stamp: View { let text: String; var color: Color = Ink.greenText
     init(_ text: String, _ color: Color = Ink.greenText) { self.text = text; self.color = color }
     var body: some View { Text(text).font(.semi(15, .subheadline)).foregroundStyle(color).fixedSize(horizontal: false, vertical: true) } }
 
