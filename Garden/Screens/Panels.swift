@@ -368,7 +368,7 @@ struct CheckPanel: View {
         if let t = m.garden.troubles.first(where: { $0.id == id }), let p = m.garden.planting(t.plantingID) {
             let q = t.problemID.flatMap { Library.shared.problem($0) }
             SheetFrame("Another look") {
-                Headline("How do your \(p.plant?.many ?? "plants") look now?", q?.watch)
+                Headline("How \(p.plant?.be == "is" ? "does" : "do") your \(p.plant?.many ?? "plant") look now?", q?.watch)
                 if let o = t.checks.last(where: { $0.photo != nil }) { VStack(alignment: .leading, spacing: 8) { PhotoView(Picture(o.photo)).frame(height: 190).clipShape(.rect(cornerRadius: 22, style: .continuous)); Text("How it looked \(Say.ago(o.day, from: m.today))").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) } }
                 VStack(spacing: 10) { ForEach([(Check.Feel.better, "Better", "New leaves are clean"), (.same, "About the same", nil), (.worse, "Worse", "It’s spreading")] as [(Check.Feel, String, String?)], id: \.0) { f, n, s in Choice(n, s, on: feel == f) { feel = f }.accessibilityIdentifier("feel-\(f.rawValue)") } }
                 PhotoPick(name: $photo, height: 240, say: "Add today’s photo")
