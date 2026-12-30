@@ -195,7 +195,7 @@ struct PotPick: View {
             VStack(alignment: .leading, spacing: 18) {
                 Count("Pots", Binding { Double(pots) } set: { pots = Int($0) }, 1...30, pots == 1 ? "pot" : "pots")
                 HStack(alignment: .bottom, spacing: 10) {
-                    ForEach([(1.0, "Small", "7 inch"), (3.0, "Medium", "10 inch"), (5.0, "Large", "12 inch"), (10.0, "Extra large", "16 inch")], id: \.0) { g, n, s in
+                    ForEach([(1.0, "Small", "1 gallon"), (3.0, "Medium", "3 gallons"), (5.0, "Large", "5 gallons"), (10.0, "Extra large", "10 gallons")], id: \.0) { g, n, s in
                         let on = gallons == g, d = 26 + g.squareRoot() * 14
                         Button { gallons = g } label: { VStack(spacing: 8) { PotShape().fill(on ? Color(hex: 0xC8693C) : Ink.faint).frame(width: d, height: d * 0.92); Text(n).font(on ? .semi(14, .footnote) : .read(14, .footnote)).foregroundStyle(Ink.main).multilineTextAlignment(.center); Text(s).font(.read(13, .caption)).foregroundStyle(Ink.sub) }.frame(maxWidth: .infinity) }.buttonStyle(Press()).accessibilityAddTraits(on ? .isSelected : [])
                     }

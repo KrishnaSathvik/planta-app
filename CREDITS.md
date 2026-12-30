@@ -11,7 +11,7 @@ All photos allow use in an app. Those marked CC BY need the credit shown, and th
 | basil.jpg | rachel-claire | Pexels License | https://www.pexels.com/photo/5864225/ |
 | beet.jpg | filirovska | Pexels License | https://www.pexels.com/photo/8245627/ |
 | bell-pepper-flower.jpg | Zeynature | Pexels License | https://www.pexels.com/photo/white-flowers-in-a-forest-17550781/ |
-| bell-pepper-seedling.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/green-plants-growing-on-good-soil-13533594/ |
+| bell-pepper-seedling.jpg | See the source page | Pexels License | https://www.pexels.com/photo/green-plants-growing-on-good-soil-13533594/ |
 | bell-pepper-young.jpg | Mateusz Feliksik | Pexels License | https://www.pexels.com/photo/13533602/ |
 | bell-pepper.jpg | Dr.Vivasayam YouTube Channel | Pexels License | https://www.pexels.com/photo/bell-pepper-in-close-up-photography-10847028/ |
 | blueberry.jpg | NC Farm Bureau Mark | Pexels License | https://www.pexels.com/photo/8754411/ |
@@ -23,12 +23,12 @@ All photos allow use in an app. Those marked CC BY need the credit shown, and th
 | bush-beans.jpg | Anderson C. Porto | CC BY 4.0 | https://www.inaturalist.org/observations/419086645 |
 | cabbage.jpg | lannguyentranm | Pexels License | https://www.pexels.com/photo/36785117/ |
 | carrot.jpg | filirovska | Pexels License | https://www.pexels.com/photo/8245614/ |
-| cherry-tomato.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/vibrant-cherry-tomatoes-in-lush-greenhouse-34316700/ |
+| cherry-tomato.jpg | See the source page | Pexels License | https://www.pexels.com/photo/vibrant-cherry-tomatoes-in-lush-greenhouse-34316700/ |
 | chives.jpg | matvei-2160105320 | Pexels License | https://www.pexels.com/photo/37750148/ |
 | cilantro.jpg | verolova | Pexels License | https://www.pexels.com/photo/38457037/ |
 | compost-soil.jpg | sasha-kim | Pexels License | https://www.pexels.com/photo/9413786/ |
 | coneflower.jpg | emeverydayliving | Pexels License | https://www.pexels.com/photo/12501165/ |
-| corn.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/37903958/ |
+| corn.jpg | See the source page | Pexels License | https://www.pexels.com/photo/37903958/ |
 | cucumber-flower.jpg | valentin-ivantsov-2154772556 | Pexels License | https://www.pexels.com/photo/39470089/ |
 | cucumber-seedling.jpg | franki-frank | Pexels License | https://www.pexels.com/photo/12407449/ |
 | cucumber-young.jpg | Nadin Sh | Pexels License | https://www.pexels.com/photo/38698070/ |
@@ -45,7 +45,7 @@ All photos allow use in an app. Those marked CC BY need the credit shown, and th
 | leaf-lettuce-seedling.jpg | Greta Hoffman | Pexels License | https://www.pexels.com/photo/green-seedlings-growing-in-garden-7728129/ |
 | leaf-lettuce-young.jpg | Daniel Dan | Pexels License | https://www.pexels.com/photo/7542910/ |
 | leaf-lettuce.jpg | Ann Joosten | Pexels License | https://www.pexels.com/photo/35886493/ |
-| marigold.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/14304140/ |
+| marigold.jpg | See the source page | Pexels License | https://www.pexels.com/photo/14304140/ |
 | mint.jpg | damianapanasowicz | Pexels License | https://www.pexels.com/photo/4390599/ |
 | monstera.jpg | yelenaodintsova | Pexels License | https://www.pexels.com/photo/6144357/ |
 | nasturtium.jpg | Couleur | Pexels License | https://www.pexels.com/photo/40180931/ |
@@ -76,10 +76,10 @@ All photos allow use in an app. Those marked CC BY need the credit shown, and th
 | problem-vine-borer.jpg | skitterbug | CC BY 4.0 | https://www.inaturalist.org/observations/360985079 |
 | problem-whiteflies.jpg | Rui Ribeiro | CC BY 4.0 | https://www.inaturalist.org/observations/419637872 |
 | problem-wilt.jpg | Scot Nelson | CC0 | https://commons.wikimedia.org/wiki/File:Tomato_Bacterial_wilt_(Pathogen_Ralstonia_solanacearum)_(12091835495).jpg |
-| pumpkin.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/18674316/ |
+| pumpkin.jpg | See the source page | Pexels License | https://www.pexels.com/photo/18674316/ |
 | radish-seedling.jpg | 分 参 | Pexels License | https://www.pexels.com/photo/close-up-of-young-seedlings-in-soil-outdoors-33563983/ |
 | radish.jpg | pauldor | Pexels License | https://www.pexels.com/photo/15670721/ |
-| rain.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/38695156/ |
+| rain.jpg | See the source page | Pexels License | https://www.pexels.com/photo/38695156/ |
 | raspberry.jpg | jow-ska | Pexels License | https://www.pexels.com/photo/39378889/ |
 | rosemary.jpg | abd-mkh | Pexels License | https://www.pexels.com/photo/38614261/ |
 | seedtray.jpg | thechaoticgarden | Pexels License | https://www.pexels.com/photo/39380963/ |
@@ -88,34 +88,34 @@ All photos allow use in an app. Those marked CC BY need the credit shown, and th
 | space-ground.jpg | magda-ehlers | Pexels License | https://www.pexels.com/photo/38279065/ |
 | space-pots.jpg | Richa Varshney | Pexels License | https://www.pexels.com/photo/9510451/ |
 | space-room.jpg | myatezhny39 | Pexels License | https://www.pexels.com/photo/11861432/ |
-| space-sill.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/5984754/ |
+| space-sill.jpg | See the source page | Pexels License | https://www.pexels.com/photo/5984754/ |
 | spider-plant.jpg | Matreding | Pexels License | https://www.pexels.com/photo/11363534/ |
 | spinach.jpg | ashok-ayer-2148209530 | Pexels License | https://www.pexels.com/photo/34857767/ |
 | strawberry-flower.jpg | tamara-elnova | Pexels License | https://www.pexels.com/photo/12073428/ |
 | strawberry-young.jpg | Luis Gallardo | Pexels License | https://www.pexels.com/photo/5958784/ |
 | strawberry.jpg | NC Farm Bureau Mark | Pexels License | https://www.pexels.com/photo/16678046/ |
-| sunflower-seedling.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/a-small-plant-sprouting-from-the-soil-17497507/ |
+| sunflower-seedling.jpg | See the source page | Pexels License | https://www.pexels.com/photo/a-small-plant-sprouting-from-the-soil-17497507/ |
 | sunflower.jpg | evelyn-navarro-2155773644 | Pexels License | https://www.pexels.com/photo/33893723/ |
 | sweet-potato.jpg | Rasabromeo | Pexels License | https://www.pexels.com/photo/39347505/ |
 | thyme.jpg | Karola G | Pexels License | https://www.pexels.com/photo/4207813/ |
 | tomato-flower.jpg | edvinphoto | Pexels License | https://www.pexels.com/photo/15218756/ |
 | tomato-green.jpg | Mohan Nannapaneni | Pexels License | https://www.pexels.com/photo/close-up-of-green-tomatoes-6187904/ |
-| tomato-ripe.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/40597267/ |
+| tomato-ripe.jpg | See the source page | Pexels License | https://www.pexels.com/photo/40597267/ |
 | tomato-seedling.jpg | rafael-y-1058122622 | Pexels License | https://www.pexels.com/photo/36780006/ |
 | tomato-young.jpg | gary-barnes | Pexels License | https://www.pexels.com/photo/6231821/ |
-| tomato.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/close-up-shot-of-tomatoes-12407410/ |
+| tomato.jpg | See the source page | Pexels License | https://www.pexels.com/photo/close-up-shot-of-tomatoes-12407410/ |
 | top-bell-pepper.jpg | Mateusz Feliksik | Pexels License | https://www.pexels.com/photo/green-plants-growing-in-soil-13533595/ |
 | top-broccoli.jpg | Heru Dharma | Pexels License | https://www.pexels.com/photo/top-view-of-young-plant-in-a-grow-bag-33650104/ |
 | top-cabbage.jpg | Anuj Kumar | Pexels License | https://www.pexels.com/photo/fresh-young-cabbage-plant-in-garden-soil-41570995/ |
 | top-cucumber.jpg | Don McCulley | CC0 | https://commons.wikimedia.org/wiki/File:Cucumber_tasty_jade.jpg |
 | top-leaf-lettuce.jpg | Dinkum | CC0 | https://commons.wikimedia.org/wiki/File:Laitue_du_jardin.JPG |
-| top-seedling.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/1002703/ |
+| top-seedling.jpg | See the source page | Pexels License | https://www.pexels.com/photo/1002703/ |
 | top-tomato.jpg | Eva Bronzini | Pexels License | https://www.pexels.com/photo/6261841/ |
 | watering.jpg | Lysenkow | Pexels License | https://www.pexels.com/photo/5919766/ |
 | watermelon.jpg | Refika Odabas | Pexels License | https://www.pexels.com/photo/39605268/ |
 | welcome-alt.jpg | Karola G | Pexels License | https://www.pexels.com/photo/4750261/ |
 | welcome.jpg | Karen F | Pexels License | https://www.pexels.com/photo/38843811/ |
-| winter.jpg | not recorded, see source page | Pexels License | https://www.pexels.com/photo/15384834/ |
+| winter.jpg | See the source page | Pexels License | https://www.pexels.com/photo/15384834/ |
 | zinnia.jpg | Khoa Le | Pexels License | https://www.pexels.com/photo/32292349/ |
 | zucchini.jpg | thomas-parker-1272388137 | Pexels License | https://www.pexels.com/photo/37521727/ |
 | zz-plant.jpg | dmitry93 | Pexels License | https://www.pexels.com/photo/35175817/ |

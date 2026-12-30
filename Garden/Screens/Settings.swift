@@ -109,12 +109,13 @@ struct AboutView: View {
                 line("Planting, care and problems", "State university extension services, mostly. Each plant and problem lists its own.")
                 line("Frost dates and usual weather", "NOAA’s 30 year averages, 1991 to 2020.")
                 line("Rain and forecast", "The National Weather Service and the NOAA Regional Climate Centers.")
+                line("Daylight and growth", "North Carolina State Extension, on the weeks under 10 hours.")
                 line("Pets", "The ASPCA’s plant lists.")
                 line("Lettering", "Based on Mona Sans by GitHub, under the Open Font License.")
             } }
             Part("What it can’t do") { Text("Dates are averages, and gardens differ. Problem matches are a best guess from what you pick, not a diagnosis. For anything that worries you, ask your county extension office, or your vet if a pet has eaten something.").font(.read(17)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true) }
             Part("Photos") { VStack(alignment: .leading, spacing: 12) { ForEach(c, id: \.file) { p in
-                let t = "\(name(p.file)), \(p.author ?? "")\(p.licence.map { ", \($0)" } ?? "")"
+                let who = p.author.flatMap { $0.hasPrefix("not recorded") ? nil : $0 }, t = [name(p.file), who, p.licence].compactMap { $0 }.joined(separator: ", ")
                 if let u = p.source.flatMap(URL.init(string:)) { Link(destination: u) { Text(t).font(.read(15, .subheadline)).foregroundStyle(Ink.sub).multilineTextAlignment(.leading) } } else { Text(t).font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }
             } } }
         }

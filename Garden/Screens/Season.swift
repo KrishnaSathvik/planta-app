@@ -66,7 +66,7 @@ struct SeasonTab: View {
         let lat: Double, climate: Climate
         var body: some View {
             let d = m.today, h = Sun.daylight(d, lat: lat), w = (Sun.daylight(d + 7, lat: lat) - h) * 60, y = d.year
-            Part("\(Say.number(h)) hours of daylight, \(abs(w) < 1.5 ? "about steady" : "\(w < 0 ? "losing" : "gaining") \(Int(abs(w).rounded())) minutes a week")", note: "Most vegetables slow right down under 10 hours.") {
+            Part("\(Say.number(h)) hours of daylight, \(abs(w) < 1.5 ? "about steady" : "\(w < 0 ? "losing" : "gaining") \(Int(abs(w).rounded())) minutes a week")", note: "Most plants nearly stop growing under 10 hours.") {
                 Chart {
                     ForEach(Array(stride(from: 0, through: 364, by: 7)), id: \.self) { i in
                         let x = Day(y, 1, 1) + i, v = Sun.daylight(x, lat: lat)
