@@ -1,1 +1,1 @@
-tall-light tall-dark
+tall-light:today,garden,bed,pots,plant-now,season,start-6-plan,plan-2-result,missed-date,add-plant,all-problems,wrong-3-signs,wrong-4-where,wrong-5-result,plant-houseplant,shopping,food-garden,compare,today-nothing,winter-today ui:WalkTests ui:FirstOpenTests ui:AccessTests

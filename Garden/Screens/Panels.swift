@@ -59,6 +59,13 @@ struct AddFlow: View {
         PhotoView(.asset(p.id)).frame(height: 190).clipShape(.rect(cornerRadius: 24, style: .continuous))
         if m.garden.settings.pets, p.pets?.harmful == true { Label("Keep pets away from this one. It can make them sick.", systemImage: "pawprint.fill").font(.med(16)).foregroundStyle(Ink.orangeText).fixedSize(horizontal: false, vertical: true) }
         if m.garden.here.isEmpty { Headline("First, add somewhere to grow"); Button("Add a growing spot") { m.panel = .addSpace }.buttonStyle(MainButton()) } else {
+            if let w = m.garden.current.first(where: { $0.plantID == p.id && $0.waiting }), let s = m.garden.space(w.spaceID) {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("\(Say.capital(p.many)) are already on your plan for the \(s.name.lowercased())").font(.mid(21, .title3)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true)
+                    Button("I’m planting those today") { m.change { g in if let i = g.plantings.firstIndex(where: { $0.id == w.id }) { g.plantings[i].started = m.today; g.entries.append(GardenKit.Entry(day: m.today, kind: .planted, plantingID: w.id, spaceID: s.id, plantID: p.id)) } }; m.panel = nil; m.go(.planting(w.id), in: .garden); m.say("Done. We’ll tell you what they need and when.") }.buttonStyle(SoftButton()).accessibilityIdentifier("plantPlanned")
+                    Text("Or add more below.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub)
+                }.padding(16).background(Ink.greenSoft, in: .rect(cornerRadius: 22, style: .continuous))
+            }
             Part("Where?") { VStack(spacing: 10) { ForEach(m.garden.here) { s in let f = p.fit(s); Choice(s.name, said(f, p, s), on: space(p)?.id == s.id) { spaceID = s.id; count = nil }.disabled(!f.works).opacity(f.works ? 1 : 0.55).accessibilityIdentifier("in-\(s.name)") } } }
             if space(p) == nil { Text("None of your spots suit \(p.many).").font(.med(16)).foregroundStyle(Ink.orangeText) }
             if let s = space(p) {
@@ -291,8 +298,8 @@ struct HarvestPanel: View {
         } foot: { if let p { Button("Save") { save(p) }.buttonStyle(MainButton()).accessibilityIdentifier("saveHarvest") } }
     }
     private func save(_ p: Planting) {
-        let first = m.garden.lastPicked(p.id) == nil, job = m.jobs.first { $0.kind == .pick && $0.plantings.first == p.id }
-        m.change { g in g.entries.append(Note(day: day ?? m.today, kind: .picked, plantingID: p.id, spaceID: p.spaceID, plantID: p.plantID, amount: byCount ? nil : lb, pieces: byCount ? Int(pieces) : nil, photo: photo)); if let job { g.marks.append(GardenKit.Mark(job: job.id, day: m.today, what: .done)) } }
+        let first = m.garden.lastPicked(p.id) == nil, job = m.jobs.first { $0.kind == .pick && $0.plantings.contains(p.id) }.map { j in j.id.hasPrefix("pick-rain-") ? j.id.dropFirst(10).split(separator: "+").first { $0.contains(p.id.uuidString) }.map(String.init) ?? j.id : j.id }
+        m.change { g in g.entries.append(Note(day: day ?? m.today, kind: .picked, plantingID: p.id, spaceID: p.spaceID, plantID: p.plantID, amount: byCount ? nil : lb, pieces: byCount ? Int(pieces) : nil, photo: photo)); if let job { g.marks.append(GardenKit.Mark(job: job, day: m.today, what: .done)) } }
         m.panel = nil; let all = YearBook(m.garden, year: m.today.year, today: m.today).pounds; m.say(first ? "Your first \(p.plant?.many ?? "harvest")!" : byCount ? "Saved." : "Saved. \(Say.pounds(all)) this year.")
     }
 }

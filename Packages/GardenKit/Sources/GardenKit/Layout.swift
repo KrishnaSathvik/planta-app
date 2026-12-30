@@ -95,7 +95,7 @@ public struct Food: Identifiable, Hashable, Sendable {
     /// Gardens built around what people cook.
     public static let all = [
         Food(id: "salsa", name: "Salsa garden", say: "Tomatoes, peppers, onion and cilantro.", plants: ["tomato", "hot-pepper", "bell-pepper", "onion", "cilantro"]),
-        Food(id: "indian", name: "Indian kitchen", say: "For curries, dals and chutneys.", plants: ["tomato", "hot-pepper", "okra", "eggplant", "cilantro", "mint", "curry-leaf"]),
+        Food(id: "indian", name: "Indian kitchen", say: "For curries, dals and chutneys.", plants: ["eggplant", "hot-pepper", "okra", "tomato", "cilantro", "mint", "curry-leaf"]),
         Food(id: "pizza", name: "Pizza garden", say: "Everything but the cheese.", plants: ["tomato", "basil", "bell-pepper", "spinach", "onion"]),
         Food(id: "salad", name: "Salad bowl", say: "Quick crops you can pick all spring and fall.", plants: ["leaf-lettuce", "spinach", "radish", "carrot", "cherry-tomato", "cucumber"]),
         Food(id: "mediterranean", name: "Mediterranean table", say: "Sun lovers and woody herbs.", plants: ["tomato", "eggplant", "zucchini", "basil", "parsley", "thyme", "rosemary"]),
@@ -112,7 +112,9 @@ public enum Shopping {
     public static func list(_ g: Garden, on d: Day) -> [ShoppingItem] {
         var out: [ShoppingItem] = []; let wait = g.current.filter(\.waiting)
         for p in wait { guard let q = p.plant else { continue }
-            if p.way == .plant { out.append(.init(id: "p-\(p.id)", group: "Plants", name: q.indoor ? q.name : "\(q.name) \(q.plantWord == "small plant" ? "plants" : q.plantWord ?? "plants")", amount: "\(p.count)", why: "Plant \(Say.near(max(p.planned, d), from: d))")) }
+            // Once seeds would be too late, small plants are the thing to buy.
+            var way = p.way; if way != .plant, p.planned < d, let c = g.climate, q.ways.contains(.plant), !q.timing(c, on: d, ways: q.ways.filter { $0 != .plant }).isNow, q.timing(c, on: d, ways: [.plant]).isNow { way = .plant }
+            if way == .plant { out.append(.init(id: "p-\(p.id)", group: "Plants", name: q.indoor ? q.name : "\(q.name) \(q.plantWord == "small plant" ? "plants" : q.plantWord ?? "plants")", amount: "\(p.count)", why: "Plant \(Say.near(max(p.planned, d), from: d))")) }
             else if let s = g.seeds.first(where: { $0.plantID == q.id && $0.amount != "Empty" }) { if case .old = s.age(in: d.year) { out.append(.init(id: "s-\(q.id)", group: "Seeds", name: "\(q.name) seeds", amount: "1 packet", why: "Yours are from \(s.year) and may not sprout well")) } }
             else if !out.contains(where: { $0.id == "s-\(q.id)" }) { out.append(.init(id: "s-\(q.id)", group: "Seeds", name: "\(q.name) seeds", amount: "1 packet", why: p.planned < d ? "On your plan since \(Say.short(p.planned))" : "Sow \(Say.near(p.planned, from: d))")) }
         }

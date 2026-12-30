@@ -46,7 +46,7 @@ final class WalkTests: FlowCase {
         tap("logWater"); tap("soak-A deep soak"); tap("saveWater"); see("Noted")
     }
     func testPlantSomething() {
-        example(); tab("Plant"); see("can go in now"); shot("plant"); let s = app.searchFields.firstMatch; s.tap(); s.typeText("spinich"); see("Spinach"); shot("search-slip"); app.buttons["Cancel"].firstMatch.exists ? app.buttons["Cancel"].firstMatch.tap() : app.buttons["close"].firstMatch.tap()
+        example(); tab("Plant"); see("Also good right now"); shot("plant"); let s = app.searchFields.firstMatch; s.tap(); s.typeText("spinich"); see("Spinach"); shot("search-slip"); app.buttons["Cancel"].firstMatch.exists ? app.buttons["Cancel"].firstMatch.tap() : app.buttons["close"].firstMatch.tap()
         top(); app.buttons["Carrot"].firstMatch.tap(); XCTAssertTrue(app.buttons["addPlant"].waitForExistence(timeout: 10)); shot("carrot"); tap("save"); tap("howTo"); tap("step-1"); shot("steps"); back()
         tap("addPlant"); see("Where?"); shot("add"); tap("savePlant"); see("Added"); see("Carrot"); shot("added")
     }

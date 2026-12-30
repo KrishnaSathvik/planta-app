@@ -164,7 +164,7 @@ private struct Ahead: View {
                 let d = w.days.filter { $0.day >= m.today && $0.day <= m.today + 6 }
                 if d.count > 2 {
                     let wet = (d.first?.chance ?? 0) >= 0.5
-                    NavigationLink(value: Route.week) { Row(symbol: wet ? "cloud.rain.fill" : "sun.max.fill", tint: wet ? Ink.blue : Ink.orange, headline(d), m.sky == .old ? "From \(w.updated.formatted(.relative(presentation: .named))). We’ll update it when you’re online." : "See your week") }.buttonStyle(Press()).accessibilityIdentifier("week")
+                    NavigationLink(value: Route.week) { Row(symbol: cold(d) ? "thermometer.snowflake" : wet ? "cloud.rain.fill" : "sun.max.fill", tint: wet || cold(d) ? Ink.blue : Ink.orange, headline(d), m.sky == .old ? "From \(w.updated.formatted(.relative(presentation: .named))). We’ll update it when you’re online." : "See your week") }.buttonStyle(Press()).accessibilityIdentifier("week")
                 }
             }
             if let c = m.climate, let p = m.garden.place, let a = c.lastFrost(m.today.year) {
@@ -181,7 +181,10 @@ private struct Ahead: View {
             }
         }
     }
+    private func cold(_ d: [WeatherDay]) -> Bool { d.contains { ($0.low ?? 99) <= 36 } }
     private func headline(_ d: [WeatherDay]) -> String {
+        // In the middle of winter a frost isn’t news.
+        if let c = m.climate, c.usualHigh(m.today) < 48, let l = d.compactMap(\.low).min(), let h = d.compactMap(\.high).max() { return "Between \(Int(l.rounded()))° and \(Int(h.rounded()))° this week" }
         if let f = d.first(where: { ($0.low ?? 99) <= 36 }) { return "Frost is possible \(f.day == m.today ? "tonight" : "\(Say.near(f.day, from: m.today)) night")" }
         let hot = d.compactMap { x in x.high.map { ($0, x.day) } }.max { $0.0 < $1.0 }
         let wet = d.first { $0.chance >= 0.5 && $0.rain >= 0.1 }

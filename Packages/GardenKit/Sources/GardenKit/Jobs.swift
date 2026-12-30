@@ -22,6 +22,9 @@ public enum Jobs {
             let name = t.problemID.flatMap { Library.shared.problem($0)?.name.lowercased() }
             out.append(Job(id: "look-\(t.id)-\(n)", kind: .look, title: "See how your \(p.plant?.many ?? "plant") \(p.plant?.be ?? "is") doing", why: name.map { "You saw \($0) \(Say.ago(t.started, from: d)). Is it better?" } ?? "You saw a problem \(Say.ago(t.started, from: d)).", due: n, weight: 70, plantings: [p.id], spaceID: p.spaceID, plantID: p.plantID, troubleID: t.id))
         } }
+        // A joined job's mark counts for each part of it, whatever is joined next time.
+        func marked(_ id: String) -> Bool { g.marks.contains { m in (m.job == id || m.job.hasPrefix("pick-rain-") && m.job.dropFirst(10).split(separator: "+").contains { $0 == id }) && { if case .later(let x) = m.what { x > d } else { true } }() } }
+        out.removeAll { marked($0.id) }
         // Two kinds to pick before the same rain is one trip outside, so it's one job.
         let wet = out.filter { $0.id.hasPrefix("pick-") && $0.title.hasSuffix("before the rain") }
         if wet.count > 1, let first = wet.first {
@@ -29,8 +32,8 @@ public enum Jobs {
             out.removeAll { wet.contains($0) }
             out.append(Job(id: "pick-rain-\(wet.map(\.id).sorted().joined(separator: "+"))", kind: .pick, title: "Pick ripe \(tomatoes ? "tomatoes" : Say.list(all)) before the rain", why: tomatoes ? "Big ones and cherry ones both split when they soak." : first.why, due: first.due, weight: first.weight, plantings: wet.flatMap(\.plantings), spaceID: first.spaceID, plantID: first.plantID, steps: first.steps))
         }
-        if let t = g.trips.first(where: { $0.leave > d && $0.leave - d <= 4 }) { out.append(Job(id: "trip-\(t.id)", kind: .trip, title: "Get the garden ready for your trip", why: "You leave \(Say.near(t.leave, from: d)) for \(Say.count(t.nights, "night")).", due: d, until: t.leave, weight: 60)) }
-        return out.filter { j in !g.marks.contains { m in m.job == j.id && { if case .later(let x) = m.what { x > d } else { true } }() } }.sorted { ($1.weight, $0.due, $0.id) < ($0.weight, $1.due, $1.id) }
+        if let t = g.trips.first(where: { $0.leave > d && $0.leave - d <= 4 }), !marked("trip-\(t.id)") { out.append(Job(id: "trip-\(t.id)", kind: .trip, title: "Get the garden ready for your trip", why: "You leave \(Say.near(t.leave, from: d)) for \(Say.count(t.nights, "night")).", due: d, until: t.leave, weight: 60)) }
+        return out.sorted { ($1.weight, $0.due, $0.id) < ($0.weight, $1.due, $1.id) }
     }
     /// The next few days, without what today already shows.
     public static func ahead(_ d: Day, days: Int, _ g: Garden, _ w: Weather?) -> [(day: Day, jobs: [Job])] {

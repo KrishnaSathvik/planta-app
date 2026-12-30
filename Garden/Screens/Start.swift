@@ -332,6 +332,8 @@ struct PlanBed: View {
     static func best(_ rows: [Plan.Row], _ c: Climate?, _ today: Day) -> Day {
         guard let c else { return today + 60 }
         func full(_ d: Day) -> Double { rows.reduce(0) { t, r in t + r.planting.size(on: d, c) * r.planting.spots.reduce(0) { $0 + $1.r * $1.r } } }
-        return stride(from: today + 14, through: today + 360, by: 7).max { full($0) < full($1) } ?? today + 60
+        // If something can start soon, show this season. Otherwise the next one.
+        let first = rows.map(\.planting.planned).min() ?? today, near = first <= today + 45
+        return stride(from: today + 14, through: near ? first + 100 : today + 360, by: 7).max { full($0) < full($1) } ?? today + 60
     }
 }

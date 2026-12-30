@@ -11,7 +11,7 @@ struct SeasonTab: View {
             VStack(alignment: .leading, spacing: 34) {
                 NextMonths()
                 if b.pounds > 0 { Harvested(book: b) }
-                VStack(spacing: 6) {
+                VStack(spacing: 14) {
                     Button { m.panel = .plan } label: { Row(symbol: "wand.and.sparkles", "Plan my garden", "Pick what you’d like to eat, we’ll fit it in") }.buttonStyle(Press()).accessibilityIdentifier("plan")
                     let list = Shopping.list(m.garden, on: m.today)
                     NavigationLink(value: Route.shopping) { Row(symbol: "cart", "Shopping list", list.isEmpty ? "Nothing to buy for your plan" : "\(Say.count(list.filter { !m.garden.shopping.bought.contains($0.id) }.count, "thing")) to get") }.buttonStyle(Press()).accessibilityIdentifier("shopping")
@@ -104,11 +104,11 @@ struct Lanes: View {
                                     Capsule().fill(Ink.soft)
                                     if end > start { Capsule().fill(Ink.green.opacity(dim ? 0.4 : 1)).frame(width: max(10, x(end) - x(start))).offset(x: x(start)) }
                                     if let h, h.from < end { Capsule().fill(Ink.orange.opacity(dim ? 0.5 : 1)).frame(width: max(10, x(end) - x(h.from))).offset(x: x(h.from)) }
-                                    ForEach(frost, id: \.self) { f in Rectangle().fill(Ink.blue).frame(width: 2.5).padding(.vertical, -9).offset(x: x(f)) }
-                                    Rectangle().fill(Ink.main).frame(width: 2).padding(.vertical, -9).offset(x: x(m.today))
+                                    ForEach(frost, id: \.self) { f in Rectangle().fill(Ink.blue).frame(width: 2.5).padding(.vertical, -3).offset(x: x(f)) }
+                                    Rectangle().fill(Ink.main).frame(width: 2).padding(.vertical, -3).offset(x: x(m.today))
                                 }
-                            }.frame(height: 18).padding(.top, 17).overlay(alignment: .topLeading) { Text(p.plant?.short ?? p.title).font(.med(13, .caption)).foregroundStyle(Ink.main).lineLimit(1) }
-                        }.frame(minHeight: 42).contentShape(.rect)
+                            }.frame(height: 16).padding(.top, 22).overlay(alignment: .topLeading) { Text(p.plant?.short ?? p.title).font(.med(13, .caption)).foregroundStyle(Ink.main).lineLimit(1) }
+                        }.frame(minHeight: 46).contentShape(.rect)
                     }.buttonStyle(Press()).accessibilityLabel("\(p.title)").accessibilityValue(h.map { "Pick \(Say.range($0.from, $0.to))" } ?? "")
                 }
             }.dynamicTypeSize(...DynamicTypeSize.xLarge)

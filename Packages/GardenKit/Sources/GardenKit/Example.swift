@@ -61,7 +61,7 @@ public enum Example {
         note(.cared, D(5, 26), tomato, nil, nil, nil, "Tied to the stake", task: "stake"); note(.cared, D(6, 20), tomato, nil, nil, nil, "Tied to the stake", task: "stake"); note(.cared, D(7, 24), tomato, nil, nil, nil, "Tied to the stake", task: "stake"); note(.cared, D(6, 4), tomato, nil, nil, nil, "Straw down", task: "mulch"); note(.fed, D(6, 24), tomato, nil, nil, nil, "Plant food", task: "feed")
         for q in g.plantings where q.active && q.id != tomato { for k in q.plant?.care ?? [] { note(.cared, d - 3, q.id, nil, nil, nil, k.title, task: k.id) } }
         note(.note, D(7, 4), nil, bed, nil, nil, "Neighbor’s cat sleeps under the peppers. Moving on.")
-        for (m, k, l) in [(7, 20, 2.0), (8, 3, 4.5), (8, 20, 5.2), (9, 8, 3.8), (9, 30, 2.1)] { es.append(Entry(id: id(1000 + es.count), day: D(m, k, -1), kind: .picked, plantingID: id(27), spaceID: bed, plantID: "tomato", amount: l)) }
+        for (m, k, l) in [(7, 20, 2.0), (8, 3, 4.5), (8, 20, 6.0), (9, 8, 3.8), (9, 30, 2.1)] { es.append(Entry(id: id(1000 + es.count), day: D(m, k, -1), kind: .picked, plantingID: id(27), spaceID: bed, plantID: "tomato", amount: l)) }
         for (m, k, l) in [(7, 1, 1.2), (7, 10, 1.6), (7, 21, 0.9)] { es.append(Entry(id: id(1000 + es.count), day: D(m, k, -1), kind: .picked, plantingID: id(28), spaceID: bed, plantID: "bush-beans", amount: l)) }
         // Later in the year the example has moved on too.
         if d > D(8, 5) {

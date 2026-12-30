@@ -1,9 +1,9 @@
 """Builds grown plants seen from above, with fruit, out of our own photos. Writes top-*.webp (leaves) and ripe-*.webp (leaves and fruit)."""
 from PIL import Image,ImageFilter,ImageChops
 import numpy as np,random,math,os,sys
-A='./'
+A='/home/user/planta-app/'
 T=A+'Garden/Resources/Tops/'; P=A+'Art/photos/'
-SRC='./Art/tops/'; os.makedirs(SRC,exist_ok=True)
+SRC='/home/user/tools/tops-src/'; os.makedirs(SRC,exist_ok=True)
 def top(n):
     if not os.path.exists(SRC+n+'.webp'): Image.open(T+'top-'+n+'.webp').save(SRC+n+'.webp',lossless=True)
     return Image.open(SRC+n+'.webp').convert('RGBA')
@@ -54,7 +54,7 @@ def oval(photo,cx,cy,rx,ry,p=2.2):
     y,x=np.mgrid[0:h,0:w]; m=(np.abs((x-w/2)/(w/2))**p+np.abs((y-h/2)/(h/2))**p)<.97
     im=im.convert('RGBA'); im.putalpha(Image.fromarray((m*255).astype('uint8')).filter(ImageFilter.GaussianBlur(2))); im.thumbnail((300,300)); return im
 tom=oval('tomato',.512,.63,.155,.215); pep=oval('bell-pepper',.295,.41,.152,.232,2.8)
-ber=oval('strawberry',.475,.74,.085,.17,1.9); head=oval('broccoli',.5,.45,.33,.45,2.3)
+ber=oval('strawberry',.487,.735,.066,.155,1.9); head=oval('broccoli',.5,.45,.33,.45,2.3)
 if __name__=='__main__':
     tl=top('tomato'); bl=top('bell-pepper')
     save('tomato',bush('tomato',tl,3,[(150,7,230,.72),(95,6,230,.88),(0,1,250,1)],[tom],80,8,3))
@@ -62,3 +62,9 @@ if __name__=='__main__':
     save('bell-pepper',bush('pepper',bl,5,[(165,9,190,.62),(110,8,190,.8),(50,5,180,.95),(0,1,190,1.05)],[pep],96,6,2))
     sl=top('strawberry'); a=bush('straw',sl,4,[(120,6,250,.8),(0,1,300,1)],[ber],54,9,2); a[0]=None; a[1].save(T+'ripe-strawberry.webp',quality=86,method=6)
     br=top('broccoli'); C=bush('broc',br,6,[(60,3,470,.75),(0,1,480,.95)])[0]; put(C,head,210,210,170,0,sh=.7); C.save(T+'ripe-broccoli.webp',quality=86,method=6)
+    S=Image.new('RGB',(1500,620),'#4a3a2c')
+    for i,n in enumerate(['tomato','cherry-tomato','bell-pepper']):
+        for j,k in enumerate(['top','ripe']): im=Image.open(T+f'{k}-{n}.webp').convert('RGBA').resize((300,300)); S.paste(im,(i*310+5,j*310+5),im)
+    for i,n in enumerate(['strawberry','broccoli']): im=Image.open(T+f'ripe-{n}.webp').convert('RGBA').resize((280,280)); S.paste(im,(930+i*285,320),im)
+    for i,f in enumerate((tom,pep,ber)): f=f.copy(); f.thumbnail((180,180)); S.paste(f,(950+i*185,10),f)
+    S.save('/tmp/t2.jpg')

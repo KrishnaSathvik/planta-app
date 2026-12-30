@@ -31,7 +31,7 @@ public enum Recovery {
             out.append(.init(id: "now", title: way == .plant ? "Plant them now anyway" : "Start seeds now anyway", say: way == .plant ? "Later than planned." : "Seeds take the longest.", act: .plant(way: way, variety: nil, days: nil), start: d, harvest: h, verdict: v))
             if let quick, let qd = quick.days, qd < (p.days?[0] ?? 0) + 3 {
                 let (h2, v2) = verdict(p, way, start: d, days: qd, c)
-                if h2 != nil, h2!.from < h?.from ?? .init(number: .max) || v2 != v { out.append(.init(id: "quick", title: "Grow a faster kind", say: "\(quick.name) is ready in about \(qd) days.", act: .plant(way: way, variety: quick.name, days: qd), start: d, harvest: h2, verdict: v2)) }
+                if h2 != nil, h2!.from < h?.from ?? .init(number: .max) || v2 != v { out.append(.init(id: "quick", title: "Grow a faster kind", say: "\(quick.name), from seed. \(h.flatMap { a in h2.map { a.from - $0.from } }.flatMap { $0 > 3 ? "Ready about \(Say.span($0)) sooner." : nil } ?? "It’s one of the quickest.")", act: .plant(way: way, variety: quick.name, days: qd), start: d, harvest: h2, verdict: v2)) }
             }
         }
         // Something else that suits the same spot and is in season.

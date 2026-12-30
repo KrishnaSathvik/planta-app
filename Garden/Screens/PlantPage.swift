@@ -155,7 +155,7 @@ private struct SizePart: View {
         let wide = plant.width, tall = plant.height ?? 24, room = plant.spacing
         Part(room.map { "Leave \(Say.inches($0)) between plants" } ?? "It spreads to about \(Say.inches(wide))", note: "Grown, it’s about \(Say.inches(tall)) tall and \(Say.inches(wide)) wide.") {
             HStack(alignment: .bottom, spacing: 12) {
-                VStack(spacing: 10) {
+                if plant.indoor { PhotoView(.asset(plant.id)).frame(height: 150).clipShape(.rect(cornerRadius: 18, style: .continuous)) } else { VStack(spacing: 10) {
                     ZStack {
                         Tile("soil", 220).clipShape(.rect(cornerRadius: 18, style: .continuous))
                         GeometryReader { g in
@@ -168,7 +168,7 @@ private struct SizePart: View {
                         }
                     }.frame(height: 150)
                     Text("From above").font(.read(13, .caption)).foregroundStyle(Ink.sub)
-                }
+                } }
                 VStack(spacing: 10) {
                     GeometryReader { g in
                         let top = max(76, tall * 1.04), k = g.size.height / top
@@ -270,7 +270,7 @@ private struct More: View {
     @Environment(AppModel.self) private var m
     let plant: Plant
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 14) {
             if !plant.varieties.isEmpty { NavigationLink(value: Route.kinds(plant.id)) { Row(symbol: "square.stack.3d.up", "Kinds to look for", plant.varieties.map(\.name).prefix(3).joined(separator: ", ")) }.buttonStyle(Press()) }
             if let other { NavigationLink(value: Route.compare(plant.id, other)) { Row(symbol: "arrow.left.arrow.right", "Compare with another plant", "Side by side: sun, room, time to food") }.buttonStyle(Press()).accessibilityIdentifier("compare") }
             NavigationLink(value: Route.sources(plant.id)) { Row(symbol: "book.closed", "Where these facts come from", "\(plant.sources.count) sources, mostly state universities") }.buttonStyle(Press())
@@ -350,13 +350,17 @@ struct KindsView: View {
 }
 struct TroublesView: View {
     let plant: Plant
+    @State private var all = false
     var body: some View {
-        let a = Library.shared.problems.filter { $0.affects(plant) }.sorted { ($1.plants.contains("any") ? 0 : 1, $0.name) < ($0.plants.contains("any") ? 0 : 1, $1.name) }
+        let a = Library.shared.problems.filter { $0.affects(plant) }.sorted { rank($0) < rank($1) }
         Page("What can go wrong") {
             Headline("Things to watch for on \(plant.many)", "Most are easy to handle when you catch them early.")
-            VStack(spacing: 10) { ForEach(a) { q in NavigationLink(value: Route.problem(q.id, nil)) { Row(photo: Pictures.has("problem-\(q.id)") ? .asset("problem-\(q.id)") : nil, symbol: Pictures.has("problem-\(q.id)") ? nil : "leaf", tint: Ink.orange, q.name, q.looks.split(separator: ".").first.map { String($0) + "." }) }.buttonStyle(Press()) } }
+            VStack(spacing: 14) { ForEach(all ? a : Array(a.prefix(8))) { q in NavigationLink(value: Route.problem(q.id, nil)) { Row(photo: Pictures.has("problem-\(q.id)") ? .asset("problem-\(q.id)") : nil, sign: Pictures.has("problem-\(q.id)") ? nil : q.signs.first, q.name, q.looks.split(separator: ".").first.map { String($0) + "." }) }.buttonStyle(Press()) } }
+            if a.count > 8, !all { Button("Show \(a.count - 8) more") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()).accessibilityIdentifier("moreTroubles") }
         }
     }
+    /// This plant's own troubles first, and the ones with a photo to compare against before the rest.
+    private func rank(_ q: Problem) -> Int { (q.plants.contains("any") ? 2 : 0) + (Pictures.has("problem-\(q.id)") ? 0 : 1) }
 }
 struct SourcesView: View {
     let title: String, sources: [Source]
@@ -442,7 +446,7 @@ struct CompareView: View {
                     duel("Room each one takes", p.spacing ?? p.spread, q.spacing ?? q.spread, Ink.main) { Say.inches($0) }
                     duel("How tall", p.height, q.height, Ink.main) { Say.inches($0) }
                     if p.water?.inchesHigh != nil || q.water?.inchesHigh != nil { duel("Water a week", p.water?.inchesHigh, q.water?.inchesHigh, Ink.blue) { Say.inches($0) } }
-                    if p.yield != nil || q.yield != nil { duel("Food from one plant", pounds(p), pounds(q), Ink.orange) { Say.pounds($0) } }
+                    if p.yield != nil, q.yield != nil { duel("Food from one plant", pounds(p), pounds(q), Ink.orange) { Say.pounds($0) } }
                 }
             }
             .sheet(isPresented: $choosing) { PlantPicker(title: "Compare with") { b = $0; choosing = false } }

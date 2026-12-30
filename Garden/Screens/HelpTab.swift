@@ -149,7 +149,7 @@ struct WhatsWrongFlow: View {
             Headline("Which plant looks sick?")
             VStack(spacing: 14) {
                 ForEach(m.garden.growing) { p in Button { d.planting = p.id; d.plant = nil; d.step = 1 } label: { Row(photo: m.garden.picture(p, on: m.today), p.title, m.space(p)) }.buttonStyle(Press()).accessibilityIdentifier("which-\(p.plantID)") }
-                Button { other = true } label: { Row(symbol: "magnifyingglass", "Another plant", "One that isn’t in your garden here") }.buttonStyle(Press()).accessibilityIdentifier("which-other")
+                Button { other = true } label: { Row(symbol: "magnifyingglass", "Another plant", "One that isn’t in your garden") }.buttonStyle(Press()).accessibilityIdentifier("which-other")
             }
         }
     }
@@ -170,7 +170,7 @@ struct WhatsWrongFlow: View {
     }
     private var places: some View {
         VStack(alignment: .leading, spacing: 20) {
-            Headline("Where is it the worst?", "This helps tell look-alikes apart.")
+            Headline("Where is it worst?", "This helps tell look-alikes apart.")
             VStack(spacing: 10) { ForEach(Whereabouts.all) { w in Choice(w.name, on: d.places.contains(w.id)) { if d.places.remove(w.id) == nil { d.places.insert(w.id) } }.accessibilityIdentifier("where-\(w.id)") } }
         }
     }
@@ -196,7 +196,7 @@ struct WhatsWrongFlow: View {
             Part("What to do today") { Numbered(lines: q.doNow) }
             if a.count > 1 {
                 Part("Doesn’t look like it? It could be") {
-                    VStack(spacing: 14) { ForEach(Array(a.enumerated()).filter { $0.offset != shown }.prefix(4), id: \.element.id) { i, x in Button { withAnimation(.snappy) { shown = i } } label: { Row(photo: Pictures.has("problem-\(x.id)") ? .asset("problem-\(x.id)") : nil, symbol: Pictures.has("problem-\(x.id)") ? nil : "leaf", tint: Ink.orange, x.problem.name, x.problem.looks.split(separator: ".").first.map { "\($0)." }) }.buttonStyle(Press()).accessibilityIdentifier("guess-\(i)") } }
+                    VStack(spacing: 14) { ForEach(Array(a.enumerated()).filter { $0.offset != shown }.prefix(4), id: \.element.id) { i, x in Button { withAnimation(.snappy) { shown = i } } label: { Row(photo: Pictures.has("problem-\(x.id)") ? .asset("problem-\(x.id)") : nil, sign: Pictures.has("problem-\(x.id)") ? nil : x.problem.signs.first, x.problem.name, x.problem.looks.split(separator: ".").first.map { "\($0)." }) }.buttonStyle(Press()).accessibilityIdentifier("guess-\(i)") } }
                 }
             }
             Text("This compares what you picked with known problems. It can be wrong. If the plant matters a lot to you, ask your county extension office before you treat it.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true)
@@ -252,7 +252,7 @@ struct SignMark: View {
             case "purple": leaf(Color(hex: 0x7B4B94))
             case "holes": leaf(green); c.blendMode = .destinationOut; for (x, y, r) in [(0.33, 0.4, 0.11), (0.68, 0.36, 0.09), (0.62, 0.66, 0.13)] { dot(x, y, r, .black) }
             case "powder": leaf(green); for (x, y, r) in [(0.36, 0.34, 0.13), (0.64, 0.44, 0.15), (0.4, 0.68, 0.14)] { dot(x, y, r, .white.opacity(0.92)) }
-            case "bugs": leaf(green); for (x, y, r) in [(0.36, 0.4, 0.085), (0.6, 0.34, 0.07), (0.56, 0.6, 0.095), (0.38, 0.7, 0.07)] {
+            case "bugs": leaf(green); for (x, y, r) in [(0.4, 0.34, 0.075), (0.6, 0.66, 0.085)] {
                 var p = Path(); for t in [-0.5, 0.0, 0.5] { p.move(to: .init(x: w * (x - r * 1.7), y: h * (y + r * t * 1.6))); p.addLine(to: .init(x: w * (x + r * 1.7), y: h * (y + r * t * 1.6))) }
                 c.stroke(p, with: .color(.black), lineWidth: 1.2); dot(x, y, r, .black); dot(x, y - r * 1.1, r * 0.55, .black) }
             case "webs": leaf(green); var p = Path(); let o = CGPoint(x: w * 0.5, y: h * 0.5)
@@ -345,7 +345,7 @@ struct RecoveryView: View {
                 if let q {
                     Part("Your steps", note: "Tick them off as you do them.") { VStack(spacing: 10) { ForEach(Array(q.doNow.enumerated()), id: \.offset) { i, s in Choice(s, on: t.done.contains(i)) { m.change { g in if let k = g.troubles.firstIndex(where: { $0.id == id }) { if g.troubles[k].done.remove(i) == nil { g.troubles[k].done.insert(i) } } } } } } }
                     if let w = q.watch { Part("What better looks like") { Text(w).font(.read(17)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true) } }
-                    NavigationLink(value: Route.problem(q.id, p.id)) { Row(photo: Pictures.has("problem-\(q.id)") ? .asset("problem-\(q.id)") : nil, symbol: Pictures.has("problem-\(q.id)") ? nil : "leaf", "About \(q.name.small)", "What it is and when to get help") }.buttonStyle(Press())
+                    NavigationLink(value: Route.problem(q.id, p.id)) { Row(photo: Pictures.has("problem-\(q.id)") ? .asset("problem-\(q.id)") : nil, sign: Pictures.has("problem-\(q.id)") ? nil : q.signs.first, "About \(q.name.small)", "What it is and when to get help") }.buttonStyle(Press())
                 }
             } foot: {
                 if t.closed == nil { Button("Check it now") { m.panel = .check(id) }.buttonStyle(MainButton()).accessibilityIdentifier("checkNow"); Button("Stop watching it") { ask = true }.buttonStyle(TextButton()) }

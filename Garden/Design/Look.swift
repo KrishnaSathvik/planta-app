@@ -172,15 +172,18 @@ struct Headline: View {
 struct Row<Trailing: View>: View {
     var photo: Picture?
     var symbol: String?
+    /// A drawing of what someone would see on the plant, for problems without a photo.
+    var sign: String?
     var tint: Color = Ink.greenText
     let title: String
     var sub: String?
     var arrow = true
     @ViewBuilder var trailing: Trailing
-    init(photo: Picture? = nil, symbol: String? = nil, tint: Color = Ink.greenText, _ title: String, _ sub: String? = nil, arrow: Bool = true, @ViewBuilder trailing: () -> Trailing) { self.photo = photo; self.symbol = symbol; self.tint = tint; self.title = title; self.sub = sub; self.arrow = arrow; self.trailing = trailing() }
+    init(photo: Picture? = nil, symbol: String? = nil, sign: String? = nil, tint: Color = Ink.greenText, _ title: String, _ sub: String? = nil, arrow: Bool = true, @ViewBuilder trailing: () -> Trailing) { self.sign = sign; self.photo = photo; self.symbol = symbol; self.tint = tint; self.title = title; self.sub = sub; self.arrow = arrow; self.trailing = trailing() }
     var body: some View {
         HStack(spacing: 14) {
             if let photo { PhotoView(photo).frame(width: 56, height: 56).clipShape(.rect(cornerRadius: 14, style: .continuous)) }
+            if let sign { SignMark(id: sign).frame(width: 32, height: 32).frame(width: 56, height: 56).background(Ink.soft, in: .rect(cornerRadius: 14, style: .continuous)) }
             if let symbol { Image(systemName: symbol).font(.system(size: 21, weight: .medium)).foregroundStyle(tint).frame(width: 56, height: 56).background(Ink.soft, in: .rect(cornerRadius: 14, style: .continuous)).accessibilityHidden(true) }
             VStack(alignment: .leading, spacing: 3) {
                 Text(title).font(.semi(17)).foregroundStyle(Ink.main)
@@ -192,7 +195,7 @@ struct Row<Trailing: View>: View {
         }.frame(minHeight: 56).contentShape(.rect)
     }
 }
-extension Row where Trailing == EmptyView { init(photo: Picture? = nil, symbol: String? = nil, tint: Color = Ink.greenText, _ title: String, _ sub: String? = nil, arrow: Bool = true) { self.init(photo: photo, symbol: symbol, tint: tint, title, sub, arrow: arrow, trailing: { EmptyView() }) } }
+extension Row where Trailing == EmptyView { init(photo: Picture? = nil, symbol: String? = nil, sign: String? = nil, tint: Color = Ink.greenText, _ title: String, _ sub: String? = nil, arrow: Bool = true) { self.init(photo: photo, symbol: symbol, sign: sign, tint: tint, title, sub, arrow: arrow, trailing: { EmptyView() }) } }
 
 /// A few words in color saying how something stands.
 struct Stamp: View { let text: String; var color: Color = Ink.greenText

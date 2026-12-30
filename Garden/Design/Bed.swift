@@ -44,8 +44,11 @@ struct BedPicture: View {
     private var said: String { guard let c else { return "" }; let a = plants.filter { $0.size(on: day, c) > 0 }.map { "\($0.count) \($0.plant?.many ?? "")" }; return a.isEmpty ? "Empty on \(Say.short(day))" : a.joined(separator: ", ") }
     private func spot(_ s: Spot, _ k: Double, _ e: CGFloat) -> CGPoint { sideways ? CGPoint(x: e + s.y * k, y: e + (space.width - s.x) * k) : CGPoint(x: e + s.x * k, y: e + s.y * k) }
     private func middle(_ p: Planting, _ k: Double, _ e: CGFloat) -> CGPoint {
-        let a = p.spots.map { spot($0, k, e) }, n = CGFloat(max(1, a.count)), low = a.map(\.y).max() ?? 0, r = (p.spots.map(\.r).max() ?? 6) * k
-        return CGPoint(x: a.reduce(0) { $0 + $1.x } / n, y: min(low + r * 0.62, (sideways ? space.width : space.length) * k + e - 12))
+        let a = p.spots.map { spot($0, k, e) }, n = CGFloat(max(1, a.count)), r = (p.spots.map(\.r).max() ?? 6) * k, x = a.reduce(0) { $0 + $1.x } / n
+        // Plants on both sides of a bed: name one of them, or the name lands on whatever grows between.
+        if let one = a.max(by: { ($0.y, $0.x) < ($1.y, $1.x) }), !a.contains(where: { abs($0.x - x) < r * 1.5 }) { return CGPoint(x: one.x, y: min(one.y + r * 0.62, (sideways ? space.width : space.length) * k + e - 12)) }
+        let low = a.map(\.y).max() ?? 0
+        return CGPoint(x: x, y: min(low + r * 0.62, (sideways ? space.width : space.length) * k + e - 12))
     }
     private func ripe(_ p: Planting, _ c: Climate) -> Bool {
         guard p.started != nil || only, let h = p.expected(c) else { return false }

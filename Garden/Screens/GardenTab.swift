@@ -29,7 +29,7 @@ struct GardenTab: View {
         return n == 0 ? "Nothing growing yet" : r > 0 ? "\(Say.count(n, "plant kind", "kinds of plants")) growing, \(r) ready to pick" : "\(Say.count(n, "kind of plant", "kinds of plants")) growing"
     }
     private var links: some View {
-        VStack(spacing: 6) {
+        VStack(spacing: 14) {
             NavigationLink(value: Route.journal) { Row(symbol: "photo.on.rectangle.angled", "Garden journal", "Photos and notes, newest first") }.buttonStyle(Press()).accessibilityIdentifier("journal")
             NavigationLink(value: Route.seeds) { Row(symbol: "envelope", "Seed box", m.garden.seeds.isEmpty ? "Keep track of the packets you own" : "\(Say.count(m.garden.seeds.count, "packet"))") }.buttonStyle(Press()).accessibilityIdentifier("seeds")
             let past = Set(m.garden.plantings.filter { $0.ended != nil }.compactMap { $0.ended?.year }).max()
@@ -58,7 +58,7 @@ struct SpaceCard: View {
     }
     private var room: String {
         switch space.kind {
-        case .bed, .ground: let u = GardenKit.Layout.used(m.garden, space, on: m.today); return u < 0.02 ? "Empty" : u > 0.9 ? "Full" : "\(Int((u * 100).rounded()))% planted"
+        case .bed, .ground: let u = GardenKit.Layout.used(m.garden, space, on: m.today, planned: false); return u < 0.02 ? "Empty" : u > 0.9 ? "Full" : "\(Int((u * 100).rounded()))% planted"
         case .pots: let n = m.garden.inSpace(space.id).filter { !$0.waiting }.reduce(0) { $0 + $1.count }; return n >= space.pots ? "All \(space.pots) in use" : "\(space.pots - n) empty"
         default: return Say.count(m.garden.inSpace(space.id).count, "plant")
         }
