@@ -62,6 +62,9 @@ public struct Climate: Codable, Hashable, Sendable {
     public func usualHigh(_ d: Day) -> Double { Self.smooth(station.high, d) }
     public func usualLow(_ d: Day) -> Double { Self.smooth(station.low, d) }
     public func usualRainPerWeek(_ d: Day) -> Double { Self.smooth(station.rain, d) / 30.4 * 7 }
+    /// First day of the year when the usual day (high and low together) averages this warm for good.
+    func warms(to t: Double, _ year: Int) -> Day? { let d = stride(from: Day(year, 7, 1), to: Day(year, 1, 1), by: -1).first { (usualHigh($0) + usualLow($0)) / 2 < t }; return d.map { $0 + 1 } }
+    func nights(above t: Double, _ year: Int) -> Day? { stride(from: Day(year, 1, 1), to: Day(year, 8, 1), by: 1).first { usualLow($0) >= t } }
     /// First day in the first half of the year when usual highs pass a limit.
     func heatStarts(_ limit: Double, _ year: Int) -> Day? { stride(from: Day(year, 1, 15), to: Day(year, 8, 1), by: 1).first { usualHigh($0) >= limit } }
     func heatEnds(_ limit: Double, _ year: Int) -> Day? { stride(from: Day(year, 12, 1), to: Day(year, 7, 1), by: -1).first { usualHigh($0) >= limit } }

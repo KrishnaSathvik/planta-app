@@ -22,9 +22,9 @@ public enum Example {
             var q = Planting(id: i, plantID: plant, variety: v, varietyDays: vd, spaceID: space, count: n, spots: spots, way: way, planned: day, started: started ? day : nil); edit(&q); g.plantings.append(q) }
         add(cucumber, "cucumber", "Marketmore", 58, bed, 3, .seedOutdoors, D(5, 14), [9, 24, 39].map { Spot(x: $0, y: 8, r: 7.5) }) { $0.sprouted = D(5, 22); $0.seedsSown = 6; $0.sproutedCount = 5; $0.flowering = D(6, 24) }
         add(tomato, "tomato", "Celebrity", 70, bed, 2, .plant, D(5, 12), [Spot(x: 12, y: 29, r: 12), Spot(x: 36, y: 29, r: 12)]) { $0.flowering = D(6, 12) }
-        add(pepper, "bell-pepper", "California Wonder", 75, bed, 3, .plant, D(5, 18), [Spot(x: 10, y: 50, r: 9), Spot(x: 38, y: 50, r: 9), Spot(x: 24, y: 59, r: 9)]) { $0.flowering = D(6, 28) }
-        add(basil, "basil", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 67, r: 6), Spot(x: 41, y: 67, r: 6)])
-        add(marigold, "marigold", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 80, r: 6), Spot(x: 41, y: 80, r: 6)])
+        add(pepper, "bell-pepper", "California Wonder", 75, bed, 3, .plant, D(5, 18), [Spot(x: 9, y: 50, r: 8), Spot(x: 24, y: 50, r: 8), Spot(x: 39, y: 50, r: 8)]) { $0.flowering = D(6, 28) }
+        add(basil, "basil", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 65, r: 6), Spot(x: 41, y: 65, r: 6)])
+        add(marigold, "marigold", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 77.5, r: 6), Spot(x: 41, y: 77.5, r: 6)])
         add(cherry, "cherry-tomato", "Sungold", 57, pots, 1, .plant, D(5, 12), []) { $0.flowering = D(6, 5) }
         add(strawberry, "strawberry", "Albion", nil, pots, 2, .plant, D(4, 10), []) { $0.flowering = D(5, 25) }
         add(mint, "mint", nil, nil, pots, 1, .plant, D(4, 24), [])
@@ -32,7 +32,7 @@ public enum Example {
         add(pothos, "pothos", nil, nil, sill, 1, .plant, D(9, 12, -1), [])
         // Meant to start in June, and slipped.
         add(broccoli, "broccoli", nil, nil, bed, 2, .seedIndoors, D(6, 18), [Spot(x: 15, y: 87, r: 9), Spot(x: 33, y: 87, r: 9)], started: false)
-        add(carrot, "carrot", "Danvers", 75, bed, 32, .seedOutdoors, D(7, 26), [Spot(x: 18, y: 72, r: 6, n: 16), Spot(x: 30, y: 72, r: 6, n: 16)], started: false)
+        add(carrot, "carrot", "Danvers", 75, bed, 32, .seedOutdoors, D(7, 26), [Spot(x: 18.5, y: 67, r: 6, n: 16), Spot(x: 29.5, y: 67, r: 6, n: 16)], started: false)
         // Spring crops that are done, and last year.
         add(id(24), "leaf-lettuce", "Black Seeded Simpson", 46, bed, 8, .seedOutdoors, D(3, 20), [Spot(x: 12, y: 86, r: 6), Spot(x: 24, y: 86, r: 6), Spot(x: 36, y: 86, r: 6)]) { $0.sprouted = D(3, 29); $0.ended = D(6, 8); $0.ending = .harvested }
         add(id(25), "peas", "Sugar Ann", 56, bed, 36, .seedOutdoors, D(3, 18), [Spot(x: 8, y: 74, r: 6, n: 12), Spot(x: 20, y: 74, r: 6, n: 12), Spot(x: 32, y: 74, r: 6, n: 12)]) { $0.sprouted = D(3, 30); $0.seedsSown = 40; $0.sproutedCount = 34; $0.ended = D(6, 12); $0.ending = .harvested }

@@ -59,7 +59,7 @@ public enum WeatherSources {
     }
 
     // Thirty year averages: NOAA's climate normals.
-    public static func stationsURL(_ lat: Double, _ lon: Double, reach: Double = 0.45) -> URL { URL(string: "https://www.ncei.noaa.gov/access/services/search/v1/data?dataset=normals-annualseasonal-1991-2020&dataTypes=ANN-TMIN-PRBLST-T32FP50&bbox=\(r(lat + reach)),\(r(lon - reach)),\(r(lat - reach)),\(r(lon + reach))&limit=40")! }
+    public static func stationsURL(_ lat: Double, _ lon: Double, reach: Double = 0.25) -> URL { URL(string: "https://www.ncei.noaa.gov/access/services/search/v1/data?dataset=normals-annualseasonal-1991-2020&dataTypes=ANN-TMIN-PRBLST-T32FP50&bbox=\(r(lat + reach)),\(r(lon - reach)),\(r(lat - reach)),\(r(lon + reach))&limit=25")! }
     public static func stationIDs(_ d: Data, lat: Double, lon: Double) -> [String] {
         let rows = (obj(d)?["results"] as? [[String: Any]]) ?? []
         let all = rows.compactMap { x -> (String, Double)? in

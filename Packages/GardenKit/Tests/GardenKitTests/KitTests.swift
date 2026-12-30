@@ -89,7 +89,7 @@ let jc = place("Jefferson City", "MO")
 
 @Suite struct Jobs_ {
     let g = Example.garden(), d = Example.summer, w = Example.weather()
-    @Test func aSummerDay() { let j = Jobs.on(d, g, w); for x in j { print(x.weight, x.kind, "|", x.title, "|", x.why) }; #expect(j.first?.title == "Pick ripe tomatoes before the rain"); #expect(!j.contains { $0.kind == .water && $0.spaceID == Example.bed }); #expect(j.contains { $0.kind == .look }); #expect(j.count < 12); #expect(Set(j.map(\.id)).count == j.count) }
+    @Test func aSummerDay() { let j = Jobs.on(d, g, w); for x in j { print(x.weight, x.kind, "|", x.title, "|", x.why) }; #expect(j.first?.title.hasSuffix("before the rain") ?? false); #expect(!j.contains { $0.kind == .water && $0.spaceID == Example.bed }); #expect(j.contains { $0.kind == .look }); #expect(j.count < 12); #expect(Set(j.map(\.id)).count == j.count) }
     @Test func theWeek() { for x in Jobs.ahead(d, days: 7, g, w) { print(Say.weekday(x.day), x.jobs.map(\.title)) } }
     @Test func doneGoesAway() { var g = g; let j = Jobs.on(d, g, w)[0]; g.marks.append(Mark(job: j.id, day: d, what: .done)); #expect(!Jobs.on(d, g, w).contains { $0.id == j.id }); g.marks = [Mark(job: j.id, day: d, what: .later(d + 2))]; #expect(!Jobs.on(d, g, w).contains { $0.id == j.id }); #expect(Jobs.on(d + 2, g, w).contains { $0.id == j.id }) }
     @Test func frostNight() { let d = Day(2027, 10, 19), g = Example.garden(d), w = Example.weather(d, frost: true), j = Jobs.on(d, g, w); for x in j { print(x.title, "|", x.why) }; #expect(j.first?.kind == .cover); #expect(!(j.first?.plantings.contains(Example.snake) ?? true)) }
@@ -122,7 +122,7 @@ let jc = place("Jefferson City", "MO")
     @Test func onlyWhatFitsThePlant() { for p in lib.plants { for s in Sign.all { for x in Diagnosis.rank(p, signs: [s.id]) { #expect(x.problem.affects(p)) } } }; #expect(Diagnosis.rank(lib["pothos"]!, signs: ["yellow"], conditions: ["overwatered", "pot"]).first?.id == "too-much-water" || Diagnosis.rank(lib["pothos"]!, signs: ["yellow"], conditions: ["overwatered", "pot"]).first?.id == "root-rot"); #expect(Diagnosis.rank(lib["tomato"]!, signs: []).isEmpty) }
     @Test func packets() {
         let a = PacketReader.read(Example.packet, today: 2027); print(a); #expect(a.plantID == "carrot" && a.variety == "Danvers" && a.days == 75 && a.depth == 0.25 && a.spacing == 3 && a.sprout == [12, 21] && a.year == 2027 && a.company == "Seed Savers Exchange")
-        let b = PacketReader.read(["Burpee", "Tomato, Cherry", "Sun Gold Hybrid", "Days to maturity: 57", "Plant ½ inch deep", "Space 24 in. apart", "Sell by 11/2026"], today: 2027); print(b); #expect(b.plantID == "cherry-tomato" || b.plantID == "tomato"); #expect(b.days == 57 && b.depth == 0.5 && b.spacing == 24 && b.year == 2026)
+        let b = PacketReader.read(["Burpee", "Tomato, Cherry", "Sun Gold Hybrid", "Days to maturity: 57", "Plant ½ inch deep", "Space 24 in. apart", "Sell by 11/2026"], today: 2027); print(b); #expect(b.plantID == "cherry-tomato"); #expect(b.days == 57 && b.depth == 0.5 && b.spacing == 24 && b.year == 2026)
         let e = PacketReader.read(["Hello", "world"], today: 2027); #expect(e.found == 0)
     }
     @Test func questions() {

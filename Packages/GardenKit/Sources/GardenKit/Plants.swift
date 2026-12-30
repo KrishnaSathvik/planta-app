@@ -41,10 +41,14 @@ public struct Plant: Codable, Hashable, Identifiable, Sendable {
     public var many: String { Self.plurals[id] ?? name.lowercased() }
     /// "tomato plant", "carrot"
     public var one: String { Self.singles[id] ?? name.lowercased() }
-    static let plurals = ["tomato": "tomatoes", "cherry-tomato": "cherry tomatoes", "bell-pepper": "bell peppers", "hot-pepper": "hot peppers", "cucumber": "cucumbers", "zucchini": "zucchini", "carrot": "carrots", "radish": "radishes", "beet": "beets", "onion": "onions", "potato": "potatoes", "sweet-potato": "sweet potatoes", "eggplant": "eggplants", "pumpkin": "pumpkins", "watermelon": "watermelons", "strawberry": "strawberries", "blueberry": "blueberries", "raspberry": "raspberries", "sunflower": "sunflowers", "zinnia": "zinnias", "marigold": "marigolds", "nasturtium": "nasturtiums", "coneflower": "coneflowers"]
-    static let singles = ["bush-beans": "bean", "peas": "pea", "leaf-lettuce": "lettuce", "curry-leaf": "curry leaf plant"]
+    static let plurals = ["bush-beans": "green beans", "leaf-lettuce": "lettuce", "corn": "sweet corn", "tomato": "tomatoes", "cherry-tomato": "cherry tomatoes", "bell-pepper": "bell peppers", "hot-pepper": "hot peppers", "cucumber": "cucumbers", "zucchini": "zucchini", "carrot": "carrots", "radish": "radishes", "beet": "beets", "onion": "onions", "potato": "potatoes", "sweet-potato": "sweet potatoes", "eggplant": "eggplants", "pumpkin": "pumpkins", "watermelon": "watermelons", "strawberry": "strawberries", "blueberry": "blueberries", "raspberry": "raspberries", "sunflower": "sunflowers", "zinnia": "zinnias", "marigold": "marigolds", "nasturtium": "nasturtiums", "coneflower": "coneflowers"]
+    static let singles = ["corn": "corn", "bush-beans": "green bean", "peas": "pea", "leaf-lettuce": "lettuce", "curry-leaf": "curry leaf plant"]
     public var coolSeason: Bool { !indoor && (frost?.type == .hardy || frost?.type == .halfHardy) && zones == nil }
     public var perennial: Bool { life == "perennial" }
+    /// Short name for headings.
+    public var short: String { id == "bush-beans" ? "Green beans" : id == "leaf-lettuce" ? "Lettuce" : name }
+    /// Care that the watering and picking jobs already cover.
+    static let covered: Set<String> = ["water", "pick", "dry", "outer"]
     public static let fruiting: Set<String> = ["tomato", "cherry-tomato", "bell-pepper", "hot-pepper", "cucumber", "zucchini", "bush-beans", "peas", "corn", "eggplant", "okra", "pumpkin", "watermelon", "strawberry", "blueberry", "raspberry"]
     public var fruits: Bool { Self.fruiting.contains(id) }
     /// Crops that go tough or stop when you leave them.

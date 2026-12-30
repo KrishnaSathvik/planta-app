@@ -47,7 +47,7 @@ public struct TripPlan: Hashable, Sendable {
         for s in g.here where !g.inSpace(s.id).filter(\.active).isEmpty {
             let live = g.inSpace(s.id).filter(\.active), n = s.name.lowercased()
             let gap: Int; if s.indoors { gap = live.compactMap { $0.plant.flatMap { Water.gapInside($0, on: t.leave)?.first } }.min() ?? 9 } else if s.kind == .pots { gap = high >= 85 ? 1 : high >= 70 ? 2 : 4 } else { gap = high >= 85 ? 4 : 6 }
-            before.append(.init(id: "water-\(s.id)", title: "Water the \(n) the evening before", why: s.kind == .pots ? "Then group the pots in shade. They dry out slower together." : s.indoors ? "Move them out of strong sun." : "A deep soak lasts longer than a splash.", plantID: live.first?.plantID))
+            before.append(.init(id: "water-\(s.id)", title: s.indoors ? "Water your houseplants the evening before" : "Water the \(n) the evening before", why: s.kind == .pots ? "Then group the pots in shade. They dry out slower together." : s.indoors ? "Move them out of strong sun." : "A deep soak lasts longer than a splash.", plantID: live.first?.plantID))
             if gap < days { for x in stride(from: gap, to: days, by: gap) { visits[t.leave + x, default: []].append(s.kind == .pots ? "Water the \(n) until it runs out the bottom" : s.indoors ? "Check the \(n), water if the top inch is dry" : "Water the \(n) with about \(Say.gallons(Water.gallons(0.7, s.squareFeet))) unless it rained") } }
         }
         if let s = g.here.first(where: { $0.kind == .bed || $0.kind == .ground }), !g.inSpace(s.id).filter(\.active).isEmpty, high >= 75 { before.append(.init(id: "mulch", title: "Cover bare soil with straw or leaves", why: "It keeps the soil damp for days longer.", plantID: nil)) }

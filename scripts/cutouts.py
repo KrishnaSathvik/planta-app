@@ -9,11 +9,11 @@ src, out = sys.argv[1], sys.argv[2]
 # name: (photo, centre x, centre y, radius as part of the shorter side, how much soil to drop: 0 none .. 1 strict)
 P = {
  'tomato': ('tomato-seedling', .5,.5,.47,.35), 'cherry-tomato': ('tomato-seedling', .62,.45,.44,.35), 'bell-pepper': ('top-bell-pepper', .56,.17,.30,.9), 'hot-pepper': ('hot-pepper', .45,.55,.45,.2),
- 'cucumber': ('top-cucumber', .5,.62,.52,.25), 'zucchini': ('zucchini', .55,.55,.47,.3), 'bush-beans': ('bush-beans-young', .52,.60,.47,.12), 'peas': ('peas', .62,.3,.42,.3),
+ 'cucumber': ('cucumber', .80,.74,.44,.05), 'zucchini': ('zucchini', .55,.55,.47,.3), 'bush-beans': ('bush-beans-young', .52,.60,.47,.12), 'peas': ('peas', .62,.3,.42,.3),
  'leaf-lettuce': ('leaf-lettuce', .52,.52,.5,.8), 'spinach': ('spinach', .5,.5,.40,.1), 'kale': ('kale', .5,.48,.46,.2), 'broccoli': ('top-broccoli', .5,.5,.42,.95), 'cabbage': ('cabbage', .68,.72,.33,.9),
  'carrot': ('carrot', .5,.62,.36,.2), 'radish': ('radish', .5,.5,.46,0), 'basil': ('basil', .5,.45,.46,.4), 'strawberry': ('strawberry-young', .5,.5,.48,.4), 'marigold': ('marigold', .5,.5,.45,.4),
  'cilantro': ('cilantro', .5,.5,.48,.2), 'parsley': ('parsley', .55,.3,.4,.6), 'mint': ('mint', .5,.25,.4,.4), 'chives': ('chives', .5,.5,.46,.05), 'zinnia': ('zinnia', .5,.5,.47,.2), 'eggplant': ('eggplant', .5,.5,.46,.05),
- 'sweet-potato': ('sweet-potato', .42,.62,.38,.05), 'pumpkin': ('pumpkin', .55,.52,.48,.12), 'watermelon': ('watermelon', .45,.5,.46,.05), 'nasturtium': ('nasturtium', .45,.45,.48,.1), 'beet': ('beet', .5,.45,.44,0), 'onion': ('onion', .52,.55,.45,0), 'garlic': ('garlic', .35,.6,.4,0), 'corn': ('corn', .4,.5,.46,0), 'okra': ('okra', .55,.5,.4,0), 'potato': ('potato', .4,.55,.42,0), 'sunflower': ('sunflower', .55,.42,.4,.3), 'blueberry': ('blueberry', .5,.5,.45,.12), 'raspberry': ('raspberry', .5,.5,.46,.1),
+ 'sweet-potato': ('sweet-potato', .42,.62,.38,.05), 'pumpkin': ('pumpkin', .55,.52,.48,.12), 'watermelon': ('watermelon', .45,.5,.46,.05), 'nasturtium': ('nasturtium', .45,.45,.48,.1), 'beet': ('beet', .5,.45,.44,0), 'onion': ('onion', .52,.55,.45,0), 'garlic': ('garlic', .52,.80,.30,0), 'corn': ('corn', .4,.5,.46,0), 'okra': ('okra', .55,.52,.33,0), 'potato': ('potato', .4,.55,.42,0), 'sunflower': ('sunflower', .54,.38,.44,.05), 'blueberry': ('blueberry', .5,.5,.45,.12), 'raspberry': ('raspberry', .5,.5,.46,.1),
  'rosemary': ('rosemary', .6,.45,.42,.15), 'thyme': ('thyme', .55,.4,.36,.3), 'dill': ('dill', .5,.5,.46,.05), 'lavender': ('lavender', .5,.5,.46,.1), 'coneflower': ('coneflower', .5,.5,.46,.1), 'curry-leaf': ('curry-leaf', .5,.45,.46,.2),
  'seedling': ('top-seedling', .5,.5,.5,.9),
 }
@@ -45,7 +45,7 @@ def cut(name, spec, size=420):
     else: al = Image.fromarray((M*255).astype('uint8')).filter(ImageFilter.GaussianBlur(1.1)).point(lambda p: max(0, min(255, int((p-90)*1.9))))
     o = pad.convert('RGBA'); o.putalpha(al); bb = al.getbbox(); 
     if not bb: print('empty', name); return
-    w = max(bb[2]-bb[0], bb[3]-bb[1]); sq = Image.new('RGBA', (w, w)); sq.paste(o.crop(bb), ((w-(bb[2]-bb[0]))//2, (w-(bb[3]-bb[1]))//2)); sq.resize((size, size), Image.LANCZOS).save(f'{out}/top-{name}.png')
+    w = max(bb[2]-bb[0], bb[3]-bb[1]); sq = Image.new('RGBA', (w, w)); sq.paste(o.crop(bb), ((w-(bb[2]-bb[0]))//2, (w-(bb[3]-bb[1]))//2)); sq.resize((size, size), Image.LANCZOS).save(f'{out}/top-{name}.webp', quality=88, method=6)
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     with ProcessPoolExecutor() as e: list(e.map(cut, P, P.values()))

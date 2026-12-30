@@ -76,6 +76,13 @@ public extension Plant {
         guard let last = c.lastFrost(y), let first = c.firstFrost(y), let f = frost else { return [] }
         var out: [PlantingWindow] = []
         let basis = PlantingWindow.Basis.frost(c.station.name), cool = coolSeason
+        // The usual last frost still leaves a freeze after it every other year. Plants that frost kills wait for the date nine years in ten are clear of.
+        let safe = max(last, c.station.lastFrost?.late?.on(y) ?? last + 14)
+        let thaw = c.warms(to: 40, y) // soil below about 40 degrees is too cold for anything
+        func shift(_ day: Day, _ first: Int) -> Int {
+            let a = day + first
+            switch f.type { case .tender: return max(0, safe + 3 - a); case .veryTender: return max(0, safe + 10 - a); default: return perennial ? 0 : max(0, (thaw ?? a) - a) }
+        }
         // Cool crops need to finish before summer heat. Warm crops need to finish before frost.
         func close(_ way: Way, _ to: Day) -> (Day, Day?) {
             let need = daysToPick(way)
@@ -89,9 +96,9 @@ public extension Plant {
         func add(_ way: Way, _ a: Day, _ b: Day, season: Season = .spring) { let (to, more) = close(way, b); if to >= a { out.append(.init(way: way, from: a, to: to, stretch: more, season: season, basis: basis)) } }
         for w in ways {
             switch w {
-            case .plant: if let o = f.out { add(.plant, last + o[0], last + o[1]) }
-            case .seedOutdoors: if let s = f.sow { add(.seedOutdoors, last + s[0], last + s[1]) }
-            case .seedIndoors: if let o = f.out, let i = f.indoorsWeeks { add(.seedIndoors, last + o[0] - i[1] * 7, last + o[1] - i[0] * 7) }
+            case .plant: if let o = f.out { let k = shift(last, o[0]); add(.plant, last + o[0] + k, last + o[1] + k) } else if let z = zones, z[0] >= 9, pot?.ok == true, let a = c.nights(above: 50, y) { out.append(.init(way: .plant, from: a, to: first - 75, stretch: nil, season: .spring, basis: basis)) }
+            case .seedOutdoors: if let s = f.sow { let k = shift(last, s[0]); add(.seedOutdoors, last + s[0] + k, last + s[1] + k) }
+            case .seedIndoors: if let o = f.out, let i = f.indoorsWeeks { let k = shift(last, o[0]); add(.seedIndoors, last + o[0] + k - i[1] * 7, last + o[1] + k - i[0] * 7) }
             }
         }
         if let a = autumnPlanted { let p = a.daysBeforeFirstFrost.map { first - $0 }; out.append(.init(way: .plant, from: p.min()!, to: p.max()!, stretch: nil, season: .fall, basis: basis)) }
@@ -160,7 +167,7 @@ public enum Picks {
             let fits = spaces.filter { p.fit($0).works }; if !spaces.isEmpty && fits.isEmpty { return nil }
             if avoidHarmful, p.pets?.harmful == true { return nil }
             var s = 0.0
-            if case .now(_, let left) = t { s += left <= 10 ? 3 : left <= 21 ? 2 : 1 }
+            if case .now(_, let left) = t { s += left <= 10 ? 5 : left <= 21 ? 4 : 3 }
             s += likes.contains(p.id) ? 4 : 0; s += Double(3 - p.difficulty); s += p.kind == .vegetable ? 1 : p.kind == .herb ? 0.5 : 0; s += w.way == .seedIndoors ? -1 : 0
             return Pick(plant: p, timing: t, harvest: p.harvest(start: d, way: w.way, climate: c), spaces: fits.map(\.id), score: s)
         }.sorted { ($1.score, $0.plant.name) < ($0.score, $1.plant.name) }

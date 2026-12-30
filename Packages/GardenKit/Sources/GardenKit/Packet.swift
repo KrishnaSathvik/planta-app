@@ -24,13 +24,17 @@ public enum PacketReader {
         var f = PacketFacts(); let all = lines.joined(separator: "\n"), num = #"(\d+(?:\s*\d/\d)?|\d?\s?[½¼¾⅛]|\d/\d)"#, inch = #"\s*(?:"|”|''|in\b|in\.|inch(?:es)?)"#
         f.company = companies.first { all.range(of: $0, options: .caseInsensitive) != nil }
         // Longest plant name wins, so "Cherry tomato" beats "Tomato".
-        let flat = " \(Library.plain(all)) "
+        let turned = lines.compactMap { l -> String? in let p = l.split(separator: ","); return p.count == 2 && l.count < 40 ? "\(p[1]) \(p[0])" : nil } // "Tomato, Cherry"
+        let flat = " \(Library.plain((turned + lines).joined(separator: "\n"))) "
         let names: [(String, Plant)] = lib.plants.flatMap { p in ([p.name, p.many, p.one] + p.otherNames).map { (Library.plain($0), p) } } + [("green bean", lib["bush-beans"]!), ("snap bean", lib["bush-beans"]!), ("lettuce", lib["leaf-lettuce"]!), ("sweet pepper", lib["bell-pepper"]!), ("pepper", lib["bell-pepper"]!), ("jalapeno", lib["hot-pepper"]!), ("summer squash", lib["zucchini"]!), ("bean", lib["bush-beans"]!)]
         let hits = names.filter { !$0.0.isEmpty && (flat.contains(" \($0.0) ") || flat.contains(" \($0.0)s ") || flat.contains(" \($0.0)es ")) }
         // The crop is usually in the first lines, companions and tips come later.
-        func place(_ n: String) -> Int { lines.firstIndex { " \(Library.plain($0)) ".contains(" \(n)") } ?? 99 }
+        func place(_ n: String) -> Int { lines.firstIndex { " \(Library.plain($0)) ".contains(" \(n)") } ?? (turned.contains { " \(Library.plain($0)) ".contains(" \(n)") } ? 0 : 99) }
         let hit = hits.min { (min(place($0.0), 6), -$0.0.count) < (min(place($1.0), 6), -$1.0.count) }; f.plantID = hit?.1.id
-        if let m = first(all, #"(\d{2,3})\s*(?:-|–|to)\s*(\d{2,3})\s*days?(?:\s*(?:to|until|from)\s*\w+)?"#), let a = Int(m[1]), let b = Int(m[2]), b >= 20 { f.days = a; f.daysHigh = b }
+        for l in lines where l.range(of: "germin|sprout|emerg", options: [.regularExpression, .caseInsensitive]) == nil {
+            if let m = first(l, #"(\d{2,3})\s*(?:-|–|to)\s*(\d{2,3})\s*days?"#), let a = Int(m[1]), let b = Int(m[2]), a >= 18 { f.days = a; f.daysHigh = b; break }
+            if let m = first(l, #"\b(\d{2,3})\s*days?\b"#), let a = Int(m[1]), a >= 18, a < 300 { f.days = a; break }
+        }
         for p in [#"(?:harvest|matur\w+|days to maturity|days to harvest)[^\d\n]{0,24}(\d{2,3})(?:\s*(?:-|–|to)\s*(\d{2,3}))?"#, #"(\d{2,3})(?:\s*(?:-|–|to)\s*(\d{2,3}))?\s*days?\s*(?:to|until)\s*(?:harvest|maturity)"#] { if let m = first(all, p), let a = Int(m[1]), a >= 18, a < 300 { f.days = a; f.daysHigh = m.count > 2 ? Int(m[2]) : nil; break } }
         for p in [#"(?:sprout\w*|germinat\w+|emerg\w+)[^\d\n]{0,24}(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})"#, #"(\d{1,2})\s*(?:-|–|to)\s*(\d{1,2})\s*days?\s*(?:to|until)?\s*(?:sprout|germinat|emerg)"#] { if let m = first(all, p), let a = Int(m[1]), let b = Int(m[2]), a <= b, b < 60 { f.sprout = [a, b]; break } }
         for p in [#"(?:depth|deep|sow|plant)[^\d\n½¼¾⅛]{0,26}"# + num + inch, num + inch + #"\s*deep"#] { if let m = first(all, p), let v = fraction(m[1]), v > 0, v <= 8 { f.depth = v; break } }

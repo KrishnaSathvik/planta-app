@@ -56,7 +56,8 @@ public enum Diagnosis {
                 let all = q.place.contains("wholePlant") || q.place.contains("allLeaves")
                 if !places.isDisjoint(with: q.place) { s += 1.3 } else { s += all ? 0.1 : -1.2 }
             }
-            let fav = conditions.intersection(q.favors); s += min(1.2, Double(fav.count) * 0.6)
+            let fav = conditions.intersection(q.favors), damp = fav.contains("wet") && fav.contains("humid")
+            s += min(1.2, Double(fav.count - (damp ? 1 : 0)) * 0.6) + 0.3 - Double(q.signs.count) * 0.03 // fewer signs means a closer match
             if !q.plants.contains("any"), !q.plants.contains("indoor") { s += 0.5 } // known on this very plant
             var why = [String](); why += fav.sorted().compactMap { because[$0] }
             return Guess(problem: q, score: s, sure: .could, reasons: Array(why.prefix(2)))
@@ -64,7 +65,7 @@ public enum Diagnosis {
         guard let top = all.first else { return [] }
         let gap = top.score - (all.dropFirst().first?.score ?? 0)
         func sure(_ i: Int, _ s: Double) -> Guess.Sure {
-            if i == 0 { return s > 4.6 && gap > 0.6 ? .veryLikely : s > 3 ? .likely : .could }
+            if i == 0 { return s > 4.6 && gap > 1.1 && all[0].problem.kind != "disease" ? .veryLikely : s > 3 ? .likely : .could }
             return s > top.score - 0.35 && s > 3 ? .likely : .could
         }
         return all.prefix(6).enumerated().map { i, g in var g = g; g.sure = sure(i, g.score); return g }

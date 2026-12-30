@@ -54,12 +54,12 @@ public enum Jobs {
             let due = g.inSpace(s.id).filter { p in guard p.active, let q = p.plant else { return false }; let gap = Water.gapInside(q, on: d)?.first ?? 9; return d - (g.lastWatered(s.id, p.id) ?? p.started ?? d) >= gap }
             guard !due.isEmpty else { return nil }
             let names = due.compactMap { $0.plant?.name.lowercased() }, inch = due.compactMap { $0.plant?.indoorWater?.whenDryInches }.min() ?? 1
-            return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Check the \(Say.list(Array(names.prefix(3))))", why: "Water only if the top \(Say.inches(max(1, inch))) of soil is dry.", due: d, weight: 30, plantings: due.map(\.id), spaceID: s.id, plantID: due.first?.plantID)
+            return Job(id: "water-\(s.id)-\(d)", kind: .water, title: names.count > 2 ? "Check your houseplants" : "Check the \(Say.list(names))", why: "Water only if the top \(Say.inches(max(1, inch))) of soil \(inch > 1 ? "are" : "is") dry.", due: d, weight: 30, plantings: due.map(\.id), spaceID: s.id, plantID: due.first?.plantID)
         }
         guard let k = Water.check(s, g, w, on: d) else { return nil }
         let name = s.name.lowercased()
         switch k.call {
-        case .water(_, let gal): return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Water the \(name)", why: "\(k.last.map { "Last watered \(Say.ago($0, from: d)). " } ?? "")It's had \(Say.number(k.had)) of the \(Say.number(k.need)) inches it needs. Give it about \(Say.gallons(gal)).", due: d, weight: 80, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
+        case .water(_, let gal): return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Water the \(name)", why: "\(k.last.map { "Last watered \(Say.ago($0, from: d)). " } ?? "")It's had \(Say.number(k.had)) of the \(Say.number(k.need)) \(k.need <= 1.04 ? "inch" : "inches") it needs. Give it about \(Say.gallons(gal)).", due: d, weight: 80, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
         case .feel: return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Check the \(name)", why: "Pots dry out fast in this weather. If the top inch is dry, water until it runs out the bottom.", due: d, weight: 65, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
         default: return nil
         }
@@ -92,7 +92,7 @@ public enum Jobs {
             }
         }
         if grow.stage != .ready || q.fruits, grow.stage != .finished {
-            for care in q.care { guard let from = care.fromDay, !p.inTray else { continue }
+            for care in q.care where !Plant.covered.contains(care.id) { guard let from = care.fromDay, !p.inTray else { continue }
                 let first = p.outside + from; guard d >= first, care.until.map({ d <= p.outside + $0 }) ?? true else { continue }
                 let done = g.entries.filter { $0.plantingID == p.id && $0.task == care.id }.map(\.day).max()
                 let due: Day; if let done { guard let e = care.every else { continue }; due = done + e } else { due = first; if care.every == nil, d - first > 21 { continue } }
