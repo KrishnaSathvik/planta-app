@@ -111,13 +111,21 @@ enum Tall {
         try? Data().write(to: out.appending(path: "done"))
     }
     static func draw(_ name: String, _ v: AnyView, _ extra: CGFloat, _ scene: UIWindowScene, _ out: URL, _ dark: Bool, _ big: Bool) async {
-        let root = AnyView(v.environment(\.wholePage, true).dynamicTypeSize(big ? .accessibility2 : .large).tint(Ink.greenText).transaction { $0.disablesAnimations = true })
+        let root = AnyView(v.environment(\.wholePage, !Launch.has("-phone")).dynamicTypeSize(big ? .accessibility2 : .large).tint(Ink.greenText).transaction { $0.disablesAnimations = true })
         let w = UIWindow(windowScene: scene), h = UIHostingController(rootView: root)
         // The simulator can't draw a picture taller than 2,730 points, so long pages are drawn in parts and joined.
         let most: CGFloat = 2600, bars: CGFloat = 160, foot: CGFloat = 230, page = WholePage.shared
         page.heights = [:]; page.shift = 0; page.foot = 0
         w.overrideUserInterfaceStyle = dark ? .dark : .light; w.frame = .init(x: 0, y: 0, width: 402, height: most); h.view.frame = w.bounds
         h.additionalSafeAreaInsets = .init(top: max(0, 62 - w.safeAreaInsets.top), left: 0, bottom: 0, right: 0)
+        if Launch.has("-phone") {
+            // Just what fits on the phone, as someone first sees it.
+            w.frame.size.height = 874; h.view.frame = w.bounds; w.rootViewController = h; w.makeKeyAndVisible(); try? await Task.sleep(for: .milliseconds(1100))
+            let f = UIGraphicsImageRendererFormat(); f.scale = 3
+            let img = UIGraphicsImageRenderer(bounds: w.bounds, format: f).image { _ in w.drawHierarchy(in: w.bounds, afterScreenUpdates: true) }
+            try? img.jpegData(compressionQuality: 0.88)?.write(to: out.appending(path: "\(name)-phone\(big ? "-large-text" : "")-\(dark ? "dark" : "light").jpg"), options: .atomic)
+            w.isHidden = true; w.rootViewController = nil; return
+        }
         w.rootViewController = h; w.makeKeyAndVisible(); try? await Task.sleep(for: .milliseconds(450))
         let tall = max(874, page.height + extra + page.foot + (big ? 60 : 0)), view = min(most, tall)
         w.frame.size.height = view; try? await Task.sleep(for: .milliseconds(850))

@@ -26,11 +26,13 @@ tall() { # name, then launch arguments
   local e=$(( $(date +%s) + 900 )); while [ ! -f "$c/Documents/tall/done" ] && [ $(date +%s) -lt $e ]; do sleep 3; [ $(ls "$c"/Documents/tall/*.jpg 2>/dev/null | wc -l) -gt $(( $(ls ../sent-$n 2>/dev/null | wc -l) + 14 )) ] && part $n; xcrun simctl spawn "$U" launchctl list 2>/dev/null | grep -q $B || { echo "app stopped during $n"; break; }; done
   part $n; echo "$n: $(ls "$c"/Documents/tall/*.jpg 2>/dev/null | wc -l) pictures"
 }
-if [[ $ROUND == *tall* ]]; then
+if [[ $ROUND == *tall* || $ROUND == *phone* ]]; then
   U=$(xcrun simctl list devices available -j | jq -r --arg n "$N" '[.devices[][]|select(.name==$n)]|last.udid'); xcrun simctl boot "$U" 2>/dev/null; lim 420 xcrun simctl bootstatus "$U" -b >/dev/null; say "phone started"
   xcrun simctl install "$U" $P/Garden.app && for w in $ROUND; do case $w in
     tall-light*) tall light $(echo "$w" | grep -q : && echo -only "${w#*:}");;
     tall-dark*) tall dark -dark $(echo "$w" | grep -q : && echo -only "${w#*:}");;
+    phone-light*) tall phonelight -phone $(echo "$w" | grep -q : && echo -only "${w#*:}");;
+    phone-dark*) tall phonedark -phone -dark $(echo "$w" | grep -q : && echo -only "${w#*:}");;
     tall-big*) tall big -big $(echo "$w" | grep -q : && echo -only "${w#*:}");; esac; done
   find ~/Library/Logs/DiagnosticReports -name 'Garden*' -newer ../log.txt 2>/dev/null | head -1 | xargs -I{} sh -c 'cut -c1-3500 "{}"'
 fi
