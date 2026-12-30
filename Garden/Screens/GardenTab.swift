@@ -197,7 +197,7 @@ struct SpaceView: View {
         let space: Space
         var body: some View {
             let live = m.garden.inSpace(space.id)
-            Headline(live.isEmpty ? "Nothing here yet" : Say.capital("\(Say.words(live.count)) houseplant\(live.count == 1 ? "" : "s")"), "Water by touch, not by date. These are the days to check.")
+            Headline(live.isEmpty ? "Nothing here yet" : Say.capital("\(Say.words(live.count)) plant\(live.count == 1 ? "" : "s") in here"), "Water by touch, not by date. These are the days to check.")
             if !live.isEmpty { Checks(plants: live) }
             List_(plants: live)
             Button("I watered these") { m.panel = .water(space.id) }.buttonStyle(SoftButton())
@@ -208,7 +208,7 @@ struct SpaceView: View {
         @Environment(AppModel.self) private var m
         let plants: [Planting]
         var body: some View {
-            Part("The next four weeks") {
+            Part("When to check the soil, over the next four weeks") {
                 VStack(alignment: .leading, spacing: 14) {
                     ForEach(plants) { p in
                         if let q = p.plant {

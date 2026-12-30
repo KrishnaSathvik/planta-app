@@ -63,7 +63,8 @@ struct ExploreTab: View {
         private func why(_ p: Pick) -> String {
             let eat = p.harvest.map { p.plant.kind == .flower ? "" : " You’d pick from \(Say.about($0.from))." } ?? ""
             let end: Day? = switch p.timing { case .now(let w, _): w.allYear ? nil : w.to; case .late(_, let u): u; default: nil }
-            let shop = p.timing.window?.way == .plant && p.plant.plantWord == "small plant" && p.plant.ways.contains(where: { $0 != .plant }) ? "Buy small plants, it’s too late for seeds. " : ""
+            let seeds = p.plant.ways.filter { $0 != .plant }, late = !seeds.isEmpty && m.climate.map { !p.plant.timing($0, on: m.today, ways: seeds).isNow } ?? false
+            let shop = p.timing.window?.way == .plant && p.plant.plantWord == "small plant" && late ? "Buy small plants, it’s too late for seeds. " : ""
             return "\(shop)\(p.timing.window?.allYear == true ? "Any time of year works here." : "")\(end.map { "You have until \(Say.short($0))." } ?? "")\(eat)"
         }
         private func now(_ p: Pick) -> String {

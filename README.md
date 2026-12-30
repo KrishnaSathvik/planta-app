@@ -18,6 +18,6 @@ No account and no server. Everything someone enters stays on their phone. The ap
 Open `Garden.xcodeproj` in Xcode 26 or later and run the `Garden` scheme. The project file is written by `scripts/project.py`; run it again only if you add a target or a setting. Logic tests: `swift test` in `Packages/GardenKit`.
 
 ## Where the facts come from
-Every plant and problem keeps its own sources in the data files, mostly state university extension services, and the app shows them. Frost dates are NOAA's 1991 to 2020 averages. In places that hardly freeze, the app uses the state's own planting calendar instead. Places with no checked dates are told so.
+Every plant and problem keeps its own sources in the data files, mostly state university extension services, and the app shows them. Frost dates are NOAA's 1991 to 2020 averages. In places that hardly freeze, the app uses dates published for that area instead: Florida, coastal and southern California, the low desert, south Texas, the Gulf coast and Hawaii. Places and plants with no published dates are told so.
 
 See [CREDITS.md](CREDITS.md) for photos, lettering and data.
