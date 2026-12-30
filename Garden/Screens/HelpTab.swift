@@ -38,7 +38,7 @@ struct HelpTab: View {
                 TextField("Ask about your garden", text: $text, axis: .vertical).font(.read(17)).lineLimit(1...4).focused($typing).submitLabel(.send).onSubmit { send(text) }.padding(.horizontal, 18).padding(.vertical, 13).background(Ink.soft, in: .rect(cornerRadius: 24, style: .continuous)).accessibilityIdentifier("askField")
                     .onChange(of: text) { _, t in if t.hasSuffix("\n") { send(t) } }
                 if !text.isEmpty { Button { send(text) } label: { Image(systemName: "arrow.up").font(.system(size: 18, weight: .bold)).foregroundStyle(Ink.onGreen).frame(width: 46, height: 46).background(Ink.greenFill, in: .circle) }.accessibilityLabel("Send").accessibilityIdentifier("send") }
-            }.padding(.horizontal, 16).padding(.vertical, 10).background(Ink.page)
+            }.padding(.horizontal, 20).padding(.vertical, 10).background(Ink.page)
         }
     }
     private func tile(_ t: String, _ s: String, _ p: String, _ id: String, _ f: @escaping () -> Void) -> some View {
@@ -111,7 +111,7 @@ struct SaidView: View {
 
 struct WrongDraft { var planting: UUID?, plant: String?, photo: String?, signs: Set<String> = [], places: Set<String> = [], step = 0 }
 /// Lets a picture or a test start part way through a flow.
-enum Drafts { static var wrong: WrongDraft?, facts: PacketFacts?, plan: [String]?, planStep = 0, start = 0, place: Place? }
+enum Drafts { static var wrong: WrongDraft?, facts: PacketFacts?, plan: [String]?, planStep = 0, start = 0, place: Place?, shift = 0.0 }
 
 struct WhatsWrongFlow: View {
     @Environment(AppModel.self) private var m

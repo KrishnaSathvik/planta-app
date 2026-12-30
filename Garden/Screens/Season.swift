@@ -247,7 +247,7 @@ struct MissedView: View {
 struct WhatIfView: View {
     @Environment(AppModel.self) private var m
     let id: UUID
-    @State private var shift = 0.0
+    @State private var shift = Drafts.shift
     @State private var early = false
     @State private var count: Double?
     var body: some View {
