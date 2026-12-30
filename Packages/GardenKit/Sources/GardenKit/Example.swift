@@ -63,13 +63,25 @@ public enum Example {
         note(.note, D(7, 4), nil, bed, nil, nil, "Neighbor's cat sleeps under the peppers. Moving on.")
         for (m, k, l) in [(7, 20, 2.0), (8, 3, 4.5), (8, 20, 5.2), (9, 8, 3.8), (9, 30, 2.1)] { es.append(Entry(id: id(1000 + es.count), day: D(m, k, -1), kind: .picked, plantingID: id(27), spaceID: bed, plantID: "tomato", amount: l)) }
         for (m, k, l) in [(7, 1, 1.2), (7, 10, 1.6), (7, 21, 0.9)] { es.append(Entry(id: id(1000 + es.count), day: D(m, k, -1), kind: .picked, plantingID: id(28), spaceID: bed, plantID: "bush-beans", amount: l)) }
+        // Later in the year the example has moved on too.
+        if d > D(8, 5) {
+            for i in stride(from: 0, to: min(d, D(10, 20)) - D(7, 29), by: 5) { note(.watered, D(7, 29) + i, nil, bed, 0.6) }
+            for i in stride(from: 0, to: min(d, D(10, 26)) - D(7, 29), by: 2) { note(.watered, D(7, 29) + i, nil, pots) }
+            for i in stride(from: 0, to: d - D(8, 1), by: 12) { note(.watered, D(8, 1) + i, nil, sill) }
+            for (p, m, k, l) in [(tomato, 8, 2, 2.4), (tomato, 8, 10, 3.6), (tomato, 8, 22, 4.1), (tomato, 9, 6, 3.0), (tomato, 9, 24, 1.9), (tomato, 10, 11, 1.2), (cherry, 8, 6, 1.5), (cherry, 8, 20, 1.8), (cherry, 9, 12, 1.1), (cherry, 10, 12, 0.5), (cucumber, 8, 3, 2.0), (cucumber, 8, 14, 1.2), (pepper, 8, 15, 1.4), (pepper, 9, 8, 1.9), (pepper, 10, 12, 1.6)] { note(.picked, D(m, k), p, nil, l) }
+            for i in g.plantings.indices { switch g.plantings[i].id {
+                case carrot: g.plantings[i].started = D(7, 28); g.plantings[i].sprouted = D(8, 10); if d > D(11, 5) { g.plantings[i].ended = D(11, 5); g.plantings[i].ending = .harvested }
+                case cucumber: if d > D(8, 28) { g.plantings[i].ended = D(8, 28); g.plantings[i].ending = .harvested }
+                case tomato, pepper, cherry, basil, marigold: if d > D(10, 28) { g.plantings[i].ended = D(10, 28); g.plantings[i].ending = .harvested }
+                default: break } }
+            g.plantings.removeAll { $0.id == broccoli }
+        }
         g.entries = es
-        var t = Trouble(plantingID: tomato, problemID: "septoria", signs: ["spots", "yellow"], started: D(7, 21), photo: "asset:problem-septoria", next: D(7, 28)); t.id = trouble; t.done = [0, 1]; g.troubles = d >= D(7, 21) ? [t] : []
+        var t = Trouble(plantingID: tomato, problemID: "septoria", signs: ["spots", "yellow"], started: D(7, 21), photo: "asset:problem-septoria", next: D(7, 28)); t.id = trouble; t.done = [0, 1]; g.troubles = d >= D(7, 21) && d < D(9, 1) ? [t] : []
         func seed(_ p: String, _ v: String, _ co: String, _ yr: Int, _ amt: String, _ sown: Int? = nil, _ came: Int? = nil) { var k = SeedPacket(plantID: p, name: Library.shared[p]!.name, variety: v, company: co, year: yr); k.id = id(200 + g.seeds.count); k.amount = amt; k.sown = sown; k.came = came; g.seeds.append(k) }
         seed("carrot", "Danvers", "Seed Savers Exchange", y, "Full"); seed("leaf-lettuce", "Black Seeded Simpson", "Botanical Interests", y, "Half", 24, 21); seed("spinach", "Bloomsdale", "Ferry-Morse", y - 1, "Half"); seed("radish", "Cherry Belle", "Burpee", y, "Half", 30, 27); seed("cucumber", "Marketmore", "High Mowing", y - 2, "A few", 6, 5); seed("onion", "Walla Walla", "Territorial Seed", y - 2, "Half"); seed("sunflower", "Autumn Beauty", "Botanical Interests", y - 1, "Full")
         for (m, k, w, gr, a) in [(2, 20, "Seeds", "Seeds", 14.6), (3, 6, "Compost, 6 bags", "Soil", 33.0), (4, 10, "Strawberry plants", "Plants", 12.0), (5, 11, "Tomato, pepper and herb plants", "Plants", 31.5), (5, 13, "Stakes and twine", "Tools", 11.2), (6, 3, "Straw", "Soil", 8.0)] as [(Int, Int, String, String, Double)] where D(m, k) <= d { g.expenses.append(Expense(day: D(m, k), what: w, group: gr, dollars: a)) }
-        g.trips = [Trip(leave: D(8, 7), back: D(8, 14), helper: "Maya")]
-        g.trips[0].id = id(50)
+        var trip = Trip(leave: D(8, 7), back: D(8, 14), helper: "Maya"); trip.id = id(50); g.trips = d <= trip.back ? [trip] : []
         return g
     }
     /// Made-up weather that goes with the example. Rain comes tonight.

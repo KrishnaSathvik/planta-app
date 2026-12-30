@@ -79,7 +79,7 @@ public enum Ask {
         case .water:
             if let p, p.indoor { let gap = Water.gapInside(p, on: d); return Answer("Water it when the top \(Say.inches(p.indoorWater?.whenDryInches ?? 1)) of soil \((p.indoorWater?.whenDryInches ?? 1) > 1 ? "are" : "is") dry\(gap.map { $0[0] == $0[1] ? ", about every \($0[0]) days this time of year" : ", about every \($0[0]) to \($0[1]) days this time of year" } ?? "").", more: p.indoorWater?.note, show: .plant(p.id), sources: p.sources) }
             let s = mine.first.flatMap { g.space($0.spaceID) } ?? g.here.first { !$0.indoors && !g.inSpace($0.id).filter(\.active).isEmpty }
-            if let s, let k = Water.check(s, g, w, on: d) { return Answer(sentence(k, d), more: "Based on \(w == nil ? "what you've logged" : "rain and what you've logged") for the \(s.name.lowercased()).", show: .water(s.id), sources: p?.sources.filter { $0.why?.contains("water") ?? false } ?? []) }
+            if let s, let k = Water.check(s, g, w, on: d) { return Answer(sentence(k, d, rainAt: w?.rainStarts), more: "Based on \(w == nil ? "what you've logged" : "rain and what you've logged") for the \(s.name.lowercased()).", show: .water(s.id), sources: p?.sources.filter { $0.why?.contains("water") ?? false } ?? []) }
             if let p, let lo = p.water?.inchesLow { let hi = p.water?.inchesHigh ?? lo; return Answer("\(Say.capital(p.many)) want about \(lo == hi ? Say.inches(lo) : "\(Say.number(lo)) to \(Say.inches(hi))") of water a week, rain included.", more: p.water?.note, show: .plant(p.id), sources: p.sources) }
             if let p, let n = p.water?.note { return Answer(n, show: .plant(p.id), sources: p.sources) }
         case .soil:
@@ -87,7 +87,11 @@ public enum Ask {
             if n.count >= 2 { let deep = n.count > 2 ? (n[2] < 4 ? n[2] * 12 : n[2]) : 12, v = n[0] * n[1] * deep / 12; return Answer("About \(Say.number(v.rounded(.up))) cubic feet for a \(Say.number(n[0])) by \(Say.number(n[1])) foot bed, \(Say.number(deep)) inches deep.", more: "That's \(Int((v / 1.5).rounded(.up))) bags of 1.5 cubic feet, or \(Say.number(v / 27)) cubic yard\(abs(v / 27 - 1) < 0.05 ? "" : "s").") }
             if let s = g.here.first(where: { $0.soil > 0 }) { return Answer("Your \(s.name.lowercased()) holds about \(Say.number(s.soil.rounded(.up))) cubic feet.", more: "That's \(Int((s.soil / 1.5).rounded(.up))) bags of 1.5 cubic feet.") }
             return Answer("Tell me the size, like \"soil for a 4 by 8 bed 12 inches deep\".", known: false)
-        case .wrong: return Answer(p == nil ? "Let's find out together. Show me what you see." : "Let's look at your \(p!.many) together. Tell me what you see and I'll compare it with known problems.", act: .whatsWrong(p?.id), actName: "Find what's wrong")
+        case .wrong:
+            // Some troubles have a name everyone uses.
+            let t = Library.plain(q), known = [("split", "fruit-splitting"), ("crack", "fruit-splitting"), ("black bottom", "blossom-end-rot"), ("rotten bottom", "blossom-end-rot"), ("white powder", "powdery-mildew")]
+            if let k = known.first(where: { t.contains($0.0) }), let x = lib.problem(k.1), p.map({ x.affects($0) }) ?? true { return Answer(x.looks.split(separator: ".").first.map { "\($0)." } ?? x.name, more: x.doNow.prefix(2).joined(separator: " "), show: .problem(x.id), sources: Array(x.sources.prefix(2))) }
+            return Answer(p == nil ? "Let's find out together. Show me what you see." : "Let's look at your \(p!.many) together. Tell me what you see and I'll compare it with known problems.", act: .whatsWrong(p?.id), actName: "Find what's wrong")
         case .after:
             guard let p, let s = mine.first.flatMap({ g.space($0.spaceID) }) ?? g.here.first(where: { !$0.indoors }) else { break }
             let when = max(d, mine.first?.expected(c)?.to ?? d), a = Picks.now(c, on: when, spaces: [s]).filter { $0.plant.id != p.id && $0.plant.kind == .vegetable && $0.timing.window?.way != .seedIndoors }.prefix(3)
@@ -126,8 +130,8 @@ public enum Ask {
     }
     static func noaa(_ c: Climate) -> [Source] { [Source(title: "NOAA 30 year averages, \(c.station.name)", url: "https://www.ncei.noaa.gov/products/land-based-station/us-climate-normals", why: "frost dates")] }
     public static func way(_ w: Way, _ p: Plant) -> String { switch w { case .plant: "Plant \(p.plantWord.map { $0.hasSuffix("s") ? $0 : $0 + "s" } ?? "them")"; case .seedOutdoors: "Sow seeds outside"; case .seedIndoors: "Start seeds inside" } }
-    public static func sentence(_ k: WaterCheck, _ d: Day) -> String {
-        switch k.call { case .water(_, let g): "Yes, give it about \(Say.gallons(g))."; case .skip(let u): "No, it has enough. Look again \(Say.near(u, from: d))."; case .rainComing(let r, _): "No, rain is coming \(r == d ? "today" : Say.near(r, from: d))."; case .feel: "Push a finger in. Water if the top inch is dry."; case .unknown: "I can't see the weather right now. Feel the soil two inches down and water if it's dry." }
+    public static func sentence(_ k: WaterCheck, _ d: Day, rainAt: Int? = nil) -> String {
+        switch k.call { case .water(_, let g): "Yes, give it about \(Say.gallons(g))."; case .skip(let u): "No, it has enough. Look again \(Say.near(u, from: d))."; case .rainComing(let r, _): "No, rain is coming \(r == d ? (rainAt ?? 0) >= 17 ? "tonight" : "today" : Say.near(r, from: d))."; case .feel: "Push a finger in. Water if the top inch is dry."; case .unknown: "I can't see the weather right now. Feel the soil two inches down and water if it's dry." }
     }
     public static let ideas = ["What can I plant today?", "Should I water today?", "Can I grow curry leaves here?", "When is the first frost?", "Is basil safe for dogs?", "How much soil for a 4 by 8 bed?"]
 }

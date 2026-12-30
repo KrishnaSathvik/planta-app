@@ -15,6 +15,7 @@ extension Job {
         case .missed: "See my choices"
         case .cover: "They’re covered"
         case .trip: "Get ready"
+        case .over: "Yes, they’re done"
         case .care, .heat: "Done"
         }
     }
@@ -28,6 +29,7 @@ extension Job {
         case .sprouts, .look: "eye"
         case .missed: "clock.arrow.circlepath"
         case .trip: "suitcase"
+        case .over: "checkmark"
         case .care: "scissors"
         }
     }
@@ -39,7 +41,7 @@ extension Job {
         }
     }
     /// True when the tick opens a question instead of finishing at once.
-    var asks: Bool { [.pick, .sprouts, .look, .missed, .trip].contains(kind) }
+    var asks: Bool { [.pick, .sprouts, .look, .missed, .trip, .over].contains(kind) }
 }
 
 extension AppModel {

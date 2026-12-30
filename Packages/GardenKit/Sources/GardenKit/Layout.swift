@@ -113,7 +113,7 @@ public enum Shopping {
         for p in wait { guard let q = p.plant else { continue }
             if p.way == .plant { out.append(.init(id: "p-\(p.id)", group: "Plants", name: q.indoor ? q.name : "\(q.name) \(q.plantWord == "small plant" ? "plants" : q.plantWord ?? "plants")", amount: "\(p.count)", why: "Plant \(Say.near(max(p.planned, d), from: d))")) }
             else if let s = g.seeds.first(where: { $0.plantID == q.id && $0.amount != "Empty" }) { if case .old = s.age(in: d.year) { out.append(.init(id: "s-\(q.id)", group: "Seeds", name: "\(q.name) seeds", amount: "1 packet", why: "Yours are from \(s.year) and may not sprout well")) } }
-            else if !out.contains(where: { $0.id == "s-\(q.id)" }) { out.append(.init(id: "s-\(q.id)", group: "Seeds", name: "\(q.name) seeds", amount: "1 packet", why: "Sow \(Say.near(max(p.planned, d), from: d))")) }
+            else if !out.contains(where: { $0.id == "s-\(q.id)" }) { out.append(.init(id: "s-\(q.id)", group: "Seeds", name: "\(q.name) seeds", amount: "1 packet", why: p.planned < d ? "On your plan since \(Say.short(p.planned))" : "Sow \(Say.near(p.planned, from: d))")) }
         }
         for s in g.here where s.soil > 0 && g.inSpace(s.id).allSatisfy(\.waiting) && !g.entries.contains(where: { $0.spaceID == s.id }) && !g.inSpace(s.id).isEmpty {
             out.append(.init(id: "soil-\(s.id)", group: "Soil", name: s.kind == .pots ? "Potting mix" : "Soil mix for the \(s.name.lowercased())", amount: "\(Say.number(s.soil.rounded(.up))) cubic feet", why: "\(Int((s.soil / 1.5).rounded(.up))) bags of 1.5 cubic feet to fill it")) }

@@ -39,7 +39,7 @@ public enum Water {
     public static func gallons(_ inches: Double, _ squareFeet: Double) -> Double { inches * squareFeet * 0.6234 }
 
     public static func check(_ s: Space, _ g: Garden, _ w: Weather?, on d: Day) -> WaterCheck? {
-        let live = g.inSpace(s.id).filter { $0.active && !$0.inTray && $0.outside <= d }, plants = live.compactMap(\.plant)
+        let live = g.inSpace(s.id).filter { $0.active && !$0.inTray && $0.outside <= d && !$0.isOver(on: d, g) }, plants = live.compactMap(\.plant)
         guard !plants.isEmpty, !s.indoors, let c = g.climate else { return nil }
         let last = g.lastWatered(s.id), highs = (0..<3).compactMap { w?[d + $0]?.high }, high = highs.isEmpty ? c.usualHigh(d) : highs.reduce(0, +) / Double(highs.count)
         let need = need(plants, high: high) ?? 1

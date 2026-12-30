@@ -86,6 +86,7 @@ import WidgetKit
         case .sprouts: if let p = j.plantings.first { panel = .sprouts(p) }
         case .look: if let t = j.troubleID { panel = .check(t) }
         case .missed: if let p = j.plantings.first { go(.missed(p)) }
+        case .over: if let p = j.plantings.first { panel = .end(p) }
         case .trip: if let t = garden.trips.first(where: { $0.leave > today }) { go(.trip(t.id)) }
         default: finish(j); say(j.kind == .water ? "Noted. We’ll count that water." : j.kind == .plant || j.kind == .sow || j.kind == .sowInside ? "Planted. Good luck to them." : "Done.")
         }

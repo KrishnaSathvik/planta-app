@@ -1,6 +1,6 @@
 import Foundation
 
-public enum JobKind: String, Codable, Hashable, Sendable { case cover, pick, water, plant, sow, sowInside, moveOut, care, sprouts, look, missed, heat, trip }
+public enum JobKind: String, Codable, Hashable, Sendable { case cover, pick, water, plant, sow, sowInside, moveOut, care, sprouts, look, missed, heat, trip, over }
 
 /// Something to do in the garden, with the reason.
 public struct Job: Identifiable, Hashable, Sendable {
@@ -27,8 +27,10 @@ public enum Jobs {
     }
     /// The next few days, without what today already shows.
     public static func ahead(_ d: Day, days: Int, _ g: Garden, _ w: Weather?) -> [(day: Day, jobs: [Job])] {
-        var seen = Set(on(d, g, w).map(\.id)), out: [(Day, [Job])] = []
-        for i in 1...days { let j = on(d + i, g, w).filter { !seen.contains($0.id) && !($0.kind == .water && i > 6) && $0.kind != .missed }; seen.formUnion(j.map(\.id)); if !j.isEmpty { out.append((d + i, j)) } }
+        let now = on(d, g, w)
+        // Watering comes round again and again, so the week shows it once for each spot.
+        var seen = Set(now.map(\.id)), watered = Set(now.filter { $0.kind == .water }.map(\.spaceID)), out: [(Day, [Job])] = []
+        for i in 1...days { let j = on(d + i, g, w).filter { k in !seen.contains(k.id) && !(k.kind == .water && watered.contains(k.spaceID)) && k.kind != .missed && k.kind != .over }; seen.formUnion(j.map(\.id)); watered.formUnion(j.filter { $0.kind == .water }.map(\.spaceID)); if !j.isEmpty { out.append((d + i, j)) } }
         return out
     }
     static func those(_ p: Planting) -> String { "your \(p.plant?.many ?? p.title.lowercased())" }
@@ -41,7 +43,7 @@ public enum Jobs {
     }
     /// Plants outside that a low could hurt.
     public static func atRisk(_ g: Garden, low: Double, on d: Day) -> [Planting] {
-        g.growing.filter { p in guard let q = p.plant, let s = g.space(p.spaceID), !s.indoors, !p.inTray, p.outside <= d else { return false }
+        g.growing.filter { p in guard let q = p.plant, let s = g.space(p.spaceID), !s.indoors, !p.inTray, p.outside <= d, !p.isOver(on: d, g) else { return false }
             let limit: Double = switch q.frost?.type { case .hardy: 20; case .halfHardy: 28; case .tender: 33; case .veryTender: 36; case nil: 33 }
             return low <= max(limit, min(q.frost?.survivesF ?? 0, 45)) }
     }
@@ -54,13 +56,13 @@ public enum Jobs {
             let due = g.inSpace(s.id).filter { p in guard p.active, let q = p.plant else { return false }; let gap = Water.gapInside(q, on: d)?.first ?? 9; return d - (g.lastWatered(s.id, p.id) ?? p.started ?? d) >= gap }
             guard !due.isEmpty else { return nil }
             let names = due.compactMap { $0.plant?.name.lowercased() }, inch = due.compactMap { $0.plant?.indoorWater?.whenDryInches }.min() ?? 1
-            return Job(id: "water-\(s.id)-\(d)", kind: .water, title: names.count > 2 ? "Check your houseplants" : "Check the \(Say.list(names))", why: "Water only if the top \(Say.inches(max(1, inch))) of soil \(inch > 1 ? "are" : "is") dry.", due: d, weight: 30, plantings: due.map(\.id), spaceID: s.id, plantID: due.first?.plantID)
+            return Job(id: "water-\(s.id)-\(d)", kind: .water, title: names.count > 2 ? "Check your houseplants" : "Check the \(Say.list(names))", why: due.contains { $0.plant?.indoorWater?.whenDryInches == nil } ? "Push a finger in. Water only the ones that are dry." : "Water only if the top \(Say.inches(max(1, inch))) of soil \(inch > 1 ? "are" : "is") dry.", due: d, weight: 30, plantings: due.map(\.id), spaceID: s.id, plantID: due.first?.plantID)
         }
         guard let k = Water.check(s, g, w, on: d) else { return nil }
         let name = s.name.lowercased()
         switch k.call {
         case .water(_, let gal): return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Water the \(name)", why: "\(k.last.map { "Last watered \(Say.ago($0, from: d)). " } ?? "")It's had \(Say.number(k.had)) of the \(Say.number(k.need)) \(k.need <= 1.04 ? "inch" : "inches") it needs. Give it about \(Say.gallons(gal)).", due: d, weight: 80, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
-        case .feel: return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Check the \(name)", why: "Pots dry out fast in this weather. If the top inch is dry, water until it runs out the bottom.", due: d, weight: 65, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
+        case .feel: return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Check the \(name)", why: "\((w?[d]?.high ?? g.climate?.usualHigh(d) ?? 70) >= 80 ? "Pots dry out fast in the heat. " : "")If the top inch is dry, water until it runs out the bottom.", due: d, weight: 65, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
         default: return nil
         }
     }
@@ -70,6 +72,8 @@ public enum Jobs {
         if p.waiting {
             guard p.planned <= d else { return [] }
             let t = q.timing(c, on: d, ways: [p.way]), open: Day? = switch t { case .now(let w, _): w.to; case .late(_, let u): u; case .anytime, .unknown: d + 30; default: nil }
+            // Long past, it stops being urgent.
+            if open == nil, d - p.planned > 75 { return [Job(id: "missed-\(p.id)-\(p.planned)-old", kind: .missed, title: "\(Say.capital(q.many)) still on your plan", why: "The date was \(Say.short(p.planned)). Move it or take it off.", due: p.planned, weight: 20, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }
             guard let open else { return [Job(id: "missed-\(p.id)-\(p.planned)", kind: .missed, title: "\(Say.capital(q.many)) didn't get started", why: "\(p.way == .seedIndoors ? "Seeds" : "They") needed to go in \(Say.by(lastDay(q, p, c), from: d)). There are still ways to do it.", due: p.planned, weight: 75, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }
             let left = open - d, tail = left <= 14 ? " You have \(left == 0 ? "today" : Say.span(left)) left for this." : ""
             switch p.way {
@@ -80,13 +84,15 @@ public enum Jobs {
             return out
         }
         guard p.active, let started = p.started, started <= d else { return [] }
+        if p.isOver(on: d, g) { return [Job(id: "over-\(p.id)", kind: .over, title: "Are your \(q.many) finished?", why: "Their season has usually ended by now. Tell us and we’ll stop asking about them.", due: d, weight: 45, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }
         let grow = p.growth(on: d, c)
         if p.inTray, !q.indoor, p.outside <= d { out.append(Job(id: "out-\(p.id)", kind: .moveOut, title: "Move \(them) outside", why: "They've had their weeks inside and it's warm enough. Set them out for a few hours a day first.", due: p.outside, weight: 74, plantings: [p.id], spaceID: p.spaceID, plantID: q.id, steps: ["Put them outside in shade for two hours.", "Add an hour or two each day for a week.", "Then plant them on a cloudy afternoon and water well."])) }
         if p.way != .plant, p.sprouted == nil, let s = q.sproutDays, d >= started + s[1] { out.append(Job(id: "sprouts-\(p.id)", kind: .sprouts, title: "Have \(them) come up?", why: "\(Say.capital(q.many)) usually show within \(s[1]) days. It's been \(d - started).", due: started + s[1], weight: 68, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)) }
         if grow.stage == .ready, let h = grow.harvest {
-            let gap = q.pickOften ? 2 : q.pickWeeks ?? 1 > 1.5 ? 5 : 7, last = g.lastPicked(p.id)
+            let last = g.lastPicked(p.id), splits = ["tomato", "cherry-tomato", "watermelon", "cabbage"].contains(q.id)
+            let rain = w?[d + 1].map { $0.rain >= 0.5 && $0.chance >= 0.5 } ?? false || w?[d].map { !$0.seen && $0.rain >= 0.5 && $0.chance >= 0.5 } ?? false
+            let gap = q.pickOften || (rain && splits) ? 2 : q.pickWeeks ?? 1 > 1.5 ? 5 : 7
             if last == nil || (q.pickWeeks ?? 1) > 1, d - (last ?? h.from - gap) >= gap {
-                let rain = w?[d + 1].map { $0.rain >= 0.5 && $0.chance >= 0.5 } ?? false || w?[d].map { !$0.seen && $0.rain >= 0.5 && $0.chance >= 0.5 } ?? false, splits = ["tomato", "cherry-tomato", "watermelon", "cabbage"].contains(q.id)
                 let first = last == nil && d - h.from < 4
                 out.append(Job(id: "pick-\(p.id)-\(last?.description ?? "first")", kind: .pick, title: rain && splits ? "Pick ripe \(q.many) before the rain" : first ? "Look for your first \(q.many)" : "Pick your \(q.many)", why: rain && splits ? "A soaking can split them." : q.pickOften ? "Picking often keeps more coming." : q.ready?.signs.first.map { "Look for: \($0.prefix(1).lowercased() + $0.dropFirst())." } ?? "They should be ready.", due: (last ?? h.from - gap) + gap, weight: rain && splits ? 95 : 78, plantings: [p.id], spaceID: p.spaceID, plantID: q.id, steps: (q.ready?.signs.map { "Ready when: \($0.prefix(1).lowercased() + $0.dropFirst())." } ?? []) + [q.ready?.how, q.ready?.keep.map { "Keeps: \($0)" }].compactMap { $0 }))
             }
