@@ -4,11 +4,14 @@
 xcodebuild -version | sed -n 1p
 N=$(xcrun simctl list devices available | grep -oE 'iPhone 1[78] Pro \(' | sed 's/ ($//' | tail -1); echo "on $N"
 D="platform=iOS Simulator,name=$N"; [ -z "$ROLE" ] && [ "$(uname -m)" = arm64 ] && ROLE=arm; ROUND=$(cat .github/round${ROLE:+-$ROLE}.txt 2>/dev/null)
+say() { gh api repos/$GITHUB_REPOSITORY/check-runs -f name="note-$(uname -m)" -f head_sha="$(git rev-parse HEAD)" -f status=completed -f conclusion=neutral -f "output[title]=$1" -f "output[summary]=$(date -u)" --jq .id >/dev/null; }
+say "building"
 lim() { local t=$1; shift; "$@" & local p=$!; ( sleep $t; kill $p 2>/dev/null ) & local w=$!; wait $p; local r=$?; kill $w 2>/dev/null; return $r; }
-xcodebuild build-for-testing -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO ONLY_ACTIVE_ARCH=YES SWIFT_OPTIMIZATION_LEVEL=-O -IDEBuildingContinueBuildingAfterErrors=YES > ../log.txt 2>&1; r=$?
+lim 1500 xcodebuild build-for-testing -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO ONLY_ACTIVE_ARCH=YES SWIFT_COMPILATION_MODE=incremental -IDEBuildingContinueBuildingAfterErrors=YES > ../log.txt 2>&1; r=$?
 grep -E '(error|warning): ' ../log.txt | grep -v 'appintents\|SwiftCompile\|^@__swiftmacro\|not stripping' | sed "s#$PWD/##" | sort -u | head -260
 echo "build ended with $r"; tail -5 ../log.txt
 [ $r = 0 ] || exit 0
+say "built"
 B=app.gardencompanion
 P=../dd/Build/Products/Debug-iphonesimulator
 part() { rm -rf ../now; mkdir ../now; for f in "$c"/Documents/tall/*.jpg; do [ -f ../sent-$1/$(basename "$f") ] || { cp "$f" ../now/; touch ../sent-$1/$(basename "$f"); }; done; bash .github/post.sh part-$1 ../now; }
@@ -20,7 +23,7 @@ tall() { # name, then launch arguments
   part $n; echo "$n: $(ls "$c"/Documents/tall/*.jpg 2>/dev/null | wc -l) pictures"
 }
 if [[ $ROUND == *tall* ]]; then
-  U=$(xcrun simctl list devices available -j | jq -r --arg n "$N" '[.devices[][]|select(.name==$n)]|last.udid'); xcrun simctl boot "$U" 2>/dev/null; xcrun simctl bootstatus "$U" -b >/dev/null
+  U=$(xcrun simctl list devices available -j | jq -r --arg n "$N" '[.devices[][]|select(.name==$n)]|last.udid'); xcrun simctl boot "$U" 2>/dev/null; lim 420 xcrun simctl bootstatus "$U" -b >/dev/null; say "phone started"
   xcrun simctl install "$U" $P/Garden.app && for w in $ROUND; do case $w in
     tall-light*) tall light $(echo "$w" | grep -q : && echo -only "${w#*:}");;
     tall-dark*) tall dark -dark $(echo "$w" | grep -q : && echo -only "${w#*:}");;
