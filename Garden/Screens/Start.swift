@@ -90,6 +90,7 @@ struct WhereStep: View {
     var body: some View {
         Page("", spacing: 24) {
             Headline("Where’s your garden?", "Frost dates and planting times are different in every town.")
+                .onAppear { if let p = Drafts.place, place == nil { place = p; text = "65101" } }
             VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 10) {
                     TextField("ZIP code or town", text: $text).font(.read(18)).textContentType(.postalCode).autocorrectionDisabled().submitLabel(.search).onSubmit { find() }.padding(.horizontal, 18).frame(minHeight: 54).background(Ink.soft, in: .rect(cornerRadius: 16, style: .continuous)).accessibilityIdentifier("whereField")

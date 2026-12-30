@@ -31,7 +31,7 @@ struct Shot {
     var before: () -> Void = {}
     init(_ n: String, _ t: MainTab = .today, _ r: Route..., panel: Panel? = nil, day: Day = Example.summer, frost: Bool = false, noWeather: Bool = false, adjust: @escaping (inout Garden) -> Void = { _ in }, before: @escaping () -> Void = {}) { name = n; tab = t; routes = r; self.panel = panel; self.day = day; self.frost = frost; self.noWeather = noWeather; self.adjust = adjust; self.before = before }
     func go(_ m: AppModel) {
-        Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.start = 0; before()
+        Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.start = 0; Drafts.place = nil; before()
         var g = Example.garden(day); adjust(&g); m.fixedNow = day.date(hour: 9); m.showExample(g, weather: Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
         if noWeather { m.weather = nil; m.sky = .failed }
         // A job's name changes with the day, so pictures ask for it by kind.
@@ -46,7 +46,7 @@ enum Gallery {
     static func wrong(_ step: Int) -> () -> Void { { Drafts.wrong = .init(planting: t, photo: "asset:spotted-leaf", signs: step < 2 ? [] : ["spots", "yellow"], places: step < 3 ? [] : ["lowLeaves"], step: step) } }
     static func empty(_ g: inout Garden) { g.plantings = []; g.entries = []; g.troubles = []; g.trips = []; g.seeds = []; g.expenses = []; g.settings.saved = [] }
     static let journey1: [Shot] = [
-        Shot("start-1-welcome"), Shot("start-2-where", before: { Drafts.start = 1 }), Shot("start-3-space", before: { Drafts.start = 2 }), Shot("start-4-sun", before: { Drafts.start = 3 }), Shot("start-5-love", before: { Drafts.start = 4 }), Shot("start-6-plan", before: { Drafts.start = 5 }),
+        Shot("start-1-welcome"), Shot("start-2-where", before: { Drafts.start = 1; Drafts.place = Example.garden().place }), Shot("start-3-space", before: { Drafts.start = 2 }), Shot("start-4-sun", before: { Drafts.start = 3 }), Shot("start-5-love", before: { Drafts.start = 4 }), Shot("start-6-plan", before: { Drafts.start = 5 }),
         Shot("today-first-day", adjust: empty)
     ]
     static let journey2: [Shot] = [
