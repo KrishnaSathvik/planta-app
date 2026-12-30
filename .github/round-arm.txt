@@ -1,1 +1,1 @@
-tall-big:frost-dates ui:WalkTests/testOnePlant
+tall-big:frost-dates ui:WalkTests/testOnePlant ui:WalkTests/testToday
