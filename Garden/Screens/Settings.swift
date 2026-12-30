@@ -7,7 +7,7 @@ struct SettingsView: View {
     var body: some View {
         let s = m.garden.settings
         Page("Settings") {
-            VStack(spacing: 6) {
+            VStack(spacing: 12) {
                 link(.places, "mappin.and.ellipse", "Where you garden", m.garden.place.map { "\($0.city), \($0.state)" } ?? "Not set", "places")
                 link(.reminders, "bell", "Reminders", s.remind ? "On, around \(hour(s.remindHour))" : "Off", "reminders")
                 Toggle(isOn: Binding { s.pets } set: { v in m.change { $0.settings.pets = v } }) { Row(symbol: "pawprint", "I have a cat or dog", "Warn me about harmful plants", arrow: false) }.tint(Ink.green).accessibilityIdentifier("petsToggle")

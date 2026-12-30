@@ -251,7 +251,7 @@ struct PlantingView: View {
                 if m.garden.entries.contains(where: { $0.plantingID == id && $0.kind == .height }) { HeightPart(p: p) }
                 PhotosPart(p: p)
                 Happened(p: p)
-                VStack(spacing: 4) {
+                VStack(spacing: 14) {
                     NavigationLink(value: Route.plant(q.id)) { Row(symbol: "leaf", "All about \(q.many)", "Care, neighbors and picking") }.buttonStyle(Press())
                     if !q.indoor, q.days != nil, p.ended == nil { NavigationLink(value: Route.whatIf(id)) { Row(symbol: "slider.horizontal.3", "What if I change the date?", "See how picking time moves") }.buttonStyle(Press()).accessibilityIdentifier("whatIf") }
                 }
