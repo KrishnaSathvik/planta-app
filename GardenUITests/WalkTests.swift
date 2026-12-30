@@ -70,6 +70,22 @@ final class WalkTests: FlowCase {
         for (i, s) in [("shopping", "to get"), ("year", "so far"), ("trip", "nights"), ("soil", "cubic feet"), ("winter", "seeds")] { top(); tap(i); see(s); back() }
         top(); tap("money"); see("spent"); tap("addExpense"); tap("what"); app.textFields["what"].typeText("Mulch"); tap("cost"); app.textFields["cost"].typeText("12"); tap("saveExpense"); see("Mulch"); shot("money")
     }
+    func like(_ s: String, line: UInt = #line) {
+        let e = app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", s)).firstMatch; _ = e.waitForExistence(timeout: 6)
+        for _ in 0..<12 { if e.exists, e.isHittable { e.tap(); return }; app.swipeUp(velocity: .slow) }
+        XCTFail("can’t reach \(s)", line: line)
+    }
+    /// Every other way to save, change or take something away.
+    func testOnePlant() {
+        example(); tab("Garden"); tap("space-Patio pots"); like("Cherry"); shot("cherry")
+        like("Note"); tap("noteText"); app.typeText("Lots of flowers"); tap("saveNote"); see("Saved in your journal")
+        tap("more"); tap("Measure it"); tap("saveHeight"); see("Saved")
+        tap("more"); tap("It’s finished"); tap("end-harvested"); tap("saveEnd"); see("past plants"); shot("finished")
+    }
+    func testGoingAway() {
+        example(); tab("Help"); tap("help-trip"); see("When are you away"); tap("saveTrip"); see("Before you go"); shot("trip"); tap("Delete this trip"); see("A plant looks sick")
+        tab("Today"); tap("settings"); tap("set-reminders"); app.switches.firstMatch.tap(); shot("reminders")
+    }
     func testSettings() {
         example(); tap("settings"); shot("settings"); for (i, t) in [("places", "Where you garden"), ("reminders", "Reminders"), ("data", "Your data"), ("pro", "Later"), ("about", "Sources and credits")] { tap("set-\(i)"); XCTAssertTrue(app.navigationBars[t].waitForExistence(timeout: 10), t); back() }
         tap("set-data"); tap("makeCopy"); XCTAssertTrue(app.descendants(matching: .any)["shareCopy"].firstMatch.waitForExistence(timeout: 15))
