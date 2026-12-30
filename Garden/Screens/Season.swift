@@ -40,8 +40,8 @@ struct SeasonTab: View {
                 } else {
                     VStack(alignment: .leading, spacing: 18) {
                         Headline(title(ps, c))
-                        Lanes(plantings: ps, from: Day(m.today.year, m.today.month, 1) - 31, months: 6)
-                        Key(("Growing", Ink.green), ("Picking time", Ink.orange), ("First frost", Ink.blue))
+                        Lanes(plantings: ps, from: Day(m.today.year, m.today.month, 1) - (ps.contains { $0.started != nil } ? 31 : 0), months: ps.contains { $0.started != nil } ? 6 : 9)
+                        Key(("Growing", Ink.green), ("Picking time", Ink.orange), ("Frost date", Ink.blue))
                         NavigationLink(value: Route.timeline) { Text("See the whole year") }.buttonStyle(TextButton()).accessibilityIdentifier("timeline")
                     }
                 }

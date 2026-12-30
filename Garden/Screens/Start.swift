@@ -105,7 +105,7 @@ struct WhereStep: View {
     private func find() { let q = text.trimmingCharacters(in: .whitespaces); guard q.count > 1 else { return }; go { try await Finder.place(q) } }
     private func here() { go { try await Finder.make(try await locator.here()) } }
     private func go(_ f: @escaping () async throws -> Place) {
-        busy = true; trouble = nil
+        busy = true; trouble = nil; place = nil
         Task {
             do { place = try await f() } catch let e as Finder.Trouble {
                 trouble = switch e { case .notFound: "We couldn’t find that. Try your ZIP code."; case .notUS: "We only have planting dates for the United States so far."; case .offline: "You seem to be offline. Try again when you’re connected."; case .denied: "Location is off for this app. Type your ZIP code instead." }

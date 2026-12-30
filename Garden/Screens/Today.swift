@@ -58,11 +58,16 @@ private struct TopJob: View {
 
 private struct AllDone: View {
     @Environment(AppModel.self) private var m
+    /// In winter the next job can be months away, and it's still nice to know what it is.
+    private var later: String? {
+        guard let p = m.garden.current.filter({ $0.waiting && $0.planned > m.today }).min(by: { $0.planned < $1.planned }), let q = p.plant else { return nil }
+        return "Your next job is \(Say.short(p.planned)): \(p.way.verb(q).lowercased()), \(q.many)."
+    }
     var body: some View {
         let next = Jobs.ahead(m.today, days: 14, m.garden, m.weather).first
         VStack(alignment: .leading, spacing: 8) {
             Text(Say.full(m.today)).font(.med(15, .subheadline)).foregroundStyle(Ink.sub)
-            Headline("Nothing to do today", next.map { "Next up \(Say.near($0.day, from: m.today)): \($0.jobs[0].title.small)." } ?? "Enjoy the garden. We’ll tell you when something needs you.")
+            Headline("Nothing to do today", next.map { "Next up \(Say.near($0.day, from: m.today)): \($0.jobs[0].title.small)." } ?? later ?? "Enjoy the garden. We’ll tell you when something needs you.")
         }
     }
 }

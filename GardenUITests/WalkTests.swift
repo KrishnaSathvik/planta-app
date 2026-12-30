@@ -6,6 +6,8 @@ import XCTest
     override func setUp() async throws { continueAfterFailure = false; app = XCUIApplication() }
     func open(_ extra: String..., clean: Bool = true) { app.launchArguments = ["-test"] + (clean ? ["-clean"] : []) + extra; app.launch() }
     func example(_ extra: String...) { app.launchArguments = ["-test", "-clean", "-example"] + extra; app.launch(); XCTAssertTrue(app.buttons["leaveExample"].waitForExistence(timeout: 40)) }
+    /// What was on the screen when something went wrong.
+    nonisolated override func record(_ i: XCTIssue) { MainActor.assumeIsolated { if let app, app.state == .runningForeground { let a = XCTAttachment(screenshot: app.screenshot()); a.name = "fail-\(name.split(separator: " ").last.map { String($0.dropLast()) } ?? "")"; a.lifetime = .keepAlways; add(a) } }; super.record(i) }
     func shot(_ n: String) { let a = XCTAttachment(screenshot: app.screenshot()); a.name = n; a.lifetime = .keepAlways; add(a) }
     func tab(_ n: String) { let b = app.tabBars.buttons[n]; XCTAssertTrue(b.waitForExistence(timeout: 10), "tab \(n)"); b.tap() }
     func see(_ s: String, _ t: TimeInterval = 10, line: UInt = #line) { XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", s)).firstMatch.waitForExistence(timeout: t), "missing: \(s)", line: line) }
@@ -46,7 +48,7 @@ final class WalkTests: FlowCase {
         tap("logWater"); tap("soak-A deep soak"); tap("saveWater"); see("Noted")
     }
     func testPlantSomething() {
-        example(); tab("Plant"); see("Also good right now"); shot("plant"); let s = app.searchFields.firstMatch; s.tap(); s.typeText("spinich"); see("Spinach"); shot("search-slip"); app.buttons["Cancel"].firstMatch.exists ? app.buttons["Cancel"].firstMatch.tap() : app.buttons["close"].firstMatch.tap()
+        example(); tab("Plant"); see("Also good right now"); shot("plant"); let s = app.searchFields.firstMatch; s.tap(); s.typeText("spinich"); see("Spinach"); shot("search-slip"); for n in ["Cancel", "Close", "close"] where app.buttons[n].firstMatch.exists { app.buttons[n].firstMatch.tap(); break }
         top(); app.buttons["Carrot"].firstMatch.tap(); XCTAssertTrue(app.buttons["addPlant"].waitForExistence(timeout: 10)); shot("carrot"); tap("save"); tap("howTo"); tap("step-1"); shot("steps"); back()
         tap("addPlant"); see("Where?"); shot("add"); tap("savePlant"); see("Added"); see("Carrot"); shot("added")
     }
@@ -59,7 +61,7 @@ final class WalkTests: FlowCase {
         example(); tab("Help"); shot("help"); tap("help-wrong"); tap("which-tomato"); tap("next"); tap("sign-spots"); tap("sign-yellow"); shot("signs"); tap("next"); tap("where-lowLeaves"); tap("next"); see("Leaf spot"); shot("result"); tap("watch"); see("Watching"); shot("watching")
         tap("checkNow"); tap("feel-better"); tap("saveCheck"); see("getting better")
     }
-    func testAsk() { example(); tab("Help"); tap("ask-Should I water today?"); XCTAssertTrue(app.staticTexts["answer"].waitForExistence(timeout: 10)); shot("answer"); let f = app.textViews["askField"].exists ? app.textViews["askField"] : app.textFields["askField"]; f.tap(); f.typeText("Can I grow mangoes on the moon"); tap("send"); see("checked answer", 25); shot("answer-unknown") }
+    func testAsk() { example(); tab("Help"); tap("ask-Should I water today?"); see("rain is coming"); shot("answer"); let f = app.textViews["askField"].exists ? app.textViews["askField"] : app.textFields["askField"]; f.tap(); f.typeText("Can I grow mangoes on the moon"); tap("send"); see("checked answer", 25); shot("answer-unknown") }
     func testSeason() {
         example(); tab("Season"); shot("season"); tap("timeline"); see("plantings"); back(); tap("plan"); tap("like-basil"); tap("next"); shot("plan"); tap("usePlan"); see("Your plan is set")
         for (i, s) in [("shopping", "to get"), ("year", "so far"), ("trip", "nights"), ("soil", "cubic feet"), ("winter", "seeds")] { top(); tap(i); see(s); back() }

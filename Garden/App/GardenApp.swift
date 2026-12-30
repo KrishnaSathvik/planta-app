@@ -96,7 +96,7 @@ struct ToastSpot: View {
         if let t = m.toast {
             Toast(text: t).padding(.bottom, 74)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
-                .task(id: t) { try? await Task.sleep(for: .seconds(2.8)); m.toast = nil }
+                .task(id: t) { try? await Task.sleep(for: .seconds(ProcessInfo.processInfo.arguments.contains("-test") ? 14 : 4)); m.toast = nil }
         }
     }
 }
