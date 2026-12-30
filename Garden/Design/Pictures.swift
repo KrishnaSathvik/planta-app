@@ -30,7 +30,7 @@ enum Pictures {
         let names: [String] = switch s {
         case .planned: [id]; case .seed: ["seedtray"]; case .sprout: ["\(base)-seedling", "seedtray"]; case .growing: ["\(base)-young", id]
         case .flowering: ["\(base)-flower", id]; case .fruiting: ["\(base)-green", "\(base)-flower", id]; case .ready: [id]; default: [id] }
-        return .asset(names.first(where: has) ?? id)
+        return .asset(names.first { has($0) } ?? id)
     }
 }
 

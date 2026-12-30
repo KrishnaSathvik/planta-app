@@ -166,9 +166,9 @@ struct IdentifyFlow: View {
     @State private var picking = false
     var body: some View {
         SheetFrame("What plant is this?") {
-            if let image {
+            if let shown = image {
                 Headline(found == nil ? "Looking" : found == true ? "Tap the leaf on your photo" : "Your iPhone couldn’t name this one", found == nil ? nil : found == true ? "Your iPhone shows what it thinks the plant is. Then find it here." : "Try a closer photo of one leaf or a flower. Or look through our pictures.")
-                LookUpPhoto(image: image, found: $found).frame(height: 380).frame(maxWidth: .infinity).clipShape(.rect(cornerRadius: 26, style: .continuous)).id(photo)
+                LookUpPhoto(image: shown, found: $found).frame(height: 380).frame(maxWidth: .infinity).clipShape(.rect(cornerRadius: 26, style: .continuous)).id(photo)
                 if found != nil { Button("Find it by name") { picking = true }.buttonStyle(MainButton()).accessibilityIdentifier("findName") }
                 PhotoPick(name: .constant(photo), height: 0.01) { image = $0; found = nil; photo = UUID().uuidString }.frame(height: 60, alignment: .bottom).clipped()
             } else {

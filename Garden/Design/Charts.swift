@@ -122,7 +122,14 @@ struct SeasonBand: View {
 
 /// When to start, plant and pick one plant over a year.
 struct PlantYear: View {
-    struct Bar: Identifiable { var id = UUID(), row: String, from: Day, to: Day, color: Color, faint = false }
+    struct Bar: Identifiable {
+        let id = UUID()
+        var row: String
+        var from: Day
+        var to: Day
+        var color: Color
+        var faint = false
+    }
     let plant: Plant, climate: Climate, year: Int, today: Day
     private var bars: [Bar] {
         var out: [Bar] = []
