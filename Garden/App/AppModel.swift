@@ -38,7 +38,8 @@ import WidgetKit
 
     // MARK: Changing things
     func change(_ f: (inout Garden) -> Void) {
-        f(&garden); guard !garden.example else { return }
+        // Worked out on a copy: what's inside often reads the garden too, and changing it while it's being read stops the app.
+        var g = garden; f(&g); garden = g; guard !garden.example else { return }
         do { try store.save(garden) } catch { toast = "That couldn’t be saved. Your phone may be full." }
         after()
     }
