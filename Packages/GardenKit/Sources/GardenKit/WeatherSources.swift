@@ -13,6 +13,8 @@ public enum WeatherSources {
         guard let p = obj(d)?["properties"] as? [String: Any], let g = p["forecastGridData"] as? String, let u = URL(string: g) else { return nil }
         let l = (p["relativeLocation"] as? [String: Any])?["properties"] as? [String: Any]; return Point(grid: u, zone: p["timeZone"] as? String, city: l?["city"] as? String, state: l?["state"] as? String)
     }
+    /// How high the ground is, in feet, from the same forecast.
+    public static func elevation(_ d: Data) -> Double? { ((obj(d)?["properties"] as? [String: Any])?["elevation"] as? [String: Any]).flatMap { dbl($0["value"]) }.map { $0 * 3.28084 } }
     /// "2027-07-28T13:00:00+00:00/P1DT6H" gives a start and a length.
     static func span(_ s: String) -> (Date, TimeInterval)? {
         let p = s.split(separator: "/"); guard p.count == 2, let a = ISO8601DateFormatter().date(from: String(p[0])) else { return nil }

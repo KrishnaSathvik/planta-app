@@ -8,7 +8,8 @@ let jc = place("Jefferson City", "MO")
 
 @Suite struct Data_ {
     @Test func everythingLoads() {
-        #expect(lib.plants.count == 50 && lib.problems.count >= 40 && lib.stations.count > 120 && lib.calendars.count == 12)
+        #expect(lib.plants.count == 50 && lib.problems.count >= 40 && lib.stations.count > 120 && lib.calendars.count == 20)
+        for c in lib.calendars { #expect(c.source.url.hasPrefix("https://") && (c.otherSources ?? []).allSatisfy { $0.url.hasPrefix("https://") }, "\(c.id)"); for (id, slots) in c.crops { #expect(lib[id] != nil && lib[id]?.indoor == false, "\(c.id) \(id)"); #expect(slots.isEmpty || !c.sources(for: id).isEmpty, "\(c.id) \(id)") } }
         for p in lib.plants { #expect(!p.sources.isEmpty, "\(p.id)"); #expect(p.sources.allSatisfy { $0.url.hasPrefix("https://") }, "\(p.id)"); #expect(p.indoor || p.sun != nil, "\(p.id)"); #expect(!p.ways.isEmpty) }
         for q in lib.problems { #expect(q.signs.allSatisfy { Sign.named($0) != nil }, "\(q.id)"); #expect(!q.sources.isEmpty) }
         for f in Food.all { for p in f.plants { #expect(lib[p] != nil, "\(f.id) \(p)") } }
@@ -57,7 +58,23 @@ let jc = place("Jefferson City", "MO")
         for c in [mpls, duluth, denver] { let t = lib["tomato"]!; let w = t.windows(c, year: 2027).first { $0.way == .plant }; #expect(w != nil); print(c.station.name, "tomato", w.map { Say.range($0.from, $0.to) } ?? "-", "until", w?.stretch.map(Say.short) ?? "-") }
         #expect(!lib["tomato"]!.timing(duluth, on: Day(2027, 7, 15)).isNow, "too late in Duluth by mid July")
         #expect(!lib["okra"]!.timing(jc, on: Day(2027, 1, 12)).isNow)
-        let hawaii = place("Honolulu", "HI"); if case .unknown = lib["tomato"]!.timing(hawaii, on: Day(2027, 4, 1)) {} else { Issue.record("no checked dates for Hawaii") }
+    }
+    @Test func hawaiiAndTheGulfCoast() {
+        func at(_ la: Double, _ lo: Double, _ st: String, _ county: String?, _ up: Double? = nil) -> Climate { Climate.at(lat: la, lon: lo, state: st, county: county, elevation: up) }
+        let honolulu = place("Honolulu", "HI"), kula = at(20.79, -156.33, "HI", "Maui County", 3000), volcano = at(19.44, -155.23, "HI", "Hawaii County", 3750)
+        #expect(honolulu.calendarID == "hi-low" && kula.calendarID == "hi-upland" && volcano.calendarID == nil)
+        #expect(honolulu.hasDates && !volcano.hasDates)
+        if case .unknown = lib["tomato"]!.timing(honolulu, on: Day(2027, 4, 1)) { Issue.record("Hawaii has tomato dates now") }
+        if case .unknown = lib["okra"]!.timing(honolulu, on: Day(2027, 4, 1)) {} else { Issue.record("no source gives okra dates for Hawaii") }
+        #expect(at(30.4, -89.09, "MS", "Harrison County").calendarID == "ms-coast" && at(30.69, -88.04, "AL", "Mobile County").calendarID == "al-coast" && at(29.95, -90.07, "LA", "Orleans Parish").calendarID == "la-south")
+        #expect(at(29.3, -94.8, "TX", "Galveston County").calendarID == "tx-galveston" && at(29.76, -95.37, "TX", "Harris County").calendarID == "tx-harris" && at(28.02, -97.05, "TX", "Aransas County").calendarID == "tx-aransas")
+        // Without a county we can't tell, so a county guide never speaks for the whole state.
+        for (la, lo, st) in [(33.5, -86.8, "AL"), (32.3, -90.2, "MS"), (32.8, -96.8, "TX"), (30.69, -88.04, "AL")] { #expect(at(la, lo, st, nil).calendarID == nil, "\(st)") }
+        #expect(lib["basil"]!.windows(place("Miami", "FL"), year: 2027).contains { if case .published(let t) = $0.basis { t.contains("UF/IFAS") } else { false } })
+        // Houston's own guide has nine crops. The rest still count from frost.
+        let houston = at(29.76, -95.37, "TX", "Harris County"); #expect(lib["tomato"]!.windows(houston, year: 2027).contains { if case .frost = $0.basis { true } else { false } })
+        // Five people's first picks: everyone gets something to plant within half a year.
+        for c in [honolulu, kula, place("Miami", "FL"), at(29.95, -90.07, "LA", "Orleans Parish")] { #expect(!Picks.soon(c, on: Day(2027, 1, 5), spaces: [], within: 180).isEmpty || !Picks.now(c, on: Day(2027, 1, 5), spaces: []).isEmpty, "\(c.station.name)") }
     }
     @Test func jeffersonCityToday() {
         let d = Example.summer; for id in ["carrot", "broccoli", "tomato", "leaf-lettuce", "garlic", "bush-beans", "spinach", "radish", "beet", "kale"] { print(id, lib[id]!.timing(jc, on: d)) }

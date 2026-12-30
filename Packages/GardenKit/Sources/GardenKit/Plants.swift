@@ -4,7 +4,10 @@ public enum Way: String, Codable, Hashable, Sendable, CaseIterable { case plant,
 public enum Kind: String, Codable, Hashable, Sendable, CaseIterable { case vegetable, herb, fruit, flower, indoor }
 
 public struct Source: Codable, Hashable, Sendable { public var title: String, url: String, why: String?
-    enum CodingKeys: String, CodingKey { case title, url, why = "for" } }
+    /// In a planting calendar, the plants this one speaks for.
+    public var crops: [String]?
+    public init(title: String, url: String, why: String? = nil, crops: [String]? = nil) { self.title = title; self.url = url; self.why = why; self.crops = crops }
+    enum CodingKeys: String, CodingKey { case title, url, why = "for", crops } }
 
 public struct Plant: Codable, Hashable, Identifiable, Sendable {
     public struct Sun: Codable, Hashable, Sendable { public var least: Double, best: Double, note: String? }

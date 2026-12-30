@@ -70,7 +70,7 @@ public extension Plant {
                 let wraps = s.to.month < s.from.month || (s.to.month == s.from.month && s.to.day < s.from.day)
                 return (wraps ? [y - 1, y] : [y]).map { k in
                     let a = s.from.on(k), b = wraps ? s.to.on(k + 1) : s.to.on(k)
-                    return PlantingWindow(way: s.way, from: a, to: b, stretch: nil, season: Self.season(a, b), basis: .published(cal.source.title))
+                    return PlantingWindow(way: s.way, from: a, to: b, stretch: nil, season: Self.season(a, b), basis: .published(cal.sources(for: id).first?.title ?? cal.source.title))
                 }
             }.flatMap { w -> [PlantingWindow] in
                 // The calendars say when small plants go out. Seeds for them start inside that many weeks earlier.

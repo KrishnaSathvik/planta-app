@@ -1,5 +1,143 @@
 [
  {
+  "id": "hi-upland",
+  "name": "Upcountry Hawaii",
+  "source": {
+   "title": "University of Hawaii Agricultural Experiment Station, Home Gardening in Hawaii, Bulletin 91 (April 1943), as posted by the UH Master Gardener Program",
+   "url": "https://www3.ctahr.hawaii.edu/UHMG/downloads/UHMGB-91.pdf"
+  },
+  "otherSources": [
+   {
+    "title": "UH CTAHR, Carrots, HGV-1 (January 1997)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/HGV-1.pdf",
+    "crops": [
+     "carrot"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Field Cucumber Production Guidelines for Hawaii, RES-151 (October 1994)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/RES-151.pdf",
+    "crops": [
+     "cucumber"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Onions: Bulb and Green Bunching, HGV-16 (January 1997)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/HGV-16.pdf",
+    "crops": [
+     "onion"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Garlic Production Guidelines for Hawaii, VC-8 (December 2022)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/VC-8.pdf",
+    "crops": [
+     "garlic"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Small Scale Potato Production in Hawaii (slides, no author or date shown)",
+    "url": "https://gms.ctahr.hawaii.edu/gs/handler/getmedia.ashx?moid=67121&dt=3&g=12",
+    "crops": [
+     "potato",
+     "potato"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Fresh Basil Production Guidelines for Hawaii, RES-154 (December 1994)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/res-154.pdf",
+    "crops": [
+     "basil"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "HI"
+   ],
+   "latMin": null,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMinFt": 2000,
+   "elevationMaxFt": 3500,
+   "counties": null,
+   "note": "Use only ABOVE 2,000 ft (for example Kula, Waimea, Volcano). elevationMinFt is an extra field we added because the format has no minimum. Bulletin 91 defines high as 2,000-3,500 ft, so above that the year-round entries are not stated; it dates from 1943 but is still posted by the Master Gardener program. Cucumber: RES-151 says year-round up to 3,000 ft and April to October above; the shorter window is used because it holds for both. Garlic and onion months are statewide statements with no elevation split. Basil: the source's 'higher elevations' means above 700 ft. Year-round lettuce here is 'lettuce' in general, not leaf types only."
+  },
+  "crops": {
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "10-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "02-28"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "08-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "10-31"
+    }
+   ]
+  }
+ },
+ {
   "id": "fl-north",
   "name": "North Florida",
   "source": {
@@ -263,8 +401,150 @@
      "from": "07-01",
      "to": "08-31"
     }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "12-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "12-31"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "12-31"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "blueberry": [
+    {
+     "way": "plant",
+     "from": "12-15",
+     "to": "02-15"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "06-01",
+     "to": "06-30"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "09-30"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "UF/IFAS North Florida Gardening Calendar, ENH1190/EP451",
+    "url": "https://ask.ifas.ufl.edu/publication/EP451",
+    "crops": [
+     "basil",
+     "cilantro",
+     "parsley",
+     "mint",
+     "rosemary",
+     "thyme",
+     "dill"
+    ]
+   },
+   {
+    "title": "UF/IFAS Gardening Solutions, Flowers to Plant This Month (text version)",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/infographics-collection/text-version-of-flowers-to-plant-this-month/",
+    "crops": [
+     "sunflower",
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UF/IFAS Extension, Fall Herbs",
+    "url": "https://sfyl.ifas.ufl.edu/lawn-and-garden/fall-herbs/",
+    "crops": [
+     "garlic"
+    ]
+   },
+   {
+    "title": "UF/IFAS Blueberry Gardener's Guide, CIR1192/MG359",
+    "url": "https://ask.ifas.ufl.edu/publication/MG359",
+    "crops": [
+     "blueberry"
+    ]
+   }
+  ]
  },
  {
   "id": "fl-central",
@@ -525,8 +805,179 @@
      "from": "01-01",
      "to": "03-31"
     }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "12-31"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "12-31"
+    }
+   ],
+   "blueberry": [
+    {
+     "way": "plant",
+     "from": "12-15",
+     "to": "02-15"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "06-01",
+     "to": "06-30"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "09-30"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "nasturtium": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-30"
+    }
+   ],
+   "lavender": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "11-30"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "UF/IFAS Central Florida Gardening Calendar, ENH1189/EP450",
+    "url": "https://ask.ifas.ufl.edu/publication/EP450",
+    "crops": [
+     "basil",
+     "cilantro",
+     "parsley",
+     "mint",
+     "rosemary",
+     "thyme",
+     "chives",
+     "dill",
+     "nasturtium"
+    ]
+   },
+   {
+    "title": "UF/IFAS Gardening Solutions, Flowers to Plant This Month (text version)",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/infographics-collection/text-version-of-flowers-to-plant-this-month/",
+    "crops": [
+     "sunflower",
+     "zinnia",
+     "marigold",
+     "lavender"
+    ]
+   },
+   {
+    "title": "UF/IFAS Extension, Fall Herbs",
+    "url": "https://sfyl.ifas.ufl.edu/lawn-and-garden/fall-herbs/",
+    "crops": [
+     "garlic"
+    ]
+   },
+   {
+    "title": "UF/IFAS Blueberry Gardener's Guide, CIR1192/MG359",
+    "url": "https://ask.ifas.ufl.edu/publication/MG359",
+    "crops": [
+     "blueberry"
+    ]
+   }
+  ]
  },
  {
   "id": "fl-south",
@@ -752,8 +1203,193 @@
      "from": "12-01",
      "to": "03-31"
     }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    },
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-31"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-30"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "01-31"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "01-31"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "06-01",
+     "to": "06-30"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "09-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "12-31"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-30"
+    },
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "nasturtium": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "lavender": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "12-31"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "UF/IFAS South Florida Gardening Calendar, ENH1191/EP452",
+    "url": "https://edis.ifas.ufl.edu/ep452",
+    "crops": [
+     "basil",
+     "cilantro",
+     "parsley",
+     "mint",
+     "rosemary",
+     "thyme",
+     "dill"
+    ]
+   },
+   {
+    "title": "UF/IFAS Gardening Solutions, Flowers to Plant This Month (text version)",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/infographics-collection/text-version-of-flowers-to-plant-this-month/",
+    "crops": [
+     "sunflower",
+     "zinnia",
+     "marigold",
+     "lavender"
+    ]
+   },
+   {
+    "title": "UF/IFAS Extension, Fall Herbs",
+    "url": "https://sfyl.ifas.ufl.edu/lawn-and-garden/fall-herbs/",
+    "crops": [
+     "garlic"
+    ]
+   },
+   {
+    "title": "UF/IFAS Gardening Solutions, Nasturtiums",
+    "url": "https://gardeningsolutions.ifas.ufl.edu/plants/ornamentals/nasturtiums/",
+    "crops": [
+     "nasturtium"
+    ]
+   }
+  ]
  },
  {
   "id": "az-low-desert",
@@ -1043,8 +1679,75 @@
      "from": "02-15",
      "to": "05-15"
     }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "12-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "01-31"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "01-31"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "02-28"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "12-31"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "12-31"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "11-15"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "University of Arizona Cooperative Extension AZ1615, Planting and Harvesting Calendar for Gardeners in Yuma County (reviewed March 2020)",
+    "url": "https://extension.arizona.edu/sites/extension.arizona.edu/files/pubs/az1615-2020.pdf",
+    "crops": [
+     "cilantro",
+     "parsley",
+     "dill",
+     "mint",
+     "thyme"
+    ]
+   },
+   {
+    "title": "University of Arizona Cooperative Extension AZ1667, Growing Strawberries in Home Gardens",
+    "url": "https://extension.arizona.edu/publication/growing-strawberries-home-gardens",
+    "crops": [
+     "strawberry"
+    ]
+   }
+  ]
  },
  {
   "id": "ca-north-coast",
@@ -1268,8 +1971,268 @@
      "from": "05-01",
      "to": "06-30"
     }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "10-31"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-30"
+    }
+   ],
+   "basil": [
+    {
+     "way": "seedIndoors",
+     "from": "03-01",
+     "to": "05-31"
+    },
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "08-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-30"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "10-31"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "08-15",
+     "to": "09-05"
+    },
+    {
+     "way": "plant",
+     "from": "09-25",
+     "to": "10-10"
+    },
+    {
+     "way": "plant",
+     "from": "10-15",
+     "to": "11-26"
+    },
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ],
+   "raspberry": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "03-31"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "05-31"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "06-30"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "05-31"
+    },
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "06-30"
+    }
+   ],
+   "nasturtium": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "10-31"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "UC Cooperative Extension Master Gardeners, Riverside County, MG_09.1.3 Grow Your Own Vegetables (January 2009), Recommended Planting Dates by California region",
+    "url": "https://ucanr.edu/sites/RiversideMG/files/343602.pdf",
+    "crops": [
+     "peas",
+     "radish",
+     "chives"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - February (2025)",
+    "url": "https://ucanr.edu/node/152265",
+    "crops": [
+     "chives",
+     "strawberry"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Santa Clara County, Basil",
+    "url": "https://ucanr.edu/node/137239",
+    "crops": [
+     "basil"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - July (2025)",
+    "url": "https://ucanr.edu/node/152259",
+    "crops": [
+     "basil"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - August (2025)",
+    "url": "https://ucanr.edu/node/152258",
+    "crops": [
+     "basil"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey, San Benito & Santa Cruz Counties, April direct sowing (April 2026)",
+    "url": "https://ucanr.edu/site/uc-master-gardeners-monterey-san-benito-santa-cruz-counties/article/april-direct-sowing",
+    "crops": [
+     "basil",
+     "dill",
+     "sunflower",
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Santa Clara County, Cilantro (Coriander)",
+    "url": "https://ucanr.edu/node/137210",
+    "crops": [
+     "cilantro"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - March (2025)",
+    "url": "https://ucanr.edu/node/152264",
+    "crops": [
+     "dill",
+     "raspberry"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - April (2025)",
+    "url": "https://ucanr.edu/node/152263",
+    "crops": [
+     "dill"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, Growing Strawberries in the Home Garden (February 2019)",
+    "url": "https://ccfruitandnuts.ucanr.edu/sites/default/files/2019-02/298489.pdf",
+    "crops": [
+     "strawberry"
+    ]
+   },
+   {
+    "title": "UC Master Gardener Program of Alameda County, Your Alameda County Garden, Month-by-Month",
+    "url": "https://ucanr.edu/site/uc-master-gardener-program-alameda-county/your-alameda-county-garden-month-month",
+    "crops": [
+     "strawberry",
+     "sunflower",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Santa Clara County, Berries",
+    "url": "https://ucanr.edu/site/uc-master-gardeners-santa-clara-county/berries",
+    "crops": [
+     "raspberry"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - May (2025)",
+    "url": "https://ucanr.edu/node/152262",
+    "crops": [
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - June (2025)",
+    "url": "https://ucanr.edu/node/152261",
+    "crops": [
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - September (2025)",
+    "url": "https://ucanr.edu/node/152257",
+    "crops": [
+     "nasturtium"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Monterey & Santa Cruz Counties, What to do in the Garden - October (2025)",
+    "url": "https://ucanr.edu/node/152256",
+    "crops": [
+     "nasturtium"
+    ]
+   }
+  ]
  },
  {
   "id": "ca-south-coast",
@@ -1472,8 +2435,294 @@
      "from": "04-01",
      "to": "06-30"
     }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "03-31"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "07-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "10-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "08-31"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "06-01",
+     "to": "07-31"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-30"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "07-31"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "lavender": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "07-31"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-30"
+    },
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ],
+   "raspberry": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "03-31"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "08-31"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "08-31"
+    },
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "08-31"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "seedIndoors",
+     "from": "03-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "08-31"
+    },
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "08-31"
+    }
+   ],
+   "nasturtium": [
+    {
+     "way": "seedIndoors",
+     "from": "03-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "08-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "12-31"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "UC Cooperative Extension Master Gardeners, Riverside County, MG_09.1.3 Grow Your Own Vegetables (January 2009), Recommended Planting Dates by California region",
+    "url": "https://ucanr.edu/sites/RiversideMG/files/343602.pdf",
+    "crops": [
+     "peas",
+     "radish",
+     "chives"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Ventura County, June/July checklist (2026)",
+    "url": "https://ucanr.edu/sites/default/files/2026-05/VC_MG_Checklists_June_July_2026_Accessible%20(1).pdf",
+    "crops": [
+     "chives",
+     "basil",
+     "dill",
+     "rosemary",
+     "lavender",
+     "sunflower"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners, Fall and Winter Gardening Basics for Los Angeles County",
+    "url": "https://class.ucanr.edu/sites/default/files/2011-11/131791.pdf",
+    "crops": [
+     "chives",
+     "cilantro",
+     "dill",
+     "thyme",
+     "lavender",
+     "strawberry",
+     "nasturtium"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners, Spring & Summer Gardening Basics for Los Angeles County",
+    "url": "https://www.ccfruitandnuts.ucanr.edu/sites/default/files/2011-11/131790.pdf",
+    "crops": [
+     "basil",
+     "cilantro",
+     "dill",
+     "mint",
+     "rosemary",
+     "thyme",
+     "lavender",
+     "strawberry",
+     "raspberry",
+     "sunflower",
+     "zinnia",
+     "marigold",
+     "nasturtium"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Ventura County, August checklist (2026)",
+    "url": "https://ucanr.edu/sites/default/files/2026-08/VC%20MG%20Checklists%20August%202026%20FINAL%20(1).pdf",
+    "crops": [
+     "basil",
+     "sunflower"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Ventura County, February checklist (2025)",
+    "url": "https://ucanr.edu/sites/default/files/2025-02/407068.pdf",
+    "crops": [
+     "rosemary",
+     "thyme"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Ventura County, March checklist (2026)",
+    "url": "https://ucanr.edu/sites/default/files/2026-03/VC%202026%20MAR%20Checklist%20FINAL.pdf",
+    "crops": [
+     "rosemary",
+     "thyme",
+     "sunflower"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Ventura County, Garden checklist December-January",
+    "url": "https://ucanr.edu/site/uc-master-gardeners-ventura-county/article/garden-checklist-december-january",
+    "crops": [
+     "raspberry"
+    ]
+   },
+   {
+    "title": "UCCE Master Gardeners of San Bernardino County, Gardening Tips by month",
+    "url": "https://www.ucanr.edu/node/134869",
+    "crops": [
+     "raspberry"
+    ]
+   }
+  ]
  },
  {
   "id": "ca-valleys",
@@ -1721,8 +2970,280 @@
      "from": "04-01",
      "to": "06-30"
     }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "04-30"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "03-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "seedIndoors",
+     "from": "02-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "07-31"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "02-28"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    },
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "lavender": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "07-20",
+     "to": "08-05"
+    }
+   ],
+   "blueberry": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ],
+   "raspberry": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "03-31"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "07-31"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "07-31"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-31"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-31"
+    }
+   ],
+   "nasturtium": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-31"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "UC Cooperative Extension Master Gardeners, Riverside County, MG_09.1.3 Grow Your Own Vegetables (January 2009), Recommended Planting Dates by California region",
+    "url": "https://ucanr.edu/sites/RiversideMG/files/343602.pdf",
+    "crops": [
+     "peas",
+     "radish",
+     "chives"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Sacramento County, Monthly Vegetable Gardening Tips",
+    "url": "https://ucanr.edu/node/126295",
+    "crops": [
+     "peas"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips for March 2026",
+    "url": "https://www.ucanr.edu/node/166693",
+    "crops": [
+     "chives",
+     "dill",
+     "mint",
+     "thyme",
+     "rosemary",
+     "marigold",
+     "nasturtium"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips for February 2026",
+    "url": "https://ucanr.edu/node/167832",
+    "crops": [
+     "basil",
+     "cilantro",
+     "strawberry"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips for May 2025",
+    "url": "https://class.ucanr.edu/sites/default/files/2025-05/Helpful%20Garden%20Tips%20for%20May%202025.pdf",
+    "crops": [
+     "basil",
+     "sunflower",
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips, June 2026",
+    "url": "https://ucanr.edu/node/168480",
+    "crops": [
+     "basil"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips for July 2026",
+    "url": "https://ucanr.edu/node/169251",
+    "crops": [
+     "basil",
+     "sunflower",
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips October 2025",
+    "url": "https://ucanr.edu/node/168400",
+    "crops": [
+     "cilantro"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips November 2025",
+    "url": "https://www.ucanr.edu/node/168174",
+    "crops": [
+     "cilantro",
+     "rosemary",
+     "lavender"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips for January 2026",
+    "url": "https://ucanr.edu/sites/default/files/2025-12/Helpful%20Garden%20Tips%20for%20January%202026.pdf",
+    "crops": [
+     "strawberry",
+     "blueberry",
+     "raspberry"
+    ]
+   },
+   {
+    "title": "UC Statewide IPM Program, Strawberries: Time to plant (recommended planting dates in California)",
+    "url": "https://ipm.ucanr.edu/home-and-landscape/time-to-plant/",
+    "crops": [
+     "strawberry"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Sacramento County, Backyard Berries: Monthly Tips",
+    "url": "https://www.ucanr.edu/site/uc-master-gardeners-sacramento-county/backyard-berries-monthly-tips",
+    "crops": [
+     "blueberry",
+     "raspberry"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Tulare and Kings County, Helpful Garden Tips for April 2026",
+    "url": "https://ucanr.edu/node/166810",
+    "crops": [
+     "sunflower",
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "UC Master Gardeners of Merced County, Garden To-Dos: June 2026",
+    "url": "https://www.ucanr.edu/node/168415",
+    "crops": [
+     "zinnia"
+    ]
+   }
+  ]
  },
  {
   "id": "ca-desert",
@@ -1928,8 +3449,45 @@
      "from": "01-01",
      "to": "03-31"
     }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "10-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "02-28"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    }
    ]
-  }
+  },
+  "otherSources": [
+   {
+    "title": "UC Cooperative Extension Master Gardeners, Riverside County, MG_09.1.3 Grow Your Own Vegetables (January 2009), Recommended Planting Dates by California region",
+    "url": "https://ucanr.edu/sites/RiversideMG/files/343602.pdf",
+    "crops": [
+     "peas",
+     "radish",
+     "chives"
+    ]
+   }
+  ]
  },
  {
   "id": "tx-south",
@@ -1950,6 +3508,112 @@
      "radish",
      "parsley",
      "peas"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), Vegetables - Fall",
+    "url": "https://txmg.org/cameron/files/Vegetables-Fall.pdf",
+    "crops": [
+     "garlic"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), March To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/March-To-Do-List.pdf",
+    "crops": [
+     "basil",
+     "mint",
+     "rosemary",
+     "lavender"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), May To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/May-To-Do-List-1.pdf",
+    "crops": [
+     "basil",
+     "thyme"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), July To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/July-To-Do-List.pdf",
+    "crops": [
+     "basil",
+     "rosemary",
+     "thyme"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), August To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/August-To-Do-List.pdf",
+    "crops": [
+     "basil",
+     "mint"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), October To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/October-To-Do-List.pdf",
+    "crops": [
+     "basil",
+     "mint",
+     "rosemary",
+     "thyme",
+     "chives"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), January To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/January-Website.pdf",
+    "crops": [
+     "mint",
+     "rosemary",
+     "thyme",
+     "marigold"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), February To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/February-To-Do-List.pdf",
+    "crops": [
+     "mint",
+     "thyme"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), April To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/April-To-Do-List-1.pdf",
+    "crops": [
+     "mint",
+     "rosemary",
+     "marigold"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), June To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/June-To-Do-List.pdf",
+    "crops": [
+     "mint",
+     "rosemary"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), November To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/November-To-Do-List.pdf",
+    "crops": [
+     "mint",
+     "rosemary",
+     "thyme"
+    ]
+   },
+   {
+    "title": "Cameron County Master Gardeners (Texas A&M AgriLife Extension), December To-Do List for Cameron County Yards and Gardens",
+    "url": "https://txmg.org/cameron/files/December-To-Do-List.pdf",
+    "crops": [
+     "mint",
+     "thyme",
+     "marigold"
     ]
    }
   ],
@@ -2213,6 +3877,122 @@
      "way": "seedOutdoors",
      "from": "09-01",
      "to": "09-30"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "08-31"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    },
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "07-31"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-30"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-31"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "lavender": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-30"
     }
    ]
   }
@@ -2910,6 +4690,2435 @@
      "way": "plant",
      "from": "04-20",
      "to": "05-10"
+    }
+   ]
+  }
+ },
+ {
+  "id": "hi-low",
+  "name": "Hawaii",
+  "source": {
+   "title": "Oahu Master Gardeners (UH CTAHR), School Garden Basics: Let's Plant!, Planting Guide, Urban Garden Center (Aug 16, 2011)",
+   "url": "https://www3.ctahr.hawaii.edu/UHMG/downloads/SG-Lets_Plant_2012.pdf"
+  },
+  "otherSources": [
+   {
+    "title": "UH CTAHR, Home Garden Tomato, HGV-5 (May 2004)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/HGV-5.pdf",
+    "crops": [
+     "tomato",
+     "cherry-tomato"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Summer Squash, HGV-15 (January 1997)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/HGV-15.pdf",
+    "crops": [
+     "zucchini"
+    ]
+   },
+   {
+    "title": "University of Hawaii Agricultural Experiment Station, Home Gardening in Hawaii, Bulletin 91 (April 1943), as posted by the UH Master Gardener Program",
+    "url": "https://www3.ctahr.hawaii.edu/UHMG/downloads/UHMGB-91.pdf",
+    "crops": [
+     "bush-beans",
+     "carrot"
+    ]
+   },
+   {
+    "title": "UH CTAHR Urban Garden Center, News From The Urban Garden, vol. 30 (Spring 2016)",
+    "url": "https://www3.ctahr.hawaii.edu/uhmg/Oahu/downloads/Jan-Mar2016news.pdf",
+    "crops": [
+     "peas",
+     "broccoli",
+     "beet",
+     "onion",
+     "cilantro",
+     "parsley"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Carrots, HGV-1 (January 1997)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/HGV-1.pdf",
+    "crops": [
+     "carrot"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Onions: Bulb and Green Bunching, HGV-16 (January 1997)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/HGV-16.pdf",
+    "crops": [
+     "onion"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Garlic Production Guidelines for Hawaii, VC-8 (December 2022)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/VC-8.pdf",
+    "crops": [
+     "garlic"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Small Scale Potato Production in Hawaii (slides, no author or date shown)",
+    "url": "https://gms.ctahr.hawaii.edu/gs/handler/getmedia.ashx?moid=67121&dt=3&g=12",
+    "crops": [
+     "potato",
+     "potato"
+    ]
+   },
+   {
+    "title": "UH CTAHR, Sweetpotato Production Guides for Hawaii, RES-146 (March 1994)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/RES-146.pdf",
+    "crops": [
+     "sweet-potato"
+    ]
+   },
+   {
+    "title": "UH CTAHR, UH Sweet Basil, NPH-3 (May 1998)",
+    "url": "https://www3.ctahr.hawaii.edu/oc/freepubs/pdf/NPH-3.pdf",
+    "crops": [
+     "basil"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "HI"
+   ],
+   "latMin": null,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": 1999.9,
+   "counties": null,
+   "note": "The 2,000 ft line is ours, taken from CTAHR's own low/upland split (HGV-6: uplands are above 2000 feet; Bulletin 91: high is 2,000-3,500 ft). The two planting lists (2011 guide, 2016 newsletter) come from the Oahu Urban Garden Center and state no elevation; using them for low ground on every island is our choice. No source found splits by wet or dry side. Crops grouped under one newsletter sentence: onions, garlic, broccoli, kale, beets, carrots, peas, cilantro, parsley, October through March. Where the 2011 Master Gardener table has the crop, its months were used even if another CTAHR sheet is wider. Exception: cherry tomato, where the table row is a grape tomato (Komohana, Sept-May) and HGV-5 covers all tomatoes. Basil: RES-154 says year-round only below 700 ft and May to October above; NPH-3 says year-round in most locations. Garlic: VC-8 reports success above 500 ft; the Oahu newsletter says Oct-Nov after chilling the cloves. Potato: CTAHR slides say June-Sept is too warm for lowlands and Oahu starts in November. Beans: year-round is stated for all beans (Bulletin 91) and for pole beans (2011 table).",
+   "elevationMinFt": null
+  },
+  "crops": {
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "03-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "10-31"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "04-30"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "04-30"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "03-31"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "12-01",
+     "to": "02-28"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "04-30"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-31"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "07-31"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "12-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "ms-coast",
+  "name": "Mississippi coast",
+  "source": {
+   "title": "Mississippi State University Extension, Mississippi Vegetable Gardener's Guide, P3616 (freeze data 1991–2023)",
+   "url": "https://extension.msstate.edu/sites/default/files/publications/P3616_web.pdf"
+  },
+  "otherSources": [
+   {
+    "title": "MSU Extension, Establishment and Maintenance of Blueberries, P1758",
+    "url": "https://extension.msstate.edu/publications/establishment-and-maintenance-blueberries",
+    "crops": [
+     "blueberry"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "MS"
+   ],
+   "latMin": null,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": [
+    "Hancock",
+    "Harrison",
+    "Jackson"
+   ],
+   "note": "The guide splits the state on county maps by freeze date, not by county name, and we could not read the map. We use its warmest bands: spring Area 1 (last freeze Jan 28 to Feb 15) and fall Area 4 (first freeze Nov 27 to Dec 21). Matching them to the three coastal counties is our reading; MSU's coastal weather stations have first freezes from Nov 26 to Dec 5. Check the map in Figures 2 and 3. Inland counties such as Stone, George and Pearl River are left out.",
+   "elevationMinFt": null
+  },
+  "crops": {
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "05-15"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "03-20",
+     "to": "05-15"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "07-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "05-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-20"
+    }
+   ],
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "06-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "09-01"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-20",
+     "to": "11-01"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "kale": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "04-01"
+    },
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "11-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "11-15"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "03-10"
+    },
+    {
+     "way": "plant",
+     "from": "09-20",
+     "to": "10-10"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-20"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-20",
+     "to": "11-01"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "04-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "12-05"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-20",
+     "to": "11-01"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-25",
+     "to": "12-05"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "01-20",
+     "to": "03-01"
+    },
+    {
+     "way": "plant",
+     "from": "09-10",
+     "to": "09-15"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "04-15",
+     "to": "06-15"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "08-01"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-25",
+     "to": "03-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-20",
+     "to": "08-01"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "03-25",
+     "to": "06-20"
+    },
+    {
+     "way": "plant",
+     "from": "08-10",
+     "to": "08-25"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "05-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-20",
+     "to": "08-10"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "05-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-15",
+     "to": "08-10"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "05-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-15"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "08-01"
+    },
+    {
+     "way": "plant",
+     "from": "08-15",
+     "to": "09-01"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "02-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "plant",
+     "from": "10-15",
+     "to": "11-01"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-10"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "02-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "10-25",
+     "to": "11-15"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "02-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-01"
+    }
+   ],
+   "blueberry": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "02-28"
+    }
+   ]
+  }
+ },
+ {
+  "id": "al-coast",
+  "name": "Alabama coast",
+  "source": {
+   "title": "Alabama Cooperative Extension System, Vegetable Seasons in Alabama",
+   "url": "https://www.aces.edu/blog/topics/lawn-garden/vegetable-seasons-in-alabama/"
+  },
+  "otherSources": [
+   {
+    "title": "Alabama Cooperative Extension System, Grow More Strawberries",
+    "url": "https://www.aces.edu/blog/topics/lawn-garden/grow-more-strawberries/",
+    "crops": [
+     "strawberry"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "AL"
+   ],
+   "latMin": null,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": [
+    "Mobile",
+    "Baldwin"
+   ],
+   "note": "The source gives dates for 'South Alabama' and does not say which counties that means. We use only Mobile and Baldwin, which are on the Gulf. The table does not mark seed or young plants; those are set by the app's usual rule.",
+   "elevationMinFt": null
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-15"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "10-01"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-01"
+    },
+    {
+     "way": "plant",
+     "from": "08-15",
+     "to": "10-01"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "04-01"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "11-01"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "12-01"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-15"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "09-01"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "12-01"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "10-01"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "10-15"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-01"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "10-01"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-15"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "09-01"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-15"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "09-01"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "04-01"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-15",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "06-15",
+     "to": "07-15"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "11-01"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "04-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "10-01"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "07-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-15",
+     "to": "09-15"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-15",
+     "to": "09-01"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "05-15"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "08-15"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "plant",
+     "from": "07-15",
+     "to": "08-15"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "05-01"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "la-south",
+  "name": "South Louisiana",
+  "source": {
+   "title": "LSU AgCenter Horticulture Hints, Southwest Louisiana, Spring 2022",
+   "url": "https://www.lsuagcenter.com/articles/page1649791105807"
+  },
+  "otherSources": [
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southwest Louisiana, Spring 2019",
+    "url": "https://www.lsuagcenter.com/profiles/lblack/articles/page1554225211217",
+    "crops": [
+     "tomato",
+     "cherry-tomato",
+     "bell-pepper",
+     "hot-pepper",
+     "eggplant"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Get It Growing, It's time for fall vegetable gardening (September 2010)",
+    "url": "https://apps.lsuagcenter.com/news_archive/2010/september/get_it_growing/Its-time-for-fall-vegetable-gardening.htm",
+    "crops": [
+     "tomato",
+     "cherry-tomato",
+     "bell-pepper",
+     "hot-pepper",
+     "garlic"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southwest Louisiana, Summer 2021",
+    "url": "https://www.lsuagcenter.com/articles/page1623190303710",
+    "crops": [
+     "bell-pepper",
+     "cucumber",
+     "watermelon",
+     "okra",
+     "zucchini",
+     "sweet-potato"
+    ]
+   },
+   {
+    "title": "LSU AgCenter, Time to get ready for fall vegetable gardening (2024)",
+    "url": "https://www.lsuagcenter.com/articles/page1724096115741",
+    "crops": [
+     "eggplant",
+     "okra",
+     "cucumber",
+     "zucchini",
+     "potato",
+     "bush-beans",
+     "peas",
+     "carrot",
+     "kale",
+     "leaf-lettuce",
+     "beet",
+     "spinach",
+     "garlic"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southwest Louisiana, Summer 2022",
+    "url": "https://www.lsuagcenter.com/articles/page1654621002653",
+    "crops": [
+     "cucumber",
+     "zucchini"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southeast Louisiana, Spring 2019",
+    "url": "https://www.lsuagcenter.com/profiles/lblack/articles/page1554225115425",
+    "crops": [
+     "okra",
+     "pumpkin"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southeast Louisiana, Fall 2021",
+    "url": "https://www.lsuagcenter.com/articles/page1634675307579",
+    "crops": [
+     "bush-beans",
+     "peas",
+     "carrot",
+     "beet",
+     "broccoli",
+     "cabbage",
+     "kale",
+     "leaf-lettuce",
+     "radish",
+     "onion",
+     "garlic"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southwest Louisiana, Winter 2019",
+    "url": "https://www.lsuagcenter.com/profiles/lblack/articles/page1574283357634",
+    "crops": [
+     "broccoli",
+     "cabbage",
+     "kale",
+     "leaf-lettuce"
+    ]
+   },
+   {
+    "title": "LSU AgCenter, Vegetable Gardening in the Fall",
+    "url": "https://www.lsuagcenter.com/articles/page1724701489153",
+    "crops": [
+     "broccoli",
+     "cabbage",
+     "kale",
+     "radish",
+     "spinach",
+     "onion"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southwest Louisiana, Winter 2021",
+    "url": "https://www.lsuagcenter.com/articles/page1640282986327",
+    "crops": [
+     "leaf-lettuce",
+     "radish",
+     "beet",
+     "carrot",
+     "onion",
+     "potato"
+    ]
+   },
+   {
+    "title": "LSU AgCenter, Planting Herb Gardens",
+    "url": "https://www.lsuagcenter.com/profiles/truffin/articles/page1490883319765",
+    "crops": [
+     "basil"
+    ]
+   },
+   {
+    "title": "LSU AgCenter, Enhance meals with homegrown herbs",
+    "url": "https://www.lsuagcenter.com/profiles/rbogren/articles/page1579881304853",
+    "crops": [
+     "basil",
+     "cilantro",
+     "parsley",
+     "dill",
+     "chives"
+    ]
+   },
+   {
+    "title": "LSU AgCenter, Several herbs thrive in the cool season",
+    "url": "https://www.lsuagcenter.com/profiles/rbogren/articles/page1510950386184",
+    "crops": [
+     "mint",
+     "rosemary",
+     "thyme",
+     "lavender"
+    ]
+   },
+   {
+    "title": "LSU AgCenter GNO Gardening (New Orleans area), March 2019",
+    "url": "https://www.lsuagcenter.com/profiles/cdunaway/articles/page1551213678904",
+    "crops": [
+     "sunflower",
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "LSU AgCenter Horticulture Hints, Southwest Louisiana, Spring 2021",
+    "url": "https://www.lsuagcenter.com/profiles/aiverson/articles/page1612290295692",
+    "crops": [
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "LSU AgCenter, Planting Strawberries",
+    "url": "https://www.lsuagcenter.com/articles/page1515531819434",
+    "crops": [
+     "strawberry"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "LA"
+   ],
+   "latMin": null,
+   "latMax": 31.0,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": null,
+   "note": "Pieced together from LSU AgCenter seasonal articles, because the Louisiana Vegetable Planting Guide (Pub. 1980) would not open. The articles say 'south Louisiana', 'southwest', 'southeast' or the whole state and never list parishes. The line at latitude 31, level with the Mississippi border, is ours. Where an article says only 'early' or 'late' in a month, we stop at the last clear date.",
+   "elevationMinFt": null
+  },
+  "crops": {
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "08-31"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "05-31"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "09-15"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "09-15"
+    }
+   ],
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "09-30"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "09-15"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-15"
+    },
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "10-31"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "11-15"
+    }
+   ],
+   "kale": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "11-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "11-15"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "02-28"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "11-15"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "12-15",
+     "to": "12-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "10-15"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "11-30"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "02-15"
+    },
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "09-15"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "06-30"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-15",
+     "to": "09-01"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-01",
+     "to": "07-07"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "07-31"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "03-15",
+     "to": "07-31"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "04-30"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "04-30"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "04-30"
+    }
+   ],
+   "lavender": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "04-30"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "02-28"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "10-15",
+     "to": "11-07"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "09-30"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-30"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-30"
+    }
+   ],
+   "coneflower": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "tx-galveston",
+  "name": "Galveston",
+  "source": {
+   "title": "Texas A&M AgriLife Extension, Recommended Vegetable Varieties for Galveston County, GC-104",
+   "url": "https://galveston.agrilife.org/files/2023/11/GC-104_Recommended_Vegetable_Varieties_GalCo.pdf"
+  },
+  "otherSources": [
+   {
+    "title": "Texas A&M AgriLife Extension, GC-104, earlier edition with the same dates",
+    "url": "https://galveston.agrilife.org/files/2012/03/Recommended-Vegetable-Varieties-for-Galveston-County-Publ.-GC-104-new.pdf",
+    "crops": [
+     "bush-beans",
+     "beet",
+     "broccoli",
+     "carrot",
+     "cucumber",
+     "eggplant",
+     "leaf-lettuce",
+     "okra",
+     "peas",
+     "potato",
+     "sweet-potato",
+     "radish",
+     "spinach"
+    ]
+   },
+   {
+    "title": "Galveston County Master Gardeners newsletter, March/April 2022",
+    "url": "https://txmg.org/galveston/wp-content/blogs.dir/114/files/2022/05/230_Mar_Apr_2022_MG_Newsletter_Small.pdf",
+    "crops": [
+     "basil",
+     "mint",
+     "rosemary",
+     "thyme",
+     "chives",
+     "lavender"
+    ]
+   },
+   {
+    "title": "Galveston County Master Gardeners newsletter, September/October 2021",
+    "url": "https://txmg.org/galveston/wp-content/blogs.dir/114/files/2022/05/227_Sept_Oct_2021_MG_Newsletter_Small.pdf",
+    "crops": [
+     "cilantro",
+     "parsley"
+    ]
+   },
+   {
+    "title": "Galveston County Master Gardeners newsletter, November/December 2021",
+    "url": "https://txmg.org/galveston/wp-content/blogs.dir/114/files/2022/11/MG-Nsltr-_NovDec2021_small.pdf",
+    "crops": [
+     "parsley"
+    ]
+   },
+   {
+    "title": "Galveston County Master Gardeners, herb book, GC-140",
+    "url": "https://txmg.org/galveston/wp-content/blogs.dir/114/files/2023/01/Herb-Book.pdf",
+    "crops": [
+     "dill"
+    ]
+   },
+   {
+    "title": "Galveston County Master Gardeners newsletter, May/June 2020",
+    "url": "https://txmg.org/galveston/files/2022/05/221_May_June_2020_MG_Newsletter_Small.pdf",
+    "crops": [
+     "zinnia",
+     "marigold"
+    ]
+   },
+   {
+    "title": "Galveston County Master Gardeners, Thumbnail Guide for New Gardeners, CG-134",
+    "url": "https://txmg.org/galveston/wp-content/blogs.dir/114/files/2023/01/Thumbnail-Guide.pdf",
+    "crops": [
+     "zinnia"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "TX"
+   ],
+   "latMin": null,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": [
+    "Galveston"
+   ],
+   "note": "The source is for Galveston County only. It does not cover Harris, Brazoria, Chambers or Matagorda counties.",
+   "elevationMinFt": null
+  },
+  "crops": {
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-20"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-10",
+     "to": "09-10"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-05"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "11-15"
+    }
+   ],
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "03-15"
+    },
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "11-15"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-01"
+    },
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "11-15"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-10",
+     "to": "03-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "11-20"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-15",
+     "to": "06-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-10"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-15",
+     "to": "09-30"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "plant",
+     "from": "07-01",
+     "to": "07-15"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-15"
+    }
+   ],
+   "kale": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-10",
+     "to": "09-10"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-10",
+     "to": "04-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "11-01"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "04-01",
+     "to": "06-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "09-10"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "02-28"
+    }
+   ],
+   "peas": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-15",
+     "to": "12-30"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-01"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "05-01"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-01"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-01"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "04-15",
+     "to": "06-01"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-15"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "12-01"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-15",
+     "to": "03-01"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "12-01"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-10"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "07-15",
+     "to": "09-01"
+    }
+   ],
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-10"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-01"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-10"
+    },
+    {
+     "way": "plant",
+     "from": "08-01",
+     "to": "09-01"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "04-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-10",
+     "to": "09-10"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "04-30"
+    }
+   ],
+   "mint": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "lavender": [
+    {
+     "way": "plant",
+     "from": "04-01",
+     "to": "04-30"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "11-30"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "seedOutdoors",
+     "from": "06-01",
+     "to": "06-30"
+    },
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-15"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "06-01",
+     "to": "06-30"
+    }
+   ]
+  }
+ },
+ {
+  "id": "tx-harris",
+  "name": "Houston",
+  "source": {
+   "title": "Harris County Master Gardeners (Texas A&M AgriLife Extension), Urban Dirt, September 2023",
+   "url": "https://txmg.org/hcmga/files/2023/09/SeptemberUrbanDirt.pdf"
+  },
+  "otherSources": [
+   {
+    "title": "Texas AgriLife Extension, Herbs for Harris County, HC-GFS-08-002 (2008)",
+    "url": "https://harris.agrilife.org/files/2011/05/herbs.pdf",
+    "crops": [
+     "garlic"
+    ]
+   },
+   {
+    "title": "Harris County Master Gardeners, Urban Dirt, October 2022",
+    "url": "https://txmg.org/hcmga/files/2022/10/2022-10-hcmga-urban-dirt.pdf",
+    "crops": [
+     "thyme"
+    ]
+   }
+  ],
+  "where": {
+   "states": [
+    "TX"
+   ],
+   "latMin": null,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": [
+    "Harris"
+   ],
+   "note": "PARTIAL: nine crops, mostly fall and winter. It has no tomato, pepper, cucumber or other spring crop, so other crops still need the count from frost. The county's own planting chart marks months with coloured cells we could not read.",
+   "elevationMinFt": null
+  },
+  "crops": {
+   "broccoli": [
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "10-31"
+    }
+   ],
+   "cabbage": [
+    {
+     "way": "plant",
+     "from": "09-15",
+     "to": "10-31"
+    }
+   ],
+   "beet": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "12-01",
+     "to": "12-31"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "12-31"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "02-28"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "03-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "09-01",
+     "to": "10-31"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ]
+  }
+ },
+ {
+  "id": "tx-aransas",
+  "name": "The Texas Coastal Bend",
+  "source": {
+   "title": "Aransas/San Patricio Master Gardeners (Texas A&M AgriLife Extension), In Our Coastal Garden, revised May 2018",
+   "url": "https://txmg.org/aransas/files/2018/06/In-Our-Coastal-Garden.pdf"
+  },
+  "otherSources": [],
+  "where": {
+   "states": [
+    "TX"
+   ],
+   "latMin": null,
+   "latMax": null,
+   "lonMin": null,
+   "lonMax": null,
+   "elevationMaxFt": null,
+   "counties": [
+    "Aransas",
+    "San Patricio"
+   ],
+   "note": "The guide is written for Aransas and San Patricio counties. Corpus Christi is in Nueces County, across the bay, and is not named, so it is left out. Dates are whole months from a monthly checklist.",
+   "elevationMinFt": null
+  },
+  "crops": {
+   "tomato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-28"
+    }
+   ],
+   "cherry-tomato": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-28"
+    }
+   ],
+   "bell-pepper": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "hot-pepper": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "eggplant": [
+    {
+     "way": "plant",
+     "from": "02-01",
+     "to": "02-28"
+    },
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "corn": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "cucumber": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-31"
+    }
+   ],
+   "zucchini": [
+    {
+     "way": "seedOutdoors",
+     "from": "03-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "bush-beans": [
+    {
+     "way": "seedOutdoors",
+     "from": "02-01",
+     "to": "03-31"
+    }
+   ],
+   "leaf-lettuce": [
+    {
+     "way": "seedOutdoors",
+     "from": "01-01",
+     "to": "03-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "09-01",
+     "to": "09-30"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "11-30"
+    },
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    }
+   ],
+   "kale": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    }
+   ],
+   "potato": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    }
+   ],
+   "onion": [
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "okra": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "sweet-potato": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "pumpkin": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "watermelon": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "carrot": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "radish": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "spinach": [
+    {
+     "way": "seedOutdoors",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "garlic": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "strawberry": [
+    {
+     "way": "plant",
+     "from": "11-01",
+     "to": "11-30"
+    }
+   ],
+   "basil": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "cilantro": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "rosemary": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "10-31"
+    }
+   ],
+   "dill": [
+    {
+     "way": "seedOutdoors",
+     "from": "10-01",
+     "to": "11-30"
+    }
+   ],
+   "chives": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-30"
+    }
+   ],
+   "thyme": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-30"
+    }
+   ],
+   "parsley": [
+    {
+     "way": "plant",
+     "from": "10-01",
+     "to": "11-30"
+    },
+    {
+     "way": "plant",
+     "from": "01-01",
+     "to": "01-31"
+    }
+   ],
+   "marigold": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    }
+   ],
+   "sunflower": [
+    {
+     "way": "seedOutdoors",
+     "from": "05-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
+    }
+   ],
+   "zinnia": [
+    {
+     "way": "plant",
+     "from": "05-01",
+     "to": "05-31"
+    },
+    {
+     "way": "seedOutdoors",
+     "from": "08-01",
+     "to": "08-31"
     }
    ]
   }

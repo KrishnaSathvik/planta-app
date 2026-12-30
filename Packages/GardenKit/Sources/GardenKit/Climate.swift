@@ -16,12 +16,15 @@ public struct Station: Codable, Hashable, Identifiable, Sendable {
 
 /// A published planting calendar, for places where counting from frost goes wrong.
 public struct PlantingCalendar: Codable, Hashable, Identifiable, Sendable {
-    public struct Where: Codable, Hashable, Sendable { public var states: [String], latMin: Double?, latMax: Double?, lonMin: Double?, lonMax: Double?, elevationMaxFt: Double?, counties: [String]?, note: String? }
+    public struct Where: Codable, Hashable, Sendable { public var states: [String], latMin: Double?, latMax: Double?, lonMin: Double?, lonMax: Double?, elevationMinFt: Double?, elevationMaxFt: Double?, counties: [String]?, note: String? }
     public struct Slot: Codable, Hashable, Sendable { public var way: Way, from: MonthDay, to: MonthDay }
     public var id: String, name: String, source: Source, otherSources: [Source]?, area: Where, crops: [String: [Slot]]
     enum CodingKeys: String, CodingKey { case id, name, source, otherSources, area = "where", crops }
     func covers(state: String, county: String?, lat: Double, lon: Double, elevation: Double?) -> Bool {
         guard area.states.contains(state) else { return false }
+        // High ground has its own dates, and only counts when we know how high it is.
+        if let a = area.elevationMinFt { guard let e = elevation, e >= a else { return false } }
+        if let list = area.counties, !list.isEmpty, county == nil, area.latMin == nil, area.latMax == nil { return false }
         if let list = area.counties, !list.isEmpty, let c = county?.replacingOccurrences(of: " County", with: "") {
             guard list.contains(c) else { return false }
             if c == "Riverside" { return id == "ca-desert" ? lon > -116.7 : lon <= -116.7 }
@@ -32,6 +35,11 @@ public struct PlantingCalendar: Codable, Hashable, Identifiable, Sendable {
         if let a = area.elevationMaxFt, let e = elevation, e > a { return false }
         return true
     }
+    /// Who published the dates for one plant here.
+    public func sources(for plant: String) -> [Source] {
+        guard let s = crops[plant], !s.isEmpty else { return [] }
+        let a = (otherSources ?? []).filter { $0.crops?.contains(plant) ?? false }; return a.isEmpty ? [source] : a
+    }
 }
 
 /// What the app knows about growing at one address.
@@ -41,12 +49,12 @@ public struct Climate: Codable, Hashable, Sendable {
     public var calendar: PlantingCalendar? { calendarID.flatMap { id in Library.shared.calendars.first { $0.id == id } } }
 
     /// The nearest station that came with the app. Mountains change things quickly, so a closer one is looked up online when there is a connection.
-    public static func at(lat: Double, lon: Double, state: String, county: String? = nil, in lib: Library = .shared, extra: [Station] = []) -> Climate {
+    public static func at(lat: Double, lon: Double, state: String, county: String? = nil, elevation: Double? = nil, in lib: Library = .shared, extra: [Station] = []) -> Climate {
         let all = extra + lib.stations, same = all.filter { $0.state == state }
         func near(_ a: [Station]) -> Station? { a.min { $0.miles(to: lat, lon) < $1.miles(to: lat, lon) } }
         var s = near(all)!
         if let t = near(same), t.miles(to: lat, lon) < s.miles(to: lat, lon) * 1.5 + 15 { s = t }
-        let c = lib.calendars.first { $0.covers(state: state, county: county, lat: lat, lon: lon, elevation: s.elevationFt) }
+        let c = lib.calendars.first { $0.covers(state: state, county: county, lat: lat, lon: lon, elevation: elevation ?? s.elevationFt) }
         return Climate(station: s, miles: s.miles(to: lat, lon), calendarID: c?.id)
     }
     /// True when the app has checked planting dates for this place.
