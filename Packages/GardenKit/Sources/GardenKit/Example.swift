@@ -24,14 +24,14 @@ public enum Example {
         add(tomato, "tomato", "Celebrity", 70, bed, 2, .plant, D(5, 12), [Spot(x: 12, y: 29, r: 12), Spot(x: 36, y: 29, r: 12)]) { $0.flowering = D(6, 12) }
         add(pepper, "bell-pepper", "California Wonder", 75, bed, 3, .plant, D(5, 18), [Spot(x: 9, y: 50, r: 8), Spot(x: 24, y: 50, r: 8), Spot(x: 39, y: 50, r: 8)]) { $0.flowering = D(6, 28) }
         add(basil, "basil", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 65, r: 6), Spot(x: 41, y: 65, r: 6)])
-        add(marigold, "marigold", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 7, y: 78, r: 6), Spot(x: 41, y: 78, r: 6)])
+        add(marigold, "marigold", nil, nil, bed, 2, .plant, D(5, 20), [Spot(x: 6.5, y: 77, r: 6), Spot(x: 41.5, y: 77, r: 6)])
         add(cherry, "cherry-tomato", "Sungold", 57, pots, 1, .plant, D(5, 12), []) { $0.flowering = D(6, 5) }
         add(strawberry, "strawberry", "Albion", nil, pots, 2, .plant, D(4, 10), []) { $0.flowering = D(5, 25) }
         add(mint, "mint", nil, nil, pots, 1, .plant, D(4, 24), [])
         add(snake, "snake-plant", nil, nil, sill, 1, .plant, D(2, 6, -1), [])
         add(pothos, "pothos", nil, nil, sill, 1, .plant, D(9, 12, -1), [])
         // Meant to start in June, and slipped.
-        add(broccoli, "broccoli", nil, nil, bed, 2, .seedIndoors, D(6, 18), [Spot(x: 15.5, y: 87, r: 8.5), Spot(x: 32.5, y: 87, r: 8.5)], started: false)
+        add(broccoli, "broccoli", nil, nil, bed, 2, .seedIndoors, D(6, 18), [Spot(x: 16, y: 87.5, r: 8), Spot(x: 32, y: 87.5, r: 8)], started: false)
         add(carrot, "carrot", "Danvers", 75, bed, 32, .seedOutdoors, D(7, 26), [Spot(x: 18.5, y: 67, r: 6, n: 16), Spot(x: 29.5, y: 67, r: 6, n: 16)], started: false)
         // Spring crops that are done, and last year.
         add(id(24), "leaf-lettuce", "Black Seeded Simpson", 46, bed, 8, .seedOutdoors, D(3, 20), [Spot(x: 12, y: 86, r: 6), Spot(x: 24, y: 86, r: 6), Spot(x: 36, y: 86, r: 6)]) { $0.sprouted = D(3, 29); $0.ended = D(6, 8); $0.ending = .harvested }

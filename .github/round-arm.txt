@@ -1,1 +1,1 @@
-tall-light:widgets,winter-today,season,start-6-plan,plan-2-result tall-dark:widgets phone-light:widgets,today,plant-now,bed,help tall-big watch
+tall-light tall-dark phone-light phone-dark tall-big watch
