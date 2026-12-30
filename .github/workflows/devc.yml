@@ -29,3 +29,4 @@ jobs:
               gh api repos/$GITHUB_REPOSITORY/check-runs --input ../c.json --jq .id
             else idle=$((idle+1)); [ $idle -gt 150 ] && break; sleep 8; fi
           done
+# 2026-12-30 second pass
