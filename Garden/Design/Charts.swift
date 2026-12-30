@@ -102,7 +102,7 @@ struct WeekTemps: View {
                 }
             }
         }
-        .accessibilityLabel("Highs and lows for the week")
+        .dynamicTypeSize(...DynamicTypeSize.xLarge).accessibilityLabel("Highs and lows for the week")
     }
 }
 

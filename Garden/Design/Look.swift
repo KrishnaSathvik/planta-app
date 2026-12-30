@@ -19,7 +19,7 @@ enum Brand {
 struct MainButton: ButtonStyle {
     @Environment(\.isEnabled) private var on
     func makeBody(configuration c: Configuration) -> some View {
-        c.label.font(.semi(17)).multilineTextAlignment(.center)
+        c.label.font(.semi(17)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
             .foregroundStyle(on ? Ink.onGreen : Ink.sub)
             .frame(maxWidth: .infinity, minHeight: 28).padding(.vertical, 12).padding(.horizontal, 16)
             .background(on ? Ink.greenFill : Ink.soft, in: .rect(cornerRadius: 16, style: .continuous))
@@ -28,7 +28,7 @@ struct MainButton: ButtonStyle {
 }
 struct SoftButton: ButtonStyle {
     func makeBody(configuration c: Configuration) -> some View {
-        c.label.font(.semi(17)).multilineTextAlignment(.center).foregroundStyle(Ink.main)
+        c.label.font(.semi(17)).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true).foregroundStyle(Ink.main)
             .frame(maxWidth: .infinity, minHeight: 28).padding(.vertical, 12).padding(.horizontal, 16)
             .background(Ink.soft, in: .rect(cornerRadius: 16, style: .continuous))
             .opacity(c.isPressed ? 0.7 : 1).contentShape(.rect)

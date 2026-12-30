@@ -160,6 +160,7 @@ struct Mosaic: View {
 
 /// A plant with how long its window stays open, as a bar that runs out.
 struct PickRow: View {
+    @Environment(\.dynamicTypeSize) private var type
     let pick: Pick, today: Day
     var body: some View {
         let s = pick.timing.say(today)
@@ -167,11 +168,12 @@ struct PickRow: View {
             HStack(spacing: 14) {
                 PhotoView(.asset(pick.plant.id)).frame(width: 76, height: 76).clipShape(.rect(cornerRadius: 18, style: .continuous))
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(alignment: .firstTextBaseline) { Text(pick.plant.short).font(.semi(17)).foregroundStyle(Ink.main); Spacer(minLength: 6); Stamp(until ?? s.text, until == nil ? s.color : Ink.greenText) }
+                    let line = type.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+                    line { Text(pick.plant.short).font(.semi(17)).foregroundStyle(Ink.main); if !type.isAccessibilitySize { Spacer(minLength: 6) }; Stamp(until ?? s.text, until == nil ? s.color : Ink.greenText) }
                     GeometryReader { g in
                         ZStack(alignment: .leading) { Capsule().fill(Ink.soft); Capsule().fill(until != nil || s.color == Ink.greenText ? Ink.green : Ink.orange).frame(width: max(8, g.size.width * left)) }
                     }.frame(height: 7)
-                    Text(pick.harvest.map { pick.plant.kind == .flower ? "Flowers from \(Say.about($0.from))" : "\(way)Pick from \(Say.about($0.from))" } ?? pick.plant.blurb).font(.read(14, .footnote)).foregroundStyle(Ink.sub).lineLimit(1)
+                    Text(pick.harvest.map { pick.plant.kind == .flower ? "Flowers from \(Say.about($0.from))" : "\(way)Pick from \(Say.about($0.from))" } ?? pick.plant.blurb).font(.read(14, .footnote)).foregroundStyle(Ink.sub).lineLimit(type.isAccessibilitySize ? 3 : 1).multilineTextAlignment(.leading)
                 }
             }.contentShape(.rect)
         }.buttonStyle(Press())
