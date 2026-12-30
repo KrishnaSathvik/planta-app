@@ -57,6 +57,12 @@ public struct Climate: Codable, Hashable, Sendable {
         let c = lib.calendars.first { $0.covers(state: state, county: county, lat: lat, lon: lon, elevation: elevation ?? s.elevationFt) }
         return Climate(station: s, miles: s.miles(to: lat, lon), calendarID: c?.id)
     }
+    private static func room(_ id: String) -> Climate { Climate(station: Station(id: id, name: "Inside", state: "", lat: 39.8, lon: -98.6, elevationFt: nil, lastFrost: nil, firstFrost: nil, high: Array(repeating: 72, count: 12), low: Array(repeating: 65, count: 12), rain: Array(repeating: 0, count: 12)), miles: 0, calendarID: nil) }
+    /// On a windowsill or in a room there is no frost, no rain and no planting season.
+    public static let indoors = room("inside")
+    /// For someone who hasn't said where they garden, because their plants all live inside.
+    public static let nowhere = room("nowhere")
+    var inside: Bool { station.id == "inside" }
     /// True when the app has checked planting dates for this place.
     public var hasDates: Bool { calendar != nil || (lastFrost(2027) != nil && firstFrost(2027) != nil) }
     public func lastFrost(_ year: Int) -> Day? { station.lastFrost?.usual?.on(year) }

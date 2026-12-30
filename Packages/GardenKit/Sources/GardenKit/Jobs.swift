@@ -17,7 +17,7 @@ public enum Jobs {
         var out: [Job] = []
         out += cold(d, g, w) + heat(d, g, w)
         for s in g.here { if let j = water(s, d, g, w) { out.append(j) } }
-        for p in g.current { out += forPlanting(p, d, g, w, c) }
+        for p in g.current { out += forPlanting(p, d, g, w, g.climate(for: p) ?? c) }
         for t in g.troubles where t.closed == nil { if let n = t.next, n <= d, let p = g.planting(t.plantingID), p.ended == nil {
             let name = t.problemID.flatMap { Library.shared.problem($0)?.name.lowercased() }
             out.append(Job(id: "look-\(t.id)-\(n)", kind: .look, title: "See how your \(p.plant?.many ?? "plant") \(p.plant?.be ?? "is") doing", why: name.map { "You saw \($0) \(Say.ago(t.started, from: d)). Is it better?" } ?? "You saw a problem \(Say.ago(t.started, from: d)).", due: n, weight: 70, plantings: [p.id], spaceID: p.spaceID, plantID: p.plantID, troubleID: t.id))
@@ -71,7 +71,7 @@ public enum Jobs {
         guard let k = Water.check(s, g, w, on: d) else { return nil }
         let name = s.name.lowercased()
         switch k.call {
-        case .water(_, let gal): return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Water the \(name)", why: "\(k.last.map { "Last watered \(Say.ago($0, from: d)). " } ?? "")It’s had \(Say.number(k.had)) of the \(Say.number(k.need)) \(k.need <= 1.04 ? "inch" : "inches") it needs. Give it about \(Say.gallons(gal)).", due: d, weight: 80, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
+        case .water(_, let gal): return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Water the \(name)", why: k.last == nil && k.had < 1 ? "Rain gave it \(Say.number(k.had)) of the \(Say.number(k.need)) \(k.need <= 1.04 ? "inch" : "inches") it needs. If you haven’t watered this week, give it about \(Say.gallons(gal))." : "\(k.last.map { "Last watered \(Say.ago($0, from: d)). " } ?? "")It’s had \(Say.number(k.had)) of the \(Say.number(k.need)) \(k.need <= 1.04 ? "inch" : "inches") it needs. Give it about \(Say.gallons(gal)).", due: d, weight: 80, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
         case .feel: return Job(id: "water-\(s.id)-\(d)", kind: .water, title: "Check the \(name)", why: "\((w?[d]?.high ?? g.climate?.usualHigh(d) ?? 70) >= 80 ? "Pots dry out fast in the heat. " : "")If the top inch is dry, water until it runs out the bottom.", due: d, weight: 65, plantings: g.inSpace(s.id).filter(\.active).map(\.id), spaceID: s.id, plantID: g.inSpace(s.id).first(where: \.active)?.plantID)
         default: return nil
         }
@@ -87,7 +87,7 @@ public enum Jobs {
             guard let open else { return [Job(id: "missed-\(p.id)-\(p.planned)", kind: .missed, title: "\(Say.capital(q.many)) didn’t get started", why: late(q, p, d, c), due: p.planned, weight: 75, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }
             let left = open - d, tail = left <= 14 ? " You have \(left == 0 ? "today" : Say.span(left)) left for this." : ""
             switch p.way {
-            case .plant: out.append(Job(id: "plant-\(p.id)", kind: .plant, title: q.indoor ? "Bring home \(p.count > 1 ? q.many : "a \(q.name.lowercased())")" : "Plant \(p.count > 1 || q.many == q.name.lowercased() ? "\(p.count) \(q.one) \(word(q, p.count))" : "a \(q.one) plant")", why: "\(open - d > 14 ? "It’s a good time." : "It’s time.")\(tail)", due: p.planned, until: open, weight: left <= 5 ? 90 : 72, plantings: [p.id], spaceID: p.spaceID, plantID: q.id, steps: q.how.map { "\($0.title). \($0.text)" }))
+            case .plant: out.append(Job(id: "plant-\(p.id)", kind: .plant, title: q.indoor ? "Bring home \(p.count > 1 ? q.many : "a \(q.name.lowercased())")" : "Plant \(p.count > 1 || q.many == q.name.lowercased() ? "\(p.count) \(q.one) \(word(q, p.count))" : "a \(q.one) plant")", why: q.indoor || c.inside ? "Any time of year is fine." : t == .unknown ? "We don’t have checked dates for it here, so ask locally if now is a good time." : "\(open - d > 14 ? "It’s a good time." : "It’s time.")\(tail)", due: p.planned, until: open, weight: left <= 5 ? 90 : 72, plantings: [p.id], spaceID: p.spaceID, plantID: q.id, steps: q.how.map { "\($0.title). \($0.text)" }))
             case .seedOutdoors: out.append(Job(id: "sow-\(p.id)", kind: .sow, title: "Sow \(q.one == q.name.lowercased() ? q.one : q.one) seeds", why: "\(q.seedDepth.map { "\(Say.capital(Say.inches($0))) deep, straight in the soil." } ?? "Straight in the soil.")\(tail)", due: p.planned, until: open, weight: left <= 5 ? 90 : 72, plantings: [p.id], spaceID: p.spaceID, plantID: q.id, steps: q.how.map { "\($0.title). \($0.text)" }))
             case .seedIndoors: out.append(Job(id: "sowin-\(p.id)", kind: .sowInside, title: "Start \(q.one) seeds inside", why: "They need about \(q.weeksInside) weeks indoors before they go out.\(tail)", due: p.planned, until: open, weight: 72, plantings: [p.id], spaceID: p.spaceID, plantID: q.id))
             }
@@ -103,14 +103,16 @@ public enum Jobs {
             let rain = w?[d + 1].map { $0.rain >= 0.5 && $0.chance >= 0.5 } ?? false || w?[d].map { !$0.seen && $0.rain >= 0.5 && $0.chance >= 0.5 } ?? false
             let gap = q.pickOften || (rain && splits) ? 2 : q.keepsGiving ? 5 : 7
             if last == nil || (q.pickWeeks ?? 1) > 1 || q.keepsGiving, d - (last ?? h.from - gap) >= gap {
-                let first = last == nil && d - h.from < 4
+                let first = last == nil && p.added == nil && d - h.from < 4
                 out.append(Job(id: "pick-\(p.id)-\(last?.description ?? "first")", kind: .pick, title: rain && splits ? "Pick ripe \(q.many) before the rain" : first ? "Look for your first \(q.many)" : "Pick your \(q.many)", why: rain && splits ? "A soaking can split them." : q.pickOften ? "Picking often keeps more coming." : q.ready?.signs.first.map { "Look for: \($0.prefix(1).lowercased() + $0.dropFirst())." } ?? "They should be ready.", due: (last ?? h.from - gap) + gap, weight: rain && splits ? 95 : 78, plantings: [p.id], spaceID: p.spaceID, plantID: q.id, steps: (q.ready?.signs.map { "Ready when: \($0.prefix(1).lowercased() + $0.dropFirst())." } ?? []) + [q.ready?.how, q.ready?.keep.map { "Keeps: \($0)" }].compactMap { $0 }))
             }
         }
         if grow.stage != .ready || q.fruits, grow.stage != .finished {
             for care in q.care where !Plant.covered.contains(care.id) { guard let from = care.fromDay, !p.inTray else { continue }
                 let first = p.outside + from; guard d >= first, care.until.map({ d <= p.outside + $0 }) ?? true else { continue }
-                let done = g.entries.filter { $0.plantingID == p.id && $0.task == care.id }.map(\.day).max()
+                // What was due before the app knew the plant has been seen to, or it no longer matters.
+                if let a = p.added, care.every == nil, first <= a { continue }
+                let done = g.entries.filter { $0.plantingID == p.id && $0.task == care.id }.map(\.day).max() ?? (first <= (p.added ?? first - 1) ? p.added : nil)
                 let due: Day; if let done { guard let e = care.every else { continue }; due = done + e } else { due = first; if care.every == nil, d - first > 21 { continue } }
                 guard d >= due else { continue }
                 // A round that was never logged shouldn't pile up: ask once per round.

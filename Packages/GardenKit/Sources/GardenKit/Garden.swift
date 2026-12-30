@@ -22,6 +22,9 @@ public struct Space: Codable, Hashable, Identifiable, Sendable {
 public struct Place: Codable, Hashable, Identifiable, Sendable {
     public var id = UUID(), name: String, city: String, state: String, county: String?, lat: Double, lon: Double, climate: Climate
     public init(name: String, city: String, state: String, county: String? = nil, lat: Double, lon: Double, climate: Climate) { self.name = name; self.city = city; self.state = state; self.county = county; self.lat = lat; self.lon = lon; self.climate = climate }
+    /// Plants that live inside don't need a town, so nobody is asked for one until they grow something outside.
+    public static func unset() -> Place { Place(name: "Home", city: "", state: "", lat: 39.8, lon: -98.6, climate: .nowhere) }
+    public var known: Bool { !city.isEmpty }
 }
 
 public struct Spot: Codable, Hashable, Sendable { public var x: Double, y: Double, r: Double // centre and radius in inches
@@ -40,6 +43,8 @@ public struct Planting: Codable, Hashable, Identifiable, Sendable {
     public var sprouted: Day?, sproutedCount: Int?, seedsSown: Int?
     public var flowering: Day?, ended: Day?, ending: Ending?
     public var nickname: String?, seedID: UUID?
+    /// The day it was entered when it was already growing by then. Its start date is a guess.
+    public var added: Day?
     public init(id: UUID = UUID(), plantID: String, variety: String? = nil, varietyDays: Int? = nil, spaceID: UUID, count: Int, spots: [Spot] = [], way: Way, planned: Day, started: Day? = nil) { self.id = id; self.plantID = plantID; self.variety = variety; self.varietyDays = varietyDays; self.spaceID = spaceID; self.count = count; self.spots = spots; self.way = way; self.planned = planned; self.started = started }
     public var active: Bool { started != nil && ended == nil }
     public var waiting: Bool { started == nil && ended == nil }
@@ -108,6 +113,10 @@ public struct Garden: Codable, Hashable, Sendable {
     public init() {}
     public var place: Place? { places.first { $0.id == placeID } ?? places.first }
     public var climate: Climate? { place?.climate }
+    /// What a planting lives in: the weather outside, or the steady warmth of a room.
+    public func climate(for p: Planting) -> Climate? { space(p.spaceID)?.indoors == true ? .indoors : climate }
+    /// Every spot here is inside, so frost, rain and planting seasons don't matter.
+    public var allInside: Bool { !here.isEmpty && here.allSatisfy(\.indoors) }
     public var here: [Space] { let p = place?.id; return spaces.filter { $0.placeID == p && !$0.closed } }
     public func space(_ id: UUID?) -> Space? { spaces.first { $0.id == id } }
     public func planting(_ id: UUID?) -> Planting? { plantings.first { $0.id == id } }

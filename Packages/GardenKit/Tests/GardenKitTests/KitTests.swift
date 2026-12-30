@@ -184,3 +184,44 @@ let jc = place("Jefferson City", "MO")
         let s = WeatherSources.stations(Data(#"[{"STATION":"USW00003963","LONGITUDE":" -92.1558","ELEVATION":" 174.7","LATITUDE":" 38.5911","ANN-TMIN-PRBLST-T32FP10":" 04/24","ANN-TMIN-PRBLST-T32FP50":"   04/10","ANN-TMIN-PRBLST-T32FP90":" 03/27","NAME":"JEFFERSON CITY MEM AP, MO US","ANN-TMIN-PRBFST-T32FP10":"10/12","ANN-TMIN-PRBFST-T32FP50":"   10/26","ANN-TMIN-PRBFST-T32FP90":"11/08"}]"#.utf8), state: "MO", lat: 38.58, lon: -92.17); #expect(s.count == 1 && s[0].name == "Jefferson City" && s[0].lastFrost?.usual == MonthDay(4, 10) && s[0].lastFrost?.early == MonthDay(3, 27) && s[0].firstFrost?.late == MonthDay(11, 8))
     }
 }
+
+/// The people who open the app for the first time.
+@Suite struct FirstDay {
+    func garden(_ kinds: [SpaceKind], _ p: Place) -> Garden { var g = Garden(); g.places = [p]; g.placeID = p.id; g.spaces = kinds.map { Space(placeID: p.id, name: "\($0)", kind: $0) }; return g }
+    func town(_ n: String, _ st: String) -> Place { let c = place(n, st); return Place(name: "Home", city: n, state: st, lat: c.station.lat, lon: c.station.lon, climate: c) }
+    @Test func houseplantsNeedNoTown() {
+        var g = garden([.room, .sill], .unset()); let d = Day(2027, 1, 5)
+        #expect(g.allInside && g.place?.known == false && g.climate?.lastFrost(2027) == nil)
+        let plan = Plan.make(["snake-plant", "basil", "tomato", "dill"], g, spaces: g.spaces, on: d)
+        #expect(Set(plan.rows.map(\.plant.id)) == ["snake-plant", "basil", "dill"] && plan.rows.allSatisfy { $0.planting.planned == d }, "a windowsill pot can start in January"); #expect(plan.left.map(\.reason) == [.spot])
+        // Plants they already have get a first check today, and nothing about frost or planting.
+        for id in ["monstera", "pothos"] { g.plantings.append(lib[id]!.already(.growing, in: g.spaces[0], count: 1, on: d)) }
+        let j = Jobs.on(d, g, nil); print(j.map { "\($0.title): \($0.why)" }); #expect(j.count == 1 && j[0].kind == .water)
+        g.entries.append(Entry(day: d, kind: .watered, spaceID: g.spaces[0].id)); #expect(Jobs.on(d, g, nil).isEmpty)
+        for q in Ask.ideasInside { let a = Ask.answer(q, g, nil, on: d); print(q, "->", a.text, a.more ?? ""); #expect(a.known, "\(q)") }
+        #expect(Ask.answer("When do I plant tomatoes?", g, nil, on: d).act == .place); #expect(Ask.answer("What can I plant today?", g, nil, on: d).act == .place)
+        // An outdoor plant never gets a made-up date.
+        if case .unknown = lib["tomato"]!.timing(g.climate!, on: d) {} else { Issue.record("no town, no dates") }
+        #expect(Picks.now(g.climate!, on: d, spaces: []).isEmpty)
+    }
+    @Test func alreadyGrowingIsNotAJobToPlant() {
+        var g = garden([.bed], town("Jefferson City", "MO")); let d = Day(2027, 7, 1)
+        for (id, far) in [("tomato", FarAlong.growing), ("leaf-lettuce", .picking), ("carrot", .small), ("strawberry", .growing)] { g.plantings.append(lib[id]!.already(far, in: g.spaces[0], count: 2, on: d)) }
+        #expect(g.growing.count == 4 && g.current.allSatisfy { !$0.waiting })
+        let j = Jobs.on(d, g, Example.weather(d)); for x in j { print(x.title, "|", x.why) }
+        #expect(!j.contains { [.plant, .sow, .sowInside, .missed, .over, .sprouts, .care].contains($0.kind) }); #expect(j.contains { $0.kind == .pick && $0.title == "Pick your lettuce" }, "\(j.map(\.title))")
+        let c = g.climate!; #expect(g.plantings[0].growth(on: d, c).stage < .ready && g.plantings[1].growth(on: d, c).stage == .ready)
+        #expect(g.plantings[0].expected(c)!.from > d + 20)
+        // A save made before this existed still opens.
+        let old = try! JSONEncoder().encode(Example.garden()); #expect((try? JSONDecoder().decode(Garden.self, from: old)) != nil)
+    }
+    @Test func honoluluAndMiamiInJanuary() {
+        for (n, st) in [("Honolulu", "HI"), ("Miami", "FL")] {
+            let g = garden([.bed], town(n, st)), d = Day(2027, 1, 5), p = Plan.make(["tomato", "basil", "leaf-lettuce", "carrot"], g, spaces: g.spaces, on: d)
+            for r in p.rows { print(n, r.plant.id, r.planting.way, r.planting.planned, r.window.map { Say.range($0.from, $0.to) } ?? "") }; for l in p.left { print(n, "left", l.plant.id, l.why) }
+            #expect(p.rows.count == 4, "\(n)")
+        }
+        let g = garden([.bed], town("Honolulu", "HI")), p = Plan.make(["okra", "mint"], g, spaces: g.spaces, on: Day(2027, 1, 5)); #expect(p.rows.isEmpty && p.left.allSatisfy { $0.reason == .dates })
+        #expect(Ask.answer("Can I grow curry leaves here?", g, nil, on: Day(2027, 1, 5)).more?.contains("cold") != true)
+    }
+}

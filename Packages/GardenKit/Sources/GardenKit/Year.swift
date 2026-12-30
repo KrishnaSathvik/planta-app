@@ -15,8 +15,8 @@ public struct YearBook: Sendable {
         picked = Dictionary(grouping: picks.filter { plant($0) != nil }) { plant($0)! }.map { CropTotal(plantID: $0, pounds: $1.reduce(0) { $0 + ($1.amount ?? 0) }, pieces: $1.reduce(0) { $0 + ($1.pieces ?? 0) }, times: $1.count) }.sorted { ($1.pounds, $1.times, $0.plantID) < ($0.pounds, $0.times, $1.plantID) }
         weeks = Dictionary(grouping: picks.filter { ($0.amount ?? 0) > 0 && plant($0) != nil }) { "\(($0.day - $0.day.weekday).number)|\(plant($0)!)" }.map { k, v in let q = k.split(separator: "|"); return WeekTotal(week: Day(number: Int(q[0])!), plantID: String(q[1]), pounds: v.reduce(0) { $0 + ($1.amount ?? 0) }) }.sorted { ($0.week, $0.plantID) < ($1.week, $1.plantID) }
         first = picks.first; last = picks.last; best = picked.first { $0.pounds > 0 }
-        longest = ps.filter { !($0.plant?.perennial ?? false) && !($0.plant?.indoor ?? false) }.max { (($0.ended ?? d) - $0.started!) < (($1.ended ?? d) - $1.started!) }
-        sown = ps.compactMap(\.seedsSown).reduce(0, +); came = ps.filter { $0.seedsSown != nil }.compactMap(\.sproutedCount).reduce(0, +)
+        longest = ps.filter { $0.added == nil && !($0.plant?.perennial ?? false) && !($0.plant?.indoor ?? false) }.max { (($0.ended ?? d) - $0.started!) < (($1.ended ?? d) - $1.started!) }
+        sown = ps.filter { $0.added == nil }.compactMap(\.seedsSown).reduce(0, +); came = ps.filter { $0.added == nil && $0.seedsSown != nil }.compactMap(\.sproutedCount).reduce(0, +)
         recovered = g.troubles.filter { $0.checks.last?.feel == .better && $0.started >= a && $0.started <= b }.count; lost = ps.filter { $0.ending == .died }.count
         photos = es.filter { $0.photo != nil }; activity = Dictionary(es.map { ($0.day, 1) }, uniquingKeysWith: +)
         spent = g.expenses.filter { $0.day >= a && $0.day <= b }.reduce(0) { $0 + $1.dollars }

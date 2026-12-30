@@ -3,7 +3,7 @@ import Foundation
 /// An answer made only from the plant facts, the weather and someone's own garden. Nothing is made up.
 public struct Answer: Hashable, Sendable {
     public enum Show: Hashable, Sendable { case none, plant(String), window(String), water(UUID), frost, forecast, problem(String), jobs, compare(String, String) }
-    public enum Act: Hashable, Sendable { case openPlant(String), add(String), log(plantID: String, pounds: Double?, pieces: Int?), watered(UUID?), whatsWrong(String?), trip, planNow, missed(UUID), soil }
+    public enum Act: Hashable, Sendable { case openPlant(String), add(String), log(plantID: String, pounds: Double?, pieces: Int?), watered(UUID?), whatsWrong(String?), trip, planNow, missed(UUID), soil, place }
     public var text: String, more: String?, show: Show, act: Act?, actName: String?, sources: [Source], known: Bool
     public init(_ text: String, more: String? = nil, show: Show = .none, act: Act? = nil, actName: String? = nil, sources: [Source] = [], known: Bool = true) { self.text = text; self.more = more; self.show = show; self.act = act; self.actName = actName; self.sources = sources; self.known = known }
 }
@@ -49,7 +49,9 @@ public enum Ask {
 
     public static func answer(_ topic: Topic, _ plants: [Plant], _ q: String, _ g: Garden, _ w: Weather?, on d: Day, lib: Library = .shared) -> Answer {
         guard let c = g.climate else { return Answer("Tell me where you garden first, and I can answer this for your spot.", known: false) }
-        let p = plants.first, mine = p.map { x in g.current.filter { $0.plantID == x.id } } ?? [], town = g.place?.city ?? "your area"
+        let p = plants.first, mine = p.map { x in g.current.filter { $0.plantID == x.id } } ?? [], town = g.place?.known == true ? g.place!.city : "your area"
+        // Someone whose plants all live inside never said where they are. Dates need that first.
+        if g.place?.known != true, p?.indoor != true, [.when, .tooLate, .plantNow, .frost, .after, .canIGrow].contains(topic) { return Answer(topic == .plantNow && g.allInside ? "Houseplants can come home any day of the year." : "That depends on where you live.", more: "Tell us your town and we can look up dates for growing outside.", act: .place, actName: "Set my town", known: topic != .canIGrow || p != nil) }
         func dates(_ x: Plant) -> String {
             switch x.timing(c, on: d) {
             case .now(let w, let left): "Now is a good time. \(way(w.way, x)) by \(Say.short(w.to))\(left <= 10 ? ", so \(left == 0 ? "today is the last day" : "\(Say.span(left)) left")" : "")."
@@ -77,6 +79,12 @@ public enum Ask {
             if now.isEmpty && next.isEmpty { return Answer("Nothing needs you this week. Enjoy it.") }
             return Answer(now.isEmpty ? "Nothing today. \(next.first.map { "On \(Say.weekday($0.day)): \($0.jobs[0].title.lowercasedFirst)." } ?? "")" : "Start with this: \(now[0].title.lowercasedFirst).", more: now.dropFirst().isEmpty ? nil : "Then \(Say.list(now.dropFirst().prefix(3).map { $0.title.lowercasedFirst })).", show: .jobs)
         case .water:
+            // With only indoor plants, the answer is which ones to check, and when.
+            if p == nil, !g.growing.isEmpty, g.growing.allSatisfy({ g.space($0.spaceID)?.indoors == true }) {
+                if let j = Jobs.on(d, g, w).first(where: { $0.kind == .water }) { return Answer("\(j.title) today.", more: j.why, show: .jobs) }
+                let n = Jobs.ahead(d, days: 21, g, w).first { $0.jobs.contains { $0.kind == .water } }
+                return Answer("No, nothing needs a check today.", more: n.map { "Look again \(Say.near($0.day, from: d))." })
+            }
             if let p, p.indoor { let gap = Water.gapInside(p, on: d); return Answer("Water it when the top \(Say.inches(p.indoorWater?.whenDryInches ?? 1)) of soil \((p.indoorWater?.whenDryInches ?? 1) > 1 ? "are" : "is") dry\(gap.map { $0[0] == $0[1] ? ", about every \($0[0]) days this time of year" : ", about every \($0[0]) to \($0[1]) days this time of year" } ?? "").", more: p.indoorWater?.note, show: .plant(p.id), sources: p.sources) }
             let s = mine.first.flatMap { g.space($0.spaceID) } ?? g.here.first { !$0.indoors && !g.inSpace($0.id).filter(\.active).isEmpty }
             if let s, let k = Water.check(s, g, w, on: d) { return Answer(sentence(k, d, rainAt: w?.rainStarts), more: "Based on \(w == nil ? "what you’ve logged" : "rain and what you’ve logged") for the \(s.name.lowercased()).", show: .water(s.id), sources: p?.sources.filter { $0.why?.contains("water") ?? false } ?? []) }
@@ -121,6 +129,7 @@ public enum Ask {
         case .feed: if let f = p.care.first(where: { $0.id.contains("feed") }) { return Answer("\(f.title).", more: "\(f.why) Follow the label, more isn’t better.", show: .plant(p.id), sources: p.sources) }; return Answer("I don’t have a checked feeding note for \(p.many).", more: "Compost mixed into the soil before planting is a safe start.", known: false)
         case .pot: if let k = p.pot { return Answer(k.ok ? "Yes\(k.gallons.map { ", in a pot of \(Say.number($0)) gallon\($0 > 1 ? "s" : "") or more" } ?? "")." : "It isn’t a good fit for a pot. Give \(p.many) a bed or open ground.", more: k.ok ? "Make sure it has holes in the bottom." : nil, show: .plant(p.id), act: k.ok ? .add(p.id) : nil, actName: k.ok ? "Add to my garden" : nil, sources: p.sources) }
         case .canIGrow, .unknown, .plantNow:
+            if let z = p.zones, z[0] >= 9, !p.indoor, c.lastFrost(d.year) == nil { let t = p.timing(c, on: d); return Answer("Yes. It can stay outside all year where it hardly ever freezes.", more: t == .unknown ? "I don’t have checked planting dates for it in \(town). \(p.blurb)" : dates(p), show: .plant(p.id), act: .add(p.id), actName: "Add to my garden", sources: p.sources) }
             if let z = p.zones, z[0] >= 9, !p.indoor { return Answer("Yes, in a pot you bring inside for winter.", more: "It can’t take \(town)'s cold outdoors. \(p.blurb)", show: .plant(p.id), act: .add(p.id), actName: "Add to my garden", sources: p.sources) }
             let t = p.timing(c, on: d); if case .unknown = t, !p.indoor { return Answer(p.pot?.ok == true ? "You can grow it in a pot, but I don’t have checked dates for it in \(town)." : "I don’t have checked dates for it in \(town).", more: p.blurb, show: .plant(p.id), sources: p.sources, known: false) }
             return Answer("Yes, you can. " + dates(p), more: p.difficultyWhy, show: p.indoor ? .plant(p.id) : .window(p.id), act: .add(p.id), actName: "Add to my garden", sources: p.sources)
@@ -134,5 +143,8 @@ public enum Ask {
         switch k.call { case .water(_, let g): "Yes, give it about \(Say.gallons(g))."; case .skip(let u): "No, it has enough. Look again \(Say.near(u, from: d))."; case .rainComing(let r, _): "No, rain is coming \(r == d ? (rainAt ?? 0) >= 17 ? "tonight" : "today" : Say.near(r, from: d))."; case .feel: "Push a finger in. Water if the top inch is dry."; case .unknown: "I can’t see the weather right now. Feel the soil two inches down and water if it’s dry." }
     }
     public static let ideas = ["What can I plant today?", "Should I water today?", "Can I grow curry leaves here?", "When is the first frost?", "Is basil safe for dogs?", "How much soil for a 4 by 8 bed?"]
+    /// For someone whose plants all live inside.
+    public static let ideasInside = ["Should I water today?", "Is pothos safe for cats?", "How often should I water a snake plant?", "How much light does a peace lily need?", "Why are my monstera leaves turning yellow?"]
+    public static func ideas(_ g: Garden) -> [String] { g.allInside ? ideasInside : ideas }
 }
 extension String { var lowercasedFirst: String { prefix(1).lowercased() + dropFirst() } }

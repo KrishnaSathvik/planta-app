@@ -119,7 +119,7 @@ public extension Plant {
 
     /// Is now a good time? Looks across this year and next. `ways` limits it to what someone wants to do.
     func timing(_ c: Climate, on d: Day, ways only: [Way]? = nil) -> Timing {
-        if indoor { return .anytime }
+        if indoor || c.inside { return .anytime }
         let all = (windows(c, year: d.year) + windows(c, year: d.year + 1)).filter { only?.contains($0.way) ?? true }
         guard !all.isEmpty else { return .unknown }
         let order = Dictionary(uniqueKeysWithValues: ways.enumerated().map { ($1, $0) })

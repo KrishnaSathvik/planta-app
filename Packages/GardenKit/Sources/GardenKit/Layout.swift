@@ -48,7 +48,9 @@ public enum Layout {
 public struct Plan: Hashable, Sendable {
     public struct Row: Hashable, Sendable, Identifiable { public var plant: Plant, planting: Planting, window: PlantingWindow?, harvest: Harvest?; public var id: UUID { planting.id } }
     public var rows: [Row], left: [Left]
-    public struct Left: Hashable, Sendable, Identifiable { public var plant: Plant, why: String; public var id: String { plant.id } }
+    /// Something that isn't in the plan, and why.
+    public struct Left: Hashable, Sendable, Identifiable { public enum Reason: Hashable, Sendable { case spot, dates, room }
+        public var plant: Plant, reason: Reason, why: String; public var id: String { plant.id } }
 
     /// How many of each to grow for a small household, before looking at the room there is.
     static let usual: [String: Int] = ["tomato": 2, "cherry-tomato": 1, "bell-pepper": 3, "hot-pepper": 2, "cucumber": 2, "zucchini": 1, "bush-beans": 32, "peas": 36, "leaf-lettuce": 6, "spinach": 18, "kale": 3, "broccoli": 4, "cabbage": 2, "carrot": 48, "radish": 24, "beet": 32, "onion": 18, "garlic": 18, "potato": 4, "sweet-potato": 4, "corn": 16, "eggplant": 2, "okra": 4, "pumpkin": 1, "watermelon": 1, "basil": 3, "cilantro": 9, "parsley": 2, "mint": 1, "rosemary": 1, "thyme": 1, "chives": 4, "dill": 2, "curry-leaf": 1, "strawberry": 6, "blueberry": 1, "raspberry": 2]
@@ -67,20 +69,23 @@ public struct Plan: Hashable, Sendable {
         for p in ps.sorted(by: { ($1.spacing ?? 0) < ($0.spacing ?? 0) }) {
             let fits = spaces.map { ($0, p.fit($0)) }; func far(_ s: Space) -> Int { s.kind == .bed || s.kind == .ground ? 0 : 1 }
             let good: [Space] = fits.filter { $0.1.works }.map(\.0).sorted { far($0) < far($1) }
-            guard !good.isEmpty else { if case .no(let why)? = fits.first?.1 { left.append(.init(plant: p, why: why)) } else { left.append(.init(plant: p, why: "There’s no spot for it yet.")) }; continue }
+            guard !good.isEmpty else { if case .no(let why)? = fits.first?.1 { left.append(.init(plant: p, reason: .spot, why: why)) } else { left.append(.init(plant: p, reason: .spot, why: "There’s no spot for it yet.")) }; continue }
             if p.indoor { let q = Planting(plantID: p.id, spaceID: good[0].id, count: 1, way: .plant, planned: d); g.plantings.append(q); rows.append(.init(plant: p, planting: q, window: nil, harvest: nil)); continue }
-            guard let w = best(p, c, on: d) else { left.append(.init(plant: p, why: "We don’t have checked dates for it here.")); continue }
+            let inside = good.first(where: \.indoors), outside = good.contains { !$0.indoors } ? best(p, c, on: d) : nil
+            // A pot on the windowsill can start any day.
+            func potted(_ s: Space) { var q = Planting(plantID: p.id, spaceID: s.id, count: 1, way: p.ways.contains(.plant) ? .plant : p.ways.first ?? .plant, planned: d); if q.way != .plant { q.seedsSown = 6 }; g.plantings.append(q); rows.append(.init(plant: p, planting: q, window: nil, harvest: q.expected(.indoors))) }
+            guard let w = outside else { if let inside { potted(inside) } else { left.append(.init(plant: p, reason: .dates, why: "We couldn’t find published planting dates for it here.")) }; continue }
             let start = max(d, w.from); var done = false
-            for s in good {
+            for s in good where !s.indoors {
                 var n = count(p, in: s); let probe = Planting(plantID: p.id, spaceID: s.id, count: n, way: w.way, planned: start), a = probe.outside, b = probe.leaves(c)
                 while n > 0, !done {
                     if s.kind == .bed || s.kind == .ground {
                         if let k = Layout.place(p, count: n, in: s, around: Layout.spots(g, s, from: a, to: b)) { let q = Planting(plantID: p.id, spaceID: s.id, count: n, spots: k, way: w.way, planned: start); g.plantings.append(q); rows.append(.init(plant: p, planting: q, window: w, harvest: q.expected(c))); done = true } else { n = n > Layout.perPatch(p) ? max(Layout.perPatch(p), n * 2 / 3 == n ? n - 1 : n * 2 / 3) : 0 }
-                    } else if Layout.room(for: p, in: s, g, from: a, to: b) >= 1 || s.indoors { var q = Planting(plantID: p.id, spaceID: s.id, count: 1, way: w.way, planned: start); if (p.spacing ?? 12) < 8 { q.seedsSown = n }; g.plantings.append(q); rows.append(.init(plant: p, planting: q, window: w, harvest: q.expected(c))); done = true } else { n = 0 }
+                    } else if Layout.room(for: p, in: s, g, from: a, to: b) >= 1 { var q = Planting(plantID: p.id, spaceID: s.id, count: 1, way: w.way, planned: start); if (p.spacing ?? 12) < 8 { q.seedsSown = n }; g.plantings.append(q); rows.append(.init(plant: p, planting: q, window: w, harvest: q.expected(c))); done = true } else { n = 0 }
                 }
                 if done { break }
             }
-            if !done { left.append(.init(plant: p, why: "There isn’t room for it as well.")) }
+            if !done { if let inside { potted(inside) } else { left.append(.init(plant: p, reason: .room, why: "There isn’t room for it as well.")) } }
         }
         return Plan(rows: rows.sorted { $0.planting.planned < $1.planting.planned }, left: left)
     }

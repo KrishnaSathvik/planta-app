@@ -66,6 +66,22 @@ public extension Planting {
     func leaves(_ c: Climate) -> Day { if let ended { return ended }; if plant?.perennial == true || plant?.indoor == true { return outside + 3650 }; return expected(c)?.to ?? outside + 110 }
 }
 
+/// How far along something is that was growing before the app knew about it.
+public enum FarAlong: String, Codable, Hashable, Sendable, CaseIterable { case small, growing, picking }
+public extension Plant {
+    /// Houseplants and plants that come back every year don't count down to a harvest, so there's nothing to ask.
+    var asksHowFar: Bool { !indoor && !perennial && days != nil }
+    /// A start date that fits what the gardener sees today.
+    func already(_ far: FarAlong, in s: Space, count n: Int, on d: Day) -> Planting {
+        let way: Way = ways.contains(.plant) ? .plant : ways.first ?? .plant, t = daysToPick(way).map { ($0.low + $0.high) / 2 } ?? 60
+        let age = !asksHowFar ? (perennial ? 365 : 30) : switch far { case .small: min(14, t / 4); case .growing: t / 2; case .picking: t + 6 }
+        var q = Planting(plantID: id, spaceID: s.id, count: n, way: way, planned: d - age, started: d - age); q.added = d
+        if way != .plant { q.sprouted = min(d, q.started! + (sproutDays.map { ($0[0] + $0[1]) / 2 } ?? 10)) }
+        if s.kind == .pots, (spacing ?? 12) < 8 { q.seedsSown = n; q.count = 1 }
+        return q
+    }
+}
+
 public extension Stage {
     func name(_ p: Plant?) -> String {
         switch self {
