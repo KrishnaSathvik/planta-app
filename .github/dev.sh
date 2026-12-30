@@ -38,7 +38,9 @@ if [[ $ROUND == *tall* || $ROUND == *phone* ]]; then
 fi
 if [[ $ROUND == *ui* ]]; then
   O=''; for w in $ROUND; do case $w in ui:*) O="$O -only-testing:GardenUITests/${w#ui:}";; esac; done
-  rm -rf ../r.xcresult; lim 3300 xcodebuild test-without-building -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd -resultBundlePath ../r.xcresult $O > ../ui.txt 2>&1
+  # Says how far it got while it runs.
+  ( p=''; while sleep 20; do t=$(grep -E "Test Case.*(passed|failed)|error: " ../ui.txt 2>/dev/null | sed "s#$PWD/##" | cut -c1-260 | tail -40); [ "$t" != "$p" ] && { p=$t; gh api repos/$GITHUB_REPOSITORY/check-runs -f name=walk -f head_sha="$(git rev-parse HEAD)" -f status=completed -f conclusion=neutral -f "output[title]=walk" -f "output[summary]=$t" --jq .id >/dev/null; }; done ) & L=$!
+  rm -rf ../r.xcresult; lim 3300 xcodebuild test-without-building -project Garden.xcodeproj -scheme Garden -destination "$D" -derivedDataPath ../dd -resultBundlePath ../r.xcresult $O > ../ui.txt 2>&1; kill $L 2>/dev/null
   grep -E "Test Case.*(passed|failed)|error: |AUDIT|Executed" ../ui.txt | sed "s#$PWD/##" | sort -u | head -200
   mkdir -p ../att ../out/ui; xcrun xcresulttool export attachments --path ../r.xcresult --output-path ../att >/dev/null 2>&1
   jq -r '.[].attachments[]|[.exportedFileName,.suggestedHumanReadableName]|@tsv' ../att/manifest.json 2>/dev/null | while IFS=$'\t' read -r a b; do case $a in *.png|*.jpg|*.jpeg|*.heic) sips -s format jpeg -s formatOptions 85 "../att/$a" --out "../out/ui/${b%.*}.jpg" >/dev/null 2>&1;; esac; done; ls ../out/ui | wc -l
