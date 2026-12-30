@@ -1,1 +1,1 @@
-ui:WalkTests/testToday ui:WalkTests/testPlantSomething ui:WalkTests/testSickPlant ui:WalkTests/testAsk ui:WalkTests/testSeason
+tall-light tall-dark phone-light phone-dark tall-big ui:WalkTests/testToday ui:WalkTests/testSickPlant ui:WalkTests/testAsk ui:WalkTests/testSeason
