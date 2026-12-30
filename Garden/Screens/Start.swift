@@ -424,7 +424,7 @@ struct PlanStep: View {
     private var none: (title: String, why: String) {
         let city = garden.place?.known == true ? garden.place!.city : "your area", dates = plan.left.filter { $0.reason == .dates }, room = plan.left.filter { $0.reason == .room }
         if !plan.rows.isEmpty { return ("You took everything out", "Pick other plants, or start without a plan and add them one at a time.") }
-        if nowhere { return ("We don’t have planting dates for \(city)", "We only use dates a university or its garden experts have published, and we found none for your area. Your county extension office can tell you when to plant. Tell us the day you do, and we’ll take care of the rest.") }
+        if nowhere { return ("We don’t have planting dates for \(city)", "We only use dates published by a university or its garden experts, and found none for your area. Your county’s extension office gives free local garden advice and can tell you when. Tell us the day you plant, and we’ll take it from there.") }
         if !dates.isEmpty, dates.count == plan.left.count { return ("No planting dates for \(dates.count == 1 ? "this one" : "these") in \(city) yet", "We won’t guess. Other plants do have dates here, and you can still add \(Say.list(dates.map(\.plant.many))) yourself any time.") }
         if !room.isEmpty { return ("Your garden is full", "There’s no room for \(Say.list(room.map(\.plant.many))) until something finishes. Pick smaller plants\(first ? "." : ", or add another spot.")") }
         return ("These don’t suit your spot", "Here’s why for each. Pick others that do, or \(first ? "go back and check the sun and size." : "add another spot.")")

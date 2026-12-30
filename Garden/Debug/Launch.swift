@@ -96,7 +96,7 @@ enum Gallery {
         Shot("problem", .help, .problem("septoria", nil)), Shot("watching", .garden, .recovery(Example.trouble)), Shot("check-again", .garden, panel: .check(Example.trouble)), Shot("identify", .help, panel: .identify), Shot("all-problems", .explore, .troubles("tomato")), Shot("answers", .help)
     ]
     static let journey6: [Shot] = [
-        Shot("season", .plan), Shot("whole-year", .plan, .timeline), Shot("plan-1-pick", .plan, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"] }), Shot("plan-2-result", .plan, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"]; Drafts.planStep = 1 }), Shot("shopping", .plan, .shopping), Shot("missed-date", .plan, .missed(Example.broccoli)), Shot("what-if", .garden, .whatIf(t), before: { Drafts.shift = 28 }),
+        Shot("plan-tab", .plan), Shot("whole-year", .plan, .timeline), Shot("plan-1-pick", .plan, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"] }), Shot("plan-2-result", .plan, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"]; Drafts.planStep = 1 }), Shot("shopping", .plan, .shopping), Shot("missed-date", .plan, .missed(Example.broccoli)), Shot("what-if", .garden, .whatIf(t), before: { Drafts.shift = 28 }),
         Shot("harvest", .plan, .harvest), Shot("your-year", .plan, .year(2027)), Shot("money", .plan, .money), Shot("store-prices", .plan, panel: .prices), Shot("bought", .plan, panel: .expense), Shot("soil", .plan, .calculator)
     ]
     static let journey7: [Shot] = [
