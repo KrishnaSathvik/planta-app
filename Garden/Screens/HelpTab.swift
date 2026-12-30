@@ -100,7 +100,7 @@ struct SaidView: View {
         case .watered(let s): if let s { m.panel = .water(s) } else if let s = m.garden.here.first { m.panel = .water(s.id) }
         case .whatsWrong(let i): m.panel = .whatsWrong(m.garden.growing.first { $0.plantID == i }?.id)
         case .trip: m.panel = .trip
-        case .planNow: m.tab = .plant
+        case .planNow: m.tab = .explore
         case .missed(let i): m.go(.missed(i))
         case .soil: m.go(.calculator)
         }
@@ -111,7 +111,7 @@ struct SaidView: View {
 
 struct WrongDraft { var planting: UUID?, plant: String?, photo: String?, signs: Set<String> = [], places: Set<String> = [], step = 0 }
 /// Lets a picture or a test start part way through a flow.
-enum Drafts { static var wrong: WrongDraft?, facts: PacketFacts?, plan: [String]?, planStep = 0, start = 0, place: Place?, shift = 0.0, trip: Trip? }
+enum Drafts { static var wrong: WrongDraft?, facts: PacketFacts?, plan: [String]?, planStep = 0, begin: StartDraft?, place: Place?, shift = 0.0, trip: Trip? }
 
 struct WhatsWrongFlow: View {
     @Environment(AppModel.self) private var m

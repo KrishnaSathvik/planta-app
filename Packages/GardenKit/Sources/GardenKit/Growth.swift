@@ -72,12 +72,15 @@ public extension Plant {
     /// Houseplants and plants that come back every year don't count down to a harvest, so there's nothing to ask.
     var asksHowFar: Bool { !indoor && !perennial && days != nil }
     /// A start date that fits what the gardener sees today.
-    func already(_ far: FarAlong, in s: Space, count n: Int, on d: Day) -> Planting {
+    func already(_ far: FarAlong, in s: Space, count n: Int, on d: Day, among g: Garden? = nil) -> Planting {
         let way: Way = ways.contains(.plant) ? .plant : ways.first ?? .plant, t = daysToPick(way).map { ($0.low + $0.high) / 2 } ?? 60
-        let age = !asksHowFar ? (perennial ? 365 : 30) : switch far { case .small: min(14, t / 4); case .growing: t / 2; case .picking: t + 6 }
+        let left: Int = switch far { case .small: min(14, t / 4); case .growing: t / 2; case .picking: t + 6 }
+        let age = asksHowFar ? left : perennial ? 365 : 30
         var q = Planting(plantID: id, spaceID: s.id, count: n, way: way, planned: d - age, started: d - age); q.added = d
         if way != .plant { q.sprouted = min(d, q.started! + (sproutDays.map { ($0[0] + $0[1]) / 2 } ?? 10)) }
         if s.kind == .pots, (spacing ?? 12) < 8 { q.seedsSown = n; q.count = 1 }
+        // Give it room in the bed. If the bed is fuller than we'd plant it, draw what fits and keep the real number.
+        if let g, s.kind == .bed || s.kind == .ground { var k = n; while k > 0 { if let x = Layout.place(self, count: k, in: s, around: Layout.spots(g, s, from: d, to: d + 60)) { q.spots = x; break }; k = k > 8 ? k * 2 / 3 : k - 1 } }
         return q
     }
 }

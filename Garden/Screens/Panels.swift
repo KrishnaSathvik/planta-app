@@ -155,7 +155,7 @@ struct PlanFlow: View {
             NavigationStack {
                 PlanStep(plan: Plan.make(likes, base, spaces: base.here, on: m.today), garden: base, done: { p in
                     if let p { m.change { g in g.plantings += p.rows.map(\.planting); g.settings.likes.formUnion(likes) }; m.say("Your plan is set.") }
-                    m.panel = nil; m.tab = .season; m.paths[.season] = []
+                    m.panel = nil; m.tab = .plan; m.paths[.plan] = []
                 }, action: "Add this to my garden")
                 .navigationTitle("Your plan").toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close", systemImage: "xmark") { m.panel = nil }.accessibilityIdentifier("close") }; ToolbarItem(placement: .topBarTrailing) { Button("Change") { step = 0 }.accessibilityIdentifier("changePlan") } }
             }
@@ -186,7 +186,7 @@ struct IdentifyFlow: View {
                 VStack(spacing: 14) { ForEach([(Kind.vegetable, "Vegetables", "bush-beans"), (.herb, "Herbs", "basil"), (.fruit, "Fruit", "raspberry"), (.flower, "Flowers", "zinnia"), (.indoor, "Houseplants", "pothos")], id: \.1) { k, n, p in NavigationLink(value: Route.browse(k.rawValue)) { Row(photo: .asset(p), n) }.buttonStyle(Press()) } }
             }
         } foot: { EmptyView() }
-        .sheet(isPresented: $picking) { PlantPicker(title: "Which plant is it?") { i in picking = false; m.panel = nil; m.go(.plant(i), in: .plant) } }
+        .sheet(isPresented: $picking) { PlantPicker(title: "Which plant is it?") { i in picking = false; m.panel = nil; m.go(.plant(i), in: .explore) } }
     }
 }
 

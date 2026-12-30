@@ -2,78 +2,116 @@ import SwiftUI
 import MapKit
 import GardenKit
 
-/// First open to first plan. Four questions, each one gives something back.
-struct StartFlow: View {
-    @Environment(AppModel.self) private var m
-    @State private var step = Drafts.start
-    @State private var place: Place? = Drafts.start > 1 ? Example.garden().place : nil
-    @State private var kinds: Set<SpaceKind> = Drafts.start > 1 ? [.bed, .pots] : []
-    @State private var width = 4.0
-    @State private var length = 8.0
-    @State private var pots = 4
-    @State private var gallons = 5.0
-    @State private var sun = 8.0
-    @State private var likes: [String] = Drafts.start > 3 ? ["tomato", "basil", "carrot", "leaf-lettuce", "cucumber"] : []
-    @State private var pets = false
-    var body: some View {
-        NavigationStack {
-            Group {
-                switch step {
-                case 0: Welcome(next: { step = 1 }, example: { m.showExample() })
-                case 1: WhereStep(place: $place, next: { step = 2 })
-                case 2: SpaceStep(kinds: $kinds, width: $width, length: $length, pots: $pots, gallons: $gallons, next: { step = outside ? 3 : 4 })
-                case 3: SunStep(sun: $sun, next: { step = 4 })
-                case 4: LikeStep(likes: $likes, pets: $pets, garden: draft, next: { step = 5 })
-                default: PlanStep(plan: Plan.make(likes, draft, spaces: draft.spaces, on: m.today), garden: draft, done: finish)
-                }
-            }
-            .toolbar {
-                if step > 0 {
-                    ToolbarItem(placement: .topBarLeading) { Button("Back", systemImage: "chevron.left") { step = step == 4 && !outside ? 2 : step - 1 }.accessibilityIdentifier("back") }
-                    ToolbarItem(placement: .principal) { HStack(spacing: 5) { ForEach(1..<6, id: \.self) { i in Capsule().fill(i <= step ? Ink.green : Ink.line).frame(width: 26, height: 5) } }.accessibilityElement().accessibilityLabel("Step \(step) of 5") }
-                }
-            }
-            .animation(.snappy, value: step)
-        }
-    }
-    private var outside: Bool { kinds.contains { $0 != .sill && $0 != .room } }
-    private var draft: Garden {
-        var g = Garden(); guard let place else { return g }
-        g.places = [place]; g.placeID = place.id; g.settings.likes = Set(likes); g.settings.pets = pets
+/// A plant that was here before the app was.
+struct Already: Hashable, Identifiable { var id: String, count: Int, far = FarAlong.growing, kind: SpaceKind }
+enum StartStep: Hashable { case welcome, space, place, sun, growing, love, plan }
+/// Everything answered so far on first open.
+struct StartDraft {
+    var step = StartStep.welcome, home = Place.unset(), place: Place?
+    var kinds: Set<SpaceKind> = [], width = 4.0, length = 8.0, pots = 4, gallons = 5.0, sun = 8.0
+    var growing: [Already] = [], likes: [String] = [], pets = false
+    var outside: Bool { kinds.contains { $0 != .sill && $0 != .room } }
+    /// Only what this gardener needs. Plants that live inside don't ask for a town or the sun.
+    var steps: [StartStep] { [.space] + (kinds.isEmpty || outside ? [.place, .sun] : []) + [.growing, .love, .plan] }
+    /// The garden these answers make.
+    var garden: Garden {
+        var g = Garden(); let p = outside ? place ?? home : home
+        g.places = [p]; g.placeID = p.id; g.settings.likes = Set(likes); g.settings.pets = pets
         for k in SpaceKind.allCases where kinds.contains(k) {
-            var s = Space(id: UUID(uuidString: "00000000-0000-4000-9000-00000000000\(SpaceKind.allCases.firstIndex(of: k)!)")!, placeID: place.id, name: k.usualName, kind: k)
+            var s = Space(id: UUID(uuidString: "00000000-0000-4000-9000-00000000000\(SpaceKind.allCases.firstIndex(of: k)!)")!, placeID: p.id, name: k.usualName, kind: k)
             if k == .bed || k == .ground { s.width = width * 12; s.length = length * 12 }; if k == .pots { s.pots = pots; s.potGallons = gallons }; if !s.indoors { s.sunHours = sun }
             g.spaces.append(s)
         }
         return g
     }
+    /// With the plants that are growing already in their places.
+    func planted(on d: Day) -> Garden {
+        var g = garden
+        for a in growing { if let p = Library.shared[a.id], let s = g.spaces.first(where: { $0.kind == a.kind }) ?? g.spaces.first { g.plantings.append(p.already(a.far, in: s, count: a.count, on: d, among: g)) } }
+        return g
+    }
+    /// Where a plant could be, the likeliest first.
+    static func homes(_ p: Plant, _ g: Garden) -> [Space] { g.spaces.filter { p.indoor ? $0.indoors : !$0.indoors || p.kind == .herb }.sorted { p.fit($0).works && !p.fit($1).works } }
+}
+
+/// First open to first plan. What you have comes first, and nobody is asked for more than their plants need.
+struct StartFlow: View {
+    @Environment(AppModel.self) private var m
+    @State private var d = Drafts.begin ?? StartDraft()
+    var body: some View {
+        NavigationStack {
+            Group {
+                switch d.step {
+                case .welcome: Welcome(next: { d.step = .space }, example: { m.showExample() })
+                case .space: SpaceStep(kinds: $d.kinds, width: $d.width, length: $d.length, pots: $d.pots, gallons: $d.gallons, next: next)
+                case .place: WhereStep(place: $d.place, next: next)
+                case .sun: SunStep(sun: $d.sun, next: next)
+                case .growing: GrowingStep(growing: $d.growing, garden: d.garden, next: next)
+                case .love: LikeStep(likes: $d.likes, pets: $d.pets, garden: d.planted(on: m.today), next: next, skip: d.growing.isEmpty ? nil : { finish(nil) })
+                case .plan: PlanStep(plan: Plan.make(d.likes, d.planted(on: m.today), spaces: d.garden.spaces, on: m.today), garden: d.planted(on: m.today), done: finish, change: { d.step = .love })
+                }
+            }
+            .toolbar {
+                if let i = d.steps.firstIndex(of: d.step) {
+                    ToolbarItem(placement: .topBarLeading) { Button("Back", systemImage: "chevron.left") { d.step = i == 0 ? .welcome : d.steps[i - 1] }.accessibilityIdentifier("back") }
+                    ToolbarItem(placement: .principal) { HStack(spacing: 5) { ForEach(d.steps.indices, id: \.self) { k in Capsule().fill(k <= i ? Ink.green : Ink.line).frame(width: 24, height: 5) } }.accessibilityElement().accessibilityLabel("Step \(i + 1) of \(d.steps.count)") }
+                }
+            }
+            .animation(.snappy, value: d.step)
+        }
+    }
+    private func next() {
+        // Someone who comes back and changes where they grow shouldn't keep plants that no longer have a home.
+        let g = d.garden
+        d.growing = d.growing.compactMap { a in guard let p = Library.shared[a.id], let s = StartDraft.homes(p, g).first else { return nil }; var a = a; if !d.kinds.contains(a.kind) { a.kind = s.kind }; return a }
+        d.likes.removeAll { i in d.growing.contains { $0.id == i } || !(Library.shared[i].map { p in g.spaces.contains { p.fit($0).works } } ?? false) }
+        if let i = d.steps.firstIndex(of: d.step), i + 1 < d.steps.count { d.step = d.steps[i + 1] }
+    }
     private func finish(_ p: Plan?) {
-        var g = draft; var ids: [UUID: UUID] = [:]
+        var g = d.planted(on: m.today); var ids: [UUID: UUID] = [:]
         for i in g.spaces.indices { let n = UUID(); ids[g.spaces[i].id] = n; g.spaces[i].id = n }
-        if let p { g.plantings = p.rows.map { r in var q = r.planting; q.spaceID = ids[q.spaceID] ?? q.spaceID; return q } }
+        if let p { g.plantings += p.rows.map(\.planting) }
+        for i in g.plantings.indices { g.plantings[i].spaceID = ids[g.plantings[i].spaceID] ?? g.plantings[i].spaceID }
+        // What has no dates here is kept, so it's easy to find again.
+        g.settings.saved.formUnion(p?.left.filter { $0.reason == .dates }.map(\.plant.id) ?? [])
         m.garden = g; m.change { _ in }; m.phase = .ready; m.tab = .today; Task { await m.loadWeather(force: true) }
     }
 
+    /// Says what the app is and what it does for someone, before asking for anything.
     struct Welcome: View {
+        @Environment(\.dynamicTypeSize) private var type
         let next: () -> Void, example: () -> Void
         var body: some View {
+            let words = VStack(alignment: .leading, spacing: 20) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(Brand.name).font(.semi(17)).foregroundStyle(Ink.greenText).accessibilityIdentifier("appName")
+                    Text("Know what your plants need, and when").font(.head(31, .largeTitle)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
+                }
+                VStack(alignment: .leading, spacing: 13) {
+                    line("calendar", Ink.green, "What to plant in your area, and the best days for it")
+                    line("drop.fill", Ink.blue, "When to water, outside and on the windowsill")
+                    line("cross.case.fill", Ink.orange, "What’s wrong with a sick plant, and what to do")
+                }
+            }.padding(.horizontal, 24).padding(.top, 24).frame(maxWidth: .infinity, alignment: .leading)
+            let buttons = VStack(spacing: 10) {
+                Button("Set up my plants", action: next).buttonStyle(MainButton()).accessibilityIdentifier("begin")
+                Button("Look around an example first", action: example).buttonStyle(SoftButton()).accessibilityIdentifier("tryExample")
+                Text("No account. Your garden stays on this phone.").font(.read(14, .footnote)).foregroundStyle(Ink.sub).multilineTextAlignment(.center)
+            }.padding(.horizontal, 24).padding(.top, 16).padding(.bottom, 10)
             VStack(spacing: 0) {
-                PhotoView(.asset("welcome"), showCredit: true).frame(maxHeight: .infinity).ignoresSafeArea(edges: .top)
-                VStack(alignment: .leading, spacing: 22) {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("Know what to plant, when, and what to do next").font(.head(34, .largeTitle)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true).accessibilityAddTraits(.isHeader)
-                        Text("Made for where you live. No account, and your garden stays on your phone.").font(.read(17)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true)
-                    }
-                    VStack(spacing: 10) { Button("Set up my garden", action: next).buttonStyle(MainButton()); Button("Look around an example first", action: example).buttonStyle(SoftButton()) }
-                }.padding(.horizontal, 24).padding(.top, 26).padding(.bottom, 12).frame(maxWidth: .infinity, alignment: .leading)
-                .background(Ink.page, in: .rect(topLeadingRadius: 28, topTrailingRadius: 28, style: .continuous)).padding(.top, -28)
+                PhotoView(.asset("welcome"), showCredit: true).frame(minHeight: type.isAccessibilitySize ? 120 : 200, maxHeight: type.isAccessibilitySize ? 150 : .infinity).ignoresSafeArea(edges: .top)
+                Group { if type.isAccessibilitySize { ScrollView { words } } else { words } }.background(Ink.page, in: .rect(topLeadingRadius: 28, topTrailingRadius: 28, style: .continuous)).padding(.top, -28)
+                buttons
             }.background(Ink.page)
+        }
+        private func line(_ s: String, _ c: Color, _ t: String) -> some View {
+            HStack(alignment: .firstTextBaseline, spacing: 14) { Image(systemName: s).font(.system(size: 19, weight: .semibold)).foregroundStyle(c).frame(width: 28); Text(t).font(.med(17)).foregroundStyle(Ink.main).fixedSize(horizontal: false, vertical: true) }.accessibilityElement(children: .combine)
         }
     }
 }
 extension SpaceKind {
     var usualName: String { switch self { case .bed: "Raised bed"; case .pots: "Pots"; case .ground: "Garden plot"; case .sill: "Windowsill"; case .room: "Indoors" } }
-    var say: String { switch self { case .bed: "A box of soil"; case .pots: "Patio, balcony or steps"; case .ground: "Straight in the soil"; case .sill: "Herbs by the window"; case .room: "Houseplants" } }
+    var say: String { switch self { case .bed: "A box of soil"; case .pots: "Patio, balcony or steps"; case .ground: "Straight in the soil"; case .sill: "Herbs by the window"; case .room: "Houseplants, any room" } }
     var photo: String { switch self { case .bed: "space-bed"; case .pots: "space-pots"; case .ground: "space-ground"; case .sill: "space-sill"; case .room: "monstera" } }
 }
 
@@ -123,10 +161,11 @@ struct WhereStep: View {
                 if let a = c.lastFrost(y), let b = c.firstFrost(y) {
                     Part("\(place.city) has about \(Say.span(b - a)) without frost", note: "Usually from \(Say.short(a)) to \(Say.short(b)).") { SeasonBand(climate: c, lat: place.lat, today: today); Key(("No frost", Ink.green), ("Can freeze", Ink.blue), ("Today", Ink.main)) }
                 } else if c.calendar != nil {
-                    Part("It hardly ever freezes in \(place.city)", note: "You can grow almost all year. Summer heat is what to plan around, so we use your area’s own planting calendar.") { SeasonBand(climate: c, lat: place.lat, today: today) }
+                    Part("It hardly ever freezes in \(place.city)", note: "You can grow almost all year. We use planting dates published for your area.") { SeasonBand(climate: c, lat: place.lat, today: today) }
                 } else {
-                    Part("We found \(place.city)", note: "We don’t have checked planting dates for it yet. You can still use everything else, like watering, layout and care.") { EmptyView() }
+                    Part("We found \(place.city)", note: "We couldn’t find published planting dates for this area, so we won’t guess. Watering, care, layout and help with problems all work.") { EmptyView() }
                 }
+                if place.state == "HI", c.calendar != nil { Text(c.calendarID == "hi-upland" ? "These are the University of Hawaii’s dates for gardens above 2,000 feet." : "These are the University of Hawaii’s dates for gardens below 2,000 feet.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true) }
             }
         }
     }
@@ -141,7 +180,7 @@ struct SpaceStep: View {
     let next: () -> Void
     var body: some View {
         Page("", spacing: 26) {
-            Headline("What do you have to grow in?", "Pick all that fit. You can add more later.")
+            Headline("Where do you grow, or want to?", "Pick all that fit. You can add more later.")
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: type.isAccessibilitySize ? 1 : 2), spacing: 16) {
                 ForEach(SpaceKind.allCases, id: \.self) { k in
                     let on = kinds.contains(k)
@@ -232,45 +271,107 @@ struct SunPick: View {
         }
     }
 }
-struct LikeStep: View {
-    @Environment(AppModel.self) private var m
+/// What's in the ground or on the shelf before the app was. Easy to skip.
+struct GrowingStep: View {
     @Environment(\.dynamicTypeSize) private var type
-    @Binding var likes: [String]
-    @Binding var pets: Bool
+    @Binding var growing: [Already]
     let garden: Garden, next: () -> Void
-    var action = "Make my plan"
     @State private var all = false
     var body: some View {
         Page("", spacing: 24) {
-            Headline("What would you love to grow?", likes.isEmpty ? "Pick a few. Three to six is a good first garden." : "\(Say.capital(Say.words(likes.count))) picked.")
-            LikeGrid(likes: $likes, garden: garden, all: all)
-            if !all { Button("Show every plant") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()) }
-            Toggle(isOn: $pets) { VStack(alignment: .leading, spacing: 2) { Text("I have a cat or dog").font(.semi(17)).foregroundStyle(Ink.main); Text("We’ll warn you about plants that can make them sick.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) } }.tint(Ink.green).padding(16).background(Ink.soft, in: .rect(cornerRadius: 20, style: .continuous)).accessibilityIdentifier("pets")
-        } foot: { Button(action, action: next).buttonStyle(MainButton()).disabled(likes.isEmpty).accessibilityIdentifier("next") }
+            Headline(garden.allInside ? "Which plants do you have?" : "Is anything growing already?", growing.isEmpty ? "Tap what you have and we’ll look after it from today. Nothing yet is fine too." : "\(Say.capital(Say.words(growing.count))) picked.")
+            PlantGrid(plants: options, on: { i in growing.contains { $0.id == i } }) { p in
+                if let i = growing.firstIndex(where: { $0.id == p.id }) { growing.remove(at: i) } else if let s = StartDraft.homes(p, garden).first { growing.append(Already(id: p.id, count: p.indoor ? 1 : min(Plan.count(p, in: s), 12), kind: s.kind)) }
+            }
+            if !all { Button("Show every plant") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()).accessibilityIdentifier("everyPlant") } else { Text("These are all the plants we know well enough to help with so far.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }
+            if !growing.isEmpty { Part("A little about each", note: "A rough answer is fine.") { VStack(alignment: .leading, spacing: 20) { ForEach($growing) { a in AboutOne(a: a, garden: garden); if a.id != growing.last?.id { Rule() } } } } }
+        } foot: { Button(growing.isEmpty ? "Nothing yet" : "Next", action: next).buttonStyle(MainButton()).accessibilityIdentifier("next") }
+    }
+    private var options: [Plant] {
+        let out = ["tomato", "cherry-tomato", "bell-pepper", "cucumber", "leaf-lettuce", "strawberry", "basil", "kale", "rosemary", "zucchini", "marigold", "garlic"], inside = ["pothos", "snake-plant", "monstera", "spider-plant", "peace-lily", "zz-plant", "aloe"], herbs = ["basil", "mint", "chives"]
+        let mine = Library.shared.plants.filter { !StartDraft.homes($0, garden).isEmpty }, some = garden.spaces.contains { !$0.indoors }, room = garden.spaces.contains(where: \.indoors)
+        let ids = some && room ? Array(out.prefix(6)) + ["basil", "pothos", "snake-plant", "monstera", "spider-plant", "peace-lily"] : some ? out : inside + (garden.spaces.contains { $0.kind == .sill } ? herbs : [])
+        let top = (ids + growing.map(\.id).filter { !ids.contains($0) }).compactMap { i in mine.first { $0.id == i } }
+        return all ? top + mine.filter { !top.contains($0) }.sorted { $0.name < $1.name } : top
+    }
+    /// How many, how far along and where, for one of them.
+    struct AboutOne: View {
+        @Binding var a: Already
+        let garden: Garden
+        var body: some View {
+            if let p = Library.shared[a.id] {
+                let homes = StartDraft.homes(p, garden)
+                VStack(alignment: .leading, spacing: 12) {
+                    HStack(spacing: 14) { PhotoView(.asset(p.id)).frame(width: 52, height: 52).clipShape(.rect(cornerRadius: 14, style: .continuous)); Count(p.name, Binding { Double(a.count) } set: { a.count = Int($0) }, 1...200, a.count == 1 ? "plant" : "plants", step: a.count >= 20 ? 4 : 1) }
+                    if p.asksHowFar { Flow { ForEach(FarAlong.allCases, id: \.self) { f in Pill(text: f.say(p), on: a.far == f) { a.far = f }.accessibilityIdentifier("far-\(p.id)-\(f.rawValue)") } } }
+                    if homes.count > 1 { Flow { ForEach(homes) { s in Pill(text: s.name, on: a.kind == s.kind) { a.kind = s.kind } } } }
+                }
+            }
+        }
     }
 }
-struct LikeGrid: View {
+extension FarAlong { func say(_ p: Plant) -> String { switch self { case .small: "Still small"; case .growing: "Growing well"; case .picking: p.kind == .flower ? "In flower" : "Picking already" } } }
+
+struct LikeStep: View {
     @Environment(AppModel.self) private var m
-    @Environment(\.dynamicTypeSize) private var type
     @Binding var likes: [String]
-    let garden: Garden, all: Bool
+    @Binding var pets: Bool
+    let garden: Garden, next: () -> Void
+    var skip: (() -> Void)?
+    @State private var all = false
+    var body: some View {
+        Page("", spacing: 24) {
+            Headline(skip == nil ? "What would you love to grow?" : "What else would you love to grow?", likes.isEmpty ? (garden.allInside ? "Pick one or two to start with." : "Pick a few. Three to six is a good first garden.") : "\(Say.capital(Say.words(likes.count))) picked.")
+            LikeGrid(likes: $likes, garden: garden, all: all, pets: pets)
+            if !all { Button("Show every plant") { withAnimation(.snappy) { all = true } }.buttonStyle(TextButton()) }
+            Toggle(isOn: $pets) { VStack(alignment: .leading, spacing: 2) { Text("I have a cat or dog").font(.semi(17)).foregroundStyle(Ink.main); Text("We’ll mark plants that can make them sick.").font(.read(15, .subheadline)).foregroundStyle(Ink.sub) } }.tint(Ink.green).padding(16).background(Ink.soft, in: .rect(cornerRadius: 20, style: .continuous)).accessibilityIdentifier("pets")
+        } foot: {
+            Button("Make my plan", action: next).buttonStyle(MainButton()).disabled(likes.isEmpty).accessibilityIdentifier("next")
+            if let skip { Button("Just the plants I have", action: skip).buttonStyle(TextButton()).accessibilityIdentifier("justMine") }
+        }
+    }
+}
+/// Pictures of plants to tap, with a tick on the picked ones.
+struct PlantGrid: View {
+    @Environment(\.dynamicTypeSize) private var type
+    let plants: [Plant], on: (String) -> Bool
+    var note: (Plant) -> String? = { _ in nil }
+    let tap: (Plant) -> Void
+    init(plants: [Plant], on: @escaping (String) -> Bool, note: @escaping (Plant) -> String? = { _ in nil }, tap: @escaping (Plant) -> Void) { self.plants = plants; self.on = on; self.note = note; self.tap = tap }
     var body: some View {
         LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: type.isAccessibilitySize ? 2 : 3), spacing: 16) {
-            ForEach(options) { p in
-                let on = likes.contains(p.id)
-                Button { if let i = likes.firstIndex(of: p.id) { likes.remove(at: i) } else { likes.append(p.id) } } label: {
+            ForEach(plants) { p in
+                let on = on(p.id)
+                Button { tap(p) } label: {
                     VStack(spacing: 7) {
                         PhotoView(.asset(p.id)).aspectRatio(1, contentMode: .fit).clipShape(.rect(cornerRadius: 20, style: .continuous)).overlay { if on { RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(Ink.green, lineWidth: 4) } }
                             .overlay(alignment: .topTrailing) { if on { Image(systemName: "checkmark.circle.fill").font(.system(size: 26)).foregroundStyle(.white, Color(hex: 0x137A38)).padding(8) } }
-                        Text(p.short).font(on ? .semi(15, .subheadline) : .med(15, .subheadline)).foregroundStyle(Ink.main).multilineTextAlignment(.center)
+                        VStack(spacing: 1) { Text(p.short).font(on ? .semi(15, .subheadline) : .med(15, .subheadline)).foregroundStyle(Ink.main); if let n = note(p) { Text(n).font(.med(13, .caption)).foregroundStyle(Ink.orangeText) } }.multilineTextAlignment(.center)
                     }
                 }.buttonStyle(Press()).accessibilityAddTraits(on ? .isSelected : []).accessibilityIdentifier("like-\(p.id)")
             }
         }
     }
+}
+struct LikeGrid: View {
+    @Environment(AppModel.self) private var m
+    @Binding var likes: [String]
+    let garden: Garden, all: Bool
+    var pets = false
+    var body: some View {
+        if options.isEmpty { Text("Nothing we know grows well with that little sun. Go back and check the sun, or add a windowsill.").font(.med(17)).foregroundStyle(Ink.orangeText).fixedSize(horizontal: false, vertical: true) }
+        PlantGrid(plants: options, on: { likes.contains($0) }, note: note) { p in if let i = likes.firstIndex(of: p.id) { likes.remove(at: i) } else { likes.append(p.id) } }
+    }
+    /// Said before someone picks it, not after.
+    private func note(_ p: Plant) -> String? {
+        if pets, p.pets?.harmful == true { return "Not safe for pets" }
+        guard !p.indoor, let c = garden.climate, c.hasDates, !garden.spaces.contains(where: { $0.indoors && p.fit($0).works }) else { return nil }
+        return p.timing(c, on: m.today) == .unknown ? "No dates here yet" : nil
+    }
     private var options: [Plant] {
         let first = ["tomato", "basil", "carrot", "leaf-lettuce", "cucumber", "bell-pepper", "strawberry", "bush-beans", "mint", "sunflower", "zucchini", "cherry-tomato"], inside = ["snake-plant", "pothos", "monstera", "peace-lily", "aloe", "spider-plant", "basil", "mint", "chives"]
-        let fits = Library.shared.plants.filter { p in garden.spaces.contains { p.fit($0).works } }, ids = garden.spaces.allSatisfy(\.indoors) ? inside : first
+        let have = Set(garden.growing.map(\.plantID)), fits = Library.shared.plants.filter { p in !have.contains(p.id) && garden.spaces.contains { p.fit($0).works } }
+        let ids = garden.spaces.allSatisfy(\.indoors) ? inside : garden.spaces.contains(where: \.indoors) ? Array(first.prefix(9)) + ["snake-plant", "pothos", "monstera"] : first
         let top = (likes.filter { !ids.contains($0) } + ids).compactMap { i in fits.first { $0.id == i } }
         return all ? top + fits.filter { p in !top.contains(p) }.sorted { $0.name < $1.name } : top
     }
@@ -281,14 +382,17 @@ struct PlanStep: View {
     @Environment(AppModel.self) private var m
     let plan: Plan, garden: Garden
     let done: (Plan?) -> Void
+    /// Back to picking plants.
+    let change: () -> Void
     var action = "Start with this plan"
     @State private var out: Set<UUID> = []
+    private var first: Bool { action == "Start with this plan" }
     var body: some View {
         let rows = plan.rows.filter { !out.contains($0.id) }
         Page("", spacing: 26) {
             if let f = rows.first {
-                Headline(f.planting.planned <= m.today ? "You can start today" : "Your first job is \(Say.near(f.planting.planned, from: m.today))", first(rows))
-            } else { Headline("Nothing fits yet", "Try other plants, or a sunnier or bigger spot.") }
+                Headline(garden.allInside ? "Any day is a good day to start" : f.planting.planned <= m.today ? "You can start today" : "Your first job is \(Say.near(f.planting.planned, from: m.today))", garden.allInside ? "Bring home \(Say.list(rows.map { $0.plant.indoor ? "a \($0.plant.one)" : "a pot of \($0.plant.many)" })). We’ll tell you when to water." : start(rows))
+            } else { Headline(none.title, none.why) }
             ForEach(garden.spaces.filter { s in rows.contains { $0.planting.spaceID == s.id } }) { s in
                 let here = rows.filter { $0.planting.spaceID == s.id }
                 Part(s.name, note: s.kind == .bed || s.kind == .ground ? "How it could look around \(Say.short(PlanBed.best(here, garden.climate, m.today)))." : nil) {
@@ -296,31 +400,48 @@ struct PlanStep: View {
                     VStack(spacing: 10) {
                         ForEach(here) { r in
                             HStack(spacing: 4) {
-                                Row(photo: .asset(r.plant.id), title(r, s), when(r), arrow: false)
+                                Row(photo: .asset(r.plant.id), title(r, s), when(r, s), arrow: false)
                                 Button { withAnimation(.snappy) { _ = out.insert(r.id) } } label: { Image(systemName: "xmark").font(.system(size: 14, weight: .bold)).foregroundStyle(Ink.sub).frame(width: 44, height: 44) }.accessibilityLabel("Leave out \(r.plant.many)")
                             }
                         }
                     }
                 }
             }
-            if !plan.left.isEmpty { Part("Not this time") { VStack(alignment: .leading, spacing: 12) { ForEach(plan.left) { l in HStack(alignment: .top, spacing: 14) { PhotoView(.asset(l.plant.id)).frame(width: 44, height: 44).clipShape(.rect(cornerRadius: 12)); VStack(alignment: .leading, spacing: 2) { Text(l.plant.name).font(.semi(16)).foregroundStyle(Ink.main); Text(l.why).font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }.fixedSize(horizontal: false, vertical: true) } } } } }
+            if !plan.left.isEmpty { Part(rows.isEmpty ? "What you picked" : "Not in this plan") { VStack(alignment: .leading, spacing: 12) { ForEach(plan.left) { l in HStack(alignment: .top, spacing: 14) { PhotoView(.asset(l.plant.id)).frame(width: 44, height: 44).clipShape(.rect(cornerRadius: 12)); VStack(alignment: .leading, spacing: 2) { Text(l.plant.name).font(.semi(16)).foregroundStyle(Ink.main); Text(l.why).font(.read(15, .subheadline)).foregroundStyle(Ink.sub) }.fixedSize(horizontal: false, vertical: true) } } } } }
         } foot: {
-            Button(action) { var p = plan; p.rows = rows; done(p) }.buttonStyle(MainButton()).disabled(rows.isEmpty).accessibilityIdentifier("usePlan")
-            if action == "Start with this plan" { Button("Start empty instead") { done(nil) }.buttonStyle(TextButton()).accessibilityIdentifier("startEmpty") }
+            if rows.isEmpty {
+                if nowhere { Button("Start without dates") { done(plan) }.buttonStyle(MainButton()).accessibilityIdentifier("startWithout"); Button("Pick other plants", action: change).buttonStyle(TextButton()).accessibilityIdentifier("pickOthers") }
+                else { Button("Pick other plants", action: change).buttonStyle(MainButton()).accessibilityIdentifier("pickOthers"); if first { Button("Start without a plan") { done(plan) }.buttonStyle(TextButton()).accessibilityIdentifier("startWithout") } else if plan.left.contains(where: { $0.reason != .dates }) { Button("Add a growing spot") { m.panel = .addSpace }.buttonStyle(TextButton()) } }
+            } else {
+                Button(action) { var p = plan; p.rows = rows; done(p) }.buttonStyle(MainButton()).accessibilityIdentifier("usePlan")
+                if first { Button(garden.growing.isEmpty ? "Start empty instead" : "Just the plants I have") { done(nil) }.buttonStyle(TextButton()).accessibilityIdentifier("startEmpty") }
+            }
         }
     }
-    private func first(_ rows: [Plan.Row]) -> String {
+    /// No published dates for anything here, so picking other plants wouldn't help.
+    private var nowhere: Bool { garden.climate?.hasDates == false && !garden.allInside && plan.left.contains { $0.reason == .dates } }
+    /// Why there is nothing in the plan, in the order that helps most.
+    private var none: (title: String, why: String) {
+        let city = garden.place?.known == true ? garden.place!.city : "your area", dates = plan.left.filter { $0.reason == .dates }, room = plan.left.filter { $0.reason == .room }
+        if !plan.rows.isEmpty { return ("You took everything out", "Pick other plants, or start without a plan and add them one at a time.") }
+        if nowhere { return ("We don’t have planting dates for \(city)", "We only use dates a university or its garden experts have published, and we found none for your area. Your county extension office can tell you when to plant. Tell us the day you do, and we’ll take care of the rest.") }
+        if !dates.isEmpty, dates.count == plan.left.count { return ("No planting dates for \(dates.count == 1 ? "this one" : "these") in \(city) yet", "We won’t guess. Other plants do have dates here, and you can still add \(Say.list(dates.map(\.plant.many))) yourself any time.") }
+        if !room.isEmpty { return ("Your garden is full", "There’s no room for \(Say.list(room.map(\.plant.many))) until something finishes. Pick smaller plants\(first ? "." : ", or add another spot.")") }
+        return ("These don’t suit your spot", "Here’s why for each. Pick others that do, or \(first ? "go back and check the sun and size." : "add another spot.")")
+    }
+    private func start(_ rows: [Plan.Row]) -> String {
         let d = rows[0].planting.planned, a = rows.filter { $0.planting.planned <= max(d, m.today) }.map(\.plant.many)
         return d <= m.today ? "\(Say.capital(Say.list(a))) can go in now." : "\(rows[0].planting.way.verb(rows[0].plant)): \(Say.list(a))."
     }
     private func title(_ r: Plan.Row, _ s: Space) -> String {
-        let same = r.plant.many == r.plant.name.lowercased() || r.plant.many == r.plant.short.lowercased()
-        return "\(amount(r, s)) \(same && !(s.kind == .pots && r.planting.count == 1 && r.planting.seedsSown == nil) ? "\(r.plant.one) plants" : r.plant.many)"
+        if s.indoors { return r.plant.indoor ? "One \(r.plant.one)" : "One pot of \(r.plant.many)" }
+        if s.kind == .pots, r.planting.count == 1 { return "\(r.planting.seedsSown.map { "One pot of \($0)" } ?? "One pot of") \(r.plant.many)" }
+        if r.planting.count == 1 { return "1 \(r.plant.one) plant" }
+        return "\(r.planting.count) \(r.plant.many == r.plant.name.lowercased() || r.plant.many == r.plant.short.lowercased() ? "\(r.plant.one) plants" : r.plant.many)"
     }
-    private func amount(_ r: Plan.Row, _ s: Space) -> String { s.kind == .pots && r.planting.count == 1 ? (r.planting.seedsSown.map { "One pot of \($0)" } ?? "One pot of") : "\(r.planting.count)" }
-    private func when(_ r: Plan.Row) -> String {
-        if r.plant.indoor { return "Any time you like" }
+    private func when(_ r: Plan.Row, _ s: Space) -> String {
         let eat = r.harvest.map { r.plant.kind == .flower ? "" : ". Pick from \(Say.about($0.from))" } ?? ""
+        if s.indoors { return "Any time you like\(eat)" }
         return "\(r.planting.way.verb(r.plant)) \(Say.near(r.planting.planned, from: m.today))\(eat)"
     }
 }

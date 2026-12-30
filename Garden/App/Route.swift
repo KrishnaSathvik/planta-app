@@ -1,7 +1,7 @@
 import SwiftUI
 import GardenKit
 
-enum MainTab: String, Hashable { case today, plant, garden, season, help }
+enum MainTab: String, Hashable { case today, explore, garden, plan, help }
 
 /// Every screen that is pushed onto a tab.
 enum Route: Hashable {
@@ -10,7 +10,7 @@ enum Route: Hashable {
     case space(UUID), planting(UUID), photos(UUID), seeds, journal, past(Int)
     case problem(String, UUID?), recovery(UUID)
     case timeline, shopping, missed(UUID), whatIf(UUID), harvest, year(Int), money, trip(UUID), calculator
-    case settings, reminders, places, about, pro, data
+    case settings, reminders, places, about, data
 }
 /// Every screen that slides up and asks for something.
 enum Panel: Identifiable, Hashable {

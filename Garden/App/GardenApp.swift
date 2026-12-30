@@ -72,9 +72,9 @@ struct MainTabs: View {
         @Bindable var m = m
         TabView(selection: $m.tab) {
                 Tab("Today", systemImage: "sun.max.fill", value: MainTab.today) { stack(.today) { TodayView() } }
-                Tab("Plant", systemImage: "leaf.fill", value: MainTab.plant) { stack(.plant) { PlantTab() } }
+                Tab("Explore", systemImage: "leaf.fill", value: MainTab.explore) { stack(.explore) { ExploreTab() } }
                 Tab("Garden", systemImage: "square.grid.2x2.fill", value: MainTab.garden) { stack(.garden) { GardenTab() } }
-                Tab("Season", systemImage: "calendar", value: MainTab.season) { stack(.season) { SeasonTab() } }
+                Tab("Plan", systemImage: "calendar", value: MainTab.plan) { stack(.plan) { PlanTab() } }
                 Tab("Help", systemImage: "questionmark.bubble.fill", value: MainTab.help) { stack(.help) { HelpTab() } }
         }
         .tint(Ink.greenText)

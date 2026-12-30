@@ -78,7 +78,7 @@ private struct FirstPlants: View {
         VStack(alignment: .leading, spacing: 18) {
             Headline("Your garden is ready for its first plants", "Pick what you’d like to eat and we’ll work out where it goes and when.")
             Button("Plan my garden") { m.panel = .plan }.buttonStyle(MainButton())
-            Button("See what I can plant now") { m.tab = .plant }.buttonStyle(SoftButton())
+            Button("See what I can plant now") { m.tab = .explore }.buttonStyle(SoftButton())
         }
     }
 }

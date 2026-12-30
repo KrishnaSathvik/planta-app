@@ -53,8 +53,8 @@ enum Gallery {
         Shot("today"), Shot("job-pick", .today, .job("pick")), Shot("this-week", .today, .week), Shot("log-harvest", panel: .logHarvest(t)), Shot("log-water", panel: .water(Example.bed)), Shot("today-nothing", day: Day(2027, 7, 30), adjust: { g in g.troubles = []; g.trips = []; g.plantings.removeAll { $0.started == nil }; for p in g.growing where p.plant?.fruits == true || p.plant?.keepsGiving == true { g.entries.append(GardenKit.Entry(day: Day(2027, 7, 29), kind: .picked, plantingID: p.id, spaceID: p.spaceID, plantID: p.plantID, amount: 0.5)) }; for d in 0...1 { for j in Jobs.on(Day(2027, 7, 30) - d, g, nil) + Jobs.on(Day(2027, 7, 30), g, Example.weather(Day(2027, 7, 30))) { g.marks.append(GardenKit.Mark(job: j.id, day: Day(2027, 7, 30), what: .done)) } } }), Shot("today-no-internet", noWeather: true)
     ]
     static let journey3: [Shot] = [
-        Shot("plant-now", .plant), Shot("plant-page", .plant, .plant("carrot")), Shot("how-to", .plant, .plant("carrot"), .howTo("carrot")), Shot("add-plant", .plant, panel: .add("carrot", nil)), Shot("kinds", .plant, .kinds("tomato")), Shot("compare", .plant, .compare("carrot", "radish")),
-        Shot("food-garden", .plant, .food("indian")), Shot("browse", .plant, .browse("vegetable")), Shot("plant-tomato", .plant, .plant("tomato")), Shot("plant-houseplant", .plant, .plant("snake-plant")), Shot("plant-sources", .plant, .sources("carrot"))
+        Shot("plant-now", .explore), Shot("plant-page", .explore, .plant("carrot")), Shot("how-to", .explore, .plant("carrot"), .howTo("carrot")), Shot("add-plant", .explore, panel: .add("carrot", nil)), Shot("kinds", .explore, .kinds("tomato")), Shot("compare", .explore, .compare("carrot", "radish")),
+        Shot("food-garden", .explore, .food("indian")), Shot("browse", .explore, .browse("vegetable")), Shot("plant-tomato", .explore, .plant("tomato")), Shot("plant-houseplant", .explore, .plant("snake-plant")), Shot("plant-sources", .explore, .sources("carrot"))
     ]
     static let journey4: [Shot] = [
         Shot("garden", .garden), Shot("bed", .garden, .space(Example.bed)), Shot("pots", .garden, .space(Example.pots)), Shot("living-room", .garden, .space(Example.sill)), Shot("one-plant", .garden, .planting(t)), Shot("photos-over-time", .garden, .photos(t)), Shot("journal", .garden, .journal),
@@ -62,17 +62,17 @@ enum Gallery {
     ]
     static let journey5: [Shot] = [
         Shot("help", .help), Shot("wrong-1-which", .help, panel: .whatsWrong(nil)), Shot("wrong-2-photo", .help, panel: .whatsWrong(nil), before: wrong(1)), Shot("wrong-3-signs", .help, panel: .whatsWrong(nil), before: wrong(2)), Shot("wrong-4-where", .help, panel: .whatsWrong(nil), before: wrong(3)), Shot("wrong-5-result", .help, panel: .whatsWrong(nil), before: wrong(4)),
-        Shot("problem", .help, .problem("septoria", nil)), Shot("watching", .garden, .recovery(Example.trouble)), Shot("check-again", .garden, panel: .check(Example.trouble)), Shot("identify", .help, panel: .identify), Shot("all-problems", .plant, .troubles("tomato")), Shot("answers", .help)
+        Shot("problem", .help, .problem("septoria", nil)), Shot("watching", .garden, .recovery(Example.trouble)), Shot("check-again", .garden, panel: .check(Example.trouble)), Shot("identify", .help, panel: .identify), Shot("all-problems", .explore, .troubles("tomato")), Shot("answers", .help)
     ]
     static let journey6: [Shot] = [
-        Shot("season", .season), Shot("whole-year", .season, .timeline), Shot("plan-1-pick", .season, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"] }), Shot("plan-2-result", .season, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"]; Drafts.planStep = 1 }), Shot("shopping", .season, .shopping), Shot("missed-date", .season, .missed(Example.broccoli)), Shot("what-if", .garden, .whatIf(t), before: { Drafts.shift = 28 }),
-        Shot("harvest", .season, .harvest), Shot("your-year", .season, .year(2027)), Shot("money", .season, .money), Shot("store-prices", .season, panel: .prices), Shot("bought", .season, panel: .expense), Shot("soil", .season, .calculator)
+        Shot("season", .plan), Shot("whole-year", .plan, .timeline), Shot("plan-1-pick", .plan, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"] }), Shot("plan-2-result", .plan, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"]; Drafts.planStep = 1 }), Shot("shopping", .plan, .shopping), Shot("missed-date", .plan, .missed(Example.broccoli)), Shot("what-if", .garden, .whatIf(t), before: { Drafts.shift = 28 }),
+        Shot("harvest", .plan, .harvest), Shot("your-year", .plan, .year(2027)), Shot("money", .plan, .money), Shot("store-prices", .plan, panel: .prices), Shot("bought", .plan, panel: .expense), Shot("soil", .plan, .calculator)
     ]
     static let journey7: [Shot] = [
-        Shot("frost-tonight", day: fall, frost: true), Shot("job-cover", .today, .job("cover"), day: fall, frost: true), Shot("frost-dates", .today, .frost), Shot("trip-new", .season, panel: .trip, adjust: { $0.trips = [] }, before: { Drafts.trip = Example.garden().trips.first }), Shot("trip", .season, .trip(Example.garden().trips[0].id)), Shot("winter-today", day: cold, frost: true, adjust: { g in for i in g.plantings.indices where g.space(g.plantings[i].spaceID)?.indoors == false && g.plantings[i].plant?.perennial == false { g.plantings[i].ended = Day(2027, 10, 20); g.plantings[i].ending = .harvested }; g.troubles = []; g.trips = [] }), Shot("winter", .season, .winter, day: cold, frost: true)
+        Shot("frost-tonight", day: fall, frost: true), Shot("job-cover", .today, .job("cover"), day: fall, frost: true), Shot("frost-dates", .today, .frost), Shot("trip-new", .plan, panel: .trip, adjust: { $0.trips = [] }, before: { Drafts.trip = Example.garden().trips.first }), Shot("trip", .plan, .trip(Example.garden().trips[0].id)), Shot("winter-today", day: cold, frost: true, adjust: { g in for i in g.plantings.indices where g.space(g.plantings[i].spaceID)?.indoors == false && g.plantings[i].plant?.perennial == false { g.plantings[i].ended = Day(2027, 10, 20); g.plantings[i].ending = .harvested }; g.troubles = []; g.trips = [] }), Shot("winter", .plan, .winter, day: cold, frost: true)
     ]
     static let journey8: [Shot] = [
-        Shot("widgets"), Shot("settings", .today, .settings), Shot("reminders", .today, .settings, .reminders, adjust: { $0.settings.remind = true }), Shot("places", .today, .settings, .places), Shot("new-place", panel: .place), Shot("your-data", .today, .settings, .data), Shot("later", .today, .settings, .pro), Shot("credits", .today, .settings, .about)
+        Shot("widgets"), Shot("settings", .today, .settings), Shot("reminders", .today, .settings, .reminders, adjust: { $0.settings.remind = true }), Shot("places", .today, .settings, .places), Shot("new-place", panel: .place), Shot("your-data", .today, .settings, .data), Shot("credits", .today, .settings, .about)
     ]
     static let all: [Shot] = [journey1, journey2, journey3, journey4, journey5, journey6, journey7, journey8].flatMap { $0 }
 }
@@ -106,7 +106,7 @@ enum Tall {
         for s in Gallery.all where only?.contains(s.name) ?? true {
             let m = AppModel(store: Store(file: URL.temporaryDirectory.appending(path: "tall.json"))); s.go(m); m.panel = nil
             let v: AnyView = s.name == "widgets" ? AnyView(WidgetWall()) : s.name.hasPrefix("start-") ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
-            await draw(s.name, v, s.panel != nil || s.name.hasPrefix("start-") ? 130 : s.routes.isEmpty ? (s.tab == .plant ? 290 : s.tab == .help ? 300 : s.tab == .season ? 245 : 210) : 190, scene, out, dark, big)
+            await draw(s.name, v, s.panel != nil || s.name.hasPrefix("start-") ? 130 : s.routes.isEmpty ? (s.tab == .explore ? 290 : s.tab == .help ? 300 : s.tab == .plan ? 245 : 210) : 190, scene, out, dark, big)
         }
         try? Data().write(to: out.appending(path: "done"))
     }

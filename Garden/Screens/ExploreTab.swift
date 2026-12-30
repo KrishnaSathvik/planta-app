@@ -2,7 +2,7 @@ import SwiftUI
 import GardenKit
 
 /// What can I grow, and is it the right time?
-struct PlantTab: View {
+struct ExploreTab: View {
     @Environment(AppModel.self) private var m
     @State private var text = ""
     @State private var searching = false
@@ -14,7 +14,7 @@ struct PlantTab: View {
             .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 36)
         }
         .background(Ink.page)
-        .navigationTitle("Plant").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("Explore").navigationBarTitleDisplayMode(.inline)
         .searchable(text: $text, isPresented: $searching, placement: .navigationBarDrawer(displayMode: .always), prompt: "Find a plant")
         .autocorrectionDisabled()
     }
