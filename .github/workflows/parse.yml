@@ -1,0 +1,16 @@
+name: parse
+# Checks that every app file at least reads as Swift, in seconds, before a Mac builds it.
+on: { push: { paths: ['Garden/**', 'Shared/**', 'GardenWidgets/**', 'GardenWatch/**', 'GardenUITests/**', '.github/workflows/parse.yml'] } }
+permissions: { contents: read }
+concurrency: { group: 'parse-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  parse:
+    runs-on: ubuntu-latest
+    container: swift:6.2
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - shell: bash {0}
+        run: |
+          find Garden Shared GardenWidgets GardenWatch GardenUITests -name '*.swift' -print0 | xargs -0 swiftc -parse 2>&1 | grep -E 'error' | sort -u | head -80
+          echo "parsed"

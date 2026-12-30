@@ -14,6 +14,6 @@ enum Route: Hashable {
 }
 /// Every screen that slides up and asks for something.
 enum Panel: Identifiable, Hashable {
-    case add(String?, UUID?), addSpace, editSpace(UUID), plan, planFood(String), whatsWrong(UUID?), identify, packet, logHarvest(UUID?), note(UUID?), water(UUID), trip, place, expense, seed(UUID?), end(UUID), check(UUID), sprouts(UUID), later(String), prices, height(UUID)
+    case add(String?, UUID?), addSpace, editSpace(UUID), plan, planFood(String), whatsWrong(UUID?), identify, packet, logHarvest(UUID?), note(UUID?), water(UUID), trip, place, expense, seed(UUID), end(UUID), check(UUID), sprouts(UUID), prices, height(UUID)
     var id: String { "\(self)" }
 }

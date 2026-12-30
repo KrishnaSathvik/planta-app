@@ -9,9 +9,12 @@ struct BedPicture: View {
     var tags = false
     var selected: UUID?
     var extra: [Planting] = [] // plants being placed
+    var climate: Climate?       // for a garden that isn't saved yet
+    var only = false            // show just the extra ones
     var tap: ((UUID?) -> Void)?
 
-    private var plants: [Planting] { m.garden.plantings.filter { $0.spaceID == space.id && !$0.spots.isEmpty } + extra }
+    private var plants: [Planting] { (only ? [] : m.garden.plantings.filter { $0.spaceID == space.id && !$0.spots.isEmpty }) + extra }
+    private var c: Climate? { climate ?? m.climate }
     var body: some View {
         let w = sideways ? space.length : space.width, h = sideways ? space.width : space.length
         GeometryReader { g in
@@ -19,13 +22,13 @@ struct BedPicture: View {
             let k = min((g.size.width - edge * 2) / w, (g.size.height - edge * 2) / h)
             ZStack(alignment: .topLeading) {
                 Tile("soil", 260).clipShape(.rect(cornerRadius: space.kind == .bed ? 2 : 18, style: .continuous)).padding(edge)
-                if let c = m.climate {
+                if let c {
                     ForEach(plants) { p in
                         PlantingTop(planting: p, size: p.started == nil && day <= m.today && p.outside <= day ? 0.001 : p.size(on: day, c), scale: k, faded: selected != nil && selected != p.id, place: { spot($0, k, edge) })
                     }
                 }
                 if edge > 0 { Frame(edge: edge) }
-                if tags, let c = m.climate { ForEach(plants.filter { $0.size(on: day, c) > 0 }) { p in Tag(text: name(p), on: selected == p.id).position(middle(p, k, edge)) } }
+                if tags, let c { ForEach(plants.filter { $0.size(on: day, c) > 0 }) { p in Tag(text: name(p), on: selected == p.id).position(middle(p, k, edge)) } }
             }
             .frame(width: w * k + edge * 2, height: h * k + edge * 2)
             .contentShape(.rect)
@@ -35,14 +38,14 @@ struct BedPicture: View {
         .accessibilityElement().accessibilityLabel("\(space.name) from above").accessibilityValue(said)
     }
     private func name(_ p: Planting) -> String { p.plant?.short ?? p.title }
-    private var said: String { guard let c = m.climate else { return "" }; let a = plants.filter { $0.size(on: day, c) > 0 }.map { "\($0.count) \($0.plant?.many ?? "")" }; return a.isEmpty ? "Empty on \(Say.short(day))" : a.joined(separator: ", ") }
+    private var said: String { guard let c else { return "" }; let a = plants.filter { $0.size(on: day, c) > 0 }.map { "\($0.count) \($0.plant?.many ?? "")" }; return a.isEmpty ? "Empty on \(Say.short(day))" : a.joined(separator: ", ") }
     private func spot(_ s: Spot, _ k: Double, _ e: CGFloat) -> CGPoint { sideways ? CGPoint(x: e + s.y * k, y: e + (space.width - s.x) * k) : CGPoint(x: e + s.x * k, y: e + s.y * k) }
     private func middle(_ p: Planting, _ k: Double, _ e: CGFloat) -> CGPoint {
         let a = p.spots.map { spot($0, k, e) }, n = CGFloat(max(1, a.count)), low = a.map(\.y).max() ?? 0, r = (p.spots.map(\.r).max() ?? 6) * k
         return CGPoint(x: a.reduce(0) { $0 + $1.x } / n, y: min(low + r * 0.62, (sideways ? space.width : space.length) * k + e - 12))
     }
     private func hit(_ at: CGPoint, _ k: Double, _ e: CGFloat) -> UUID? {
-        guard let c = m.climate else { return nil }
+        guard let c else { return nil }
         let near = plants.filter { $0.size(on: day, c) > 0 }.compactMap { p -> (UUID, CGFloat)? in
             let d = p.spots.map { s -> CGFloat in let q = spot(s, k, e); return hypot(q.x - at.x, q.y - at.y) / (s.r * k) }.min() ?? 9
             return d < 1.35 ? (p.id, d) : nil
