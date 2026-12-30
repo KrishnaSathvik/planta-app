@@ -39,6 +39,8 @@ public struct Plant: Codable, Hashable, Identifiable, Sendable {
     public var indoor: Bool { kind == .indoor }
     /// "tomatoes", "basil"
     public var many: String { Self.plurals[id] ?? name.lowercased() }
+    /// "your tomatoes are", "your basil is"
+    public var be: String { many.hasSuffix("s") ? "are" : "is" }
     /// "tomato plant", "carrot"
     public var one: String { Self.singles[id] ?? name.lowercased() }
     static let plurals = ["bush-beans": "green beans", "leaf-lettuce": "lettuce", "corn": "sweet corn", "tomato": "tomatoes", "cherry-tomato": "cherry tomatoes", "bell-pepper": "bell peppers", "hot-pepper": "hot peppers", "cucumber": "cucumbers", "zucchini": "zucchini", "carrot": "carrots", "radish": "radishes", "beet": "beets", "onion": "onions", "potato": "potatoes", "sweet-potato": "sweet potatoes", "eggplant": "eggplants", "pumpkin": "pumpkins", "watermelon": "watermelons", "strawberry": "strawberries", "blueberry": "blueberries", "raspberry": "raspberries", "sunflower": "sunflowers", "zinnia": "zinnias", "marigold": "marigolds", "nasturtium": "nasturtiums", "coneflower": "coneflowers"]

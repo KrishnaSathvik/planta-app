@@ -44,9 +44,11 @@ public extension Planting {
     /// True when its season has clearly ended but nobody has said so: well past its last picking, or a tender plant after the freeze.
     func isOver(on d: Day, _ g: Garden) -> Bool {
         guard active, let c = g.climate, let p = plant, !p.indoor, !p.perennial, g.space(spaceID)?.indoors != true else { return false }
-        if let h = expected(c) { return d > max(h.to, g.lastPicked(id) ?? h.to) + 7 }
-        guard let f = p.nextFirstFrost(after: started ?? planned, c), p.frost?.type == .tender || p.frost?.type == .veryTender else { return false }
-        return d > f + 14
+        let frost = p.nextFirstFrost(after: started ?? planned, c), last = expected(c)?.to
+        // Things picked once are done soon after. Things picked again and again go on until the cold stops them.
+        if let last, (p.pickWeeks ?? 1) <= 1.5 { return d > max(last, g.lastPicked(id) ?? last) + 14 }
+        if let frost { let grace = switch p.frost?.type { case .hardy: 45; case .halfHardy: 21; default: 10 }; return d > frost + grace && d - (g.lastPicked(id) ?? .init(number: 0)) > 10 }
+        return last.map { d > max($0, g.lastPicked(id) ?? $0) + 45 } ?? false
     }
     /// How big it looks from above on a day, 0 (not there) to 1 (full size). For drawing the bed.
     func size(on d: Day, _ c: Climate) -> Double {

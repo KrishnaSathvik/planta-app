@@ -51,7 +51,7 @@ public enum Water {
         func give(_ call: WaterCall) -> WaterCheck { WaterCheck(spaceID: s.id, need: need, had: had, coming: coming, days: days, call: call, last: last) }
         if s.kind == .pots {
             // Pots dry out in a day or two in heat, whatever fell last week.
-            let gap = high >= 85 ? 1 : high >= 70 ? 2 : 4, wet = days.filter { $0.day <= d && !$0.ahead && $0.rain >= 0.25 }.map(\.day).max(), recent = [last, wet].compactMap { $0 }.max()
+            let gap = high >= 85 ? 1 : high >= 70 ? 2 : high >= 50 ? 4 : 14, wet = days.filter { $0.day <= d && !$0.ahead && $0.rain >= 0.25 }.map(\.day).max(), recent = [last, wet].compactMap { $0 }.max()
             if let recent, d - recent < gap { return give(.skip(until: recent + gap)) }
             return give(.feel(inches: 1))
         }

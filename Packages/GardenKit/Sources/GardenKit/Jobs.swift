@@ -20,7 +20,7 @@ public enum Jobs {
         for p in g.current { out += forPlanting(p, d, g, w, c) }
         for t in g.troubles where t.closed == nil { if let n = t.next, n <= d, let p = g.planting(t.plantingID), p.ended == nil {
             let name = t.problemID.flatMap { Library.shared.problem($0)?.name.lowercased() }
-            out.append(Job(id: "look-\(t.id)-\(n)", kind: .look, title: "See how your \(p.plant?.many ?? "plant") \(p.count > 1 || p.plant?.many != p.plant?.name.lowercased() ? "are" : "is") doing", why: name.map { "You saw \($0) \(Say.ago(t.started, from: d)). Is it better?" } ?? "You saw a problem \(Say.ago(t.started, from: d)).", due: n, weight: 70, plantings: [p.id], spaceID: p.spaceID, plantID: p.plantID, troubleID: t.id))
+            out.append(Job(id: "look-\(t.id)-\(n)", kind: .look, title: "See how your \(p.plant?.many ?? "plant") \(p.plant?.be ?? "is") doing", why: name.map { "You saw \($0) \(Say.ago(t.started, from: d)). Is it better?" } ?? "You saw a problem \(Say.ago(t.started, from: d)).", due: n, weight: 70, plantings: [p.id], spaceID: p.spaceID, plantID: p.plantID, troubleID: t.id))
         } }
         if let t = g.trips.first(where: { $0.leave > d && $0.leave - d <= 4 }) { out.append(Job(id: "trip-\(t.id)", kind: .trip, title: "Get the garden ready for your trip", why: "You leave \(Say.near(t.leave, from: d)) for \(Say.count(t.nights, "night")).", due: d, until: t.leave, weight: 60)) }
         return out.filter { j in !g.marks.contains { m in m.job == j.id && { if case .later(let x) = m.what { x > d } else { true } }() } }.sorted { ($1.weight, $0.due, $0.id) < ($0.weight, $1.due, $1.id) }
@@ -84,7 +84,7 @@ public enum Jobs {
             return out
         }
         guard p.active, let started = p.started, started <= d else { return [] }
-        if p.isOver(on: d, g) { return [Job(id: "over-\(p.id)", kind: .over, title: "Are your \(q.many) finished?", why: "Their season has usually ended by now. Tell us and we’ll stop asking about them.", due: d, weight: 45, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }
+        if p.isOver(on: d, g) { return [Job(id: "over-\(p.id)", kind: .over, title: "\(Say.capital(q.be)) your \(q.many) finished?", why: "Their season has usually ended by now. Tell us and we’ll stop asking about them.", due: d, weight: 45, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)] }
         let grow = p.growth(on: d, c)
         if p.inTray, !q.indoor, p.outside <= d { out.append(Job(id: "out-\(p.id)", kind: .moveOut, title: "Move \(them) outside", why: "They've had their weeks inside and it's warm enough. Set them out for a few hours a day first.", due: p.outside, weight: 74, plantings: [p.id], spaceID: p.spaceID, plantID: q.id, steps: ["Put them outside in shade for two hours.", "Add an hour or two each day for a week.", "Then plant them on a cloudy afternoon and water well."])) }
         if p.way != .plant, p.sprouted == nil, let s = q.sproutDays, d >= started + s[1] { out.append(Job(id: "sprouts-\(p.id)", kind: .sprouts, title: "Have \(them) come up?", why: "\(Say.capital(q.many)) usually show within \(s[1]) days. It's been \(d - started).", due: started + s[1], weight: 68, plantings: [p.id], spaceID: p.spaceID, plantID: q.id)) }
