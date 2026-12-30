@@ -22,12 +22,13 @@ public enum Recovery {
     static func cold(_ p: Plant, _ v: WayForward.Verdict, start: Day, _ c: Climate) -> String? {
         guard let f = p.nextFirstFrost(after: start, c), let t = p.frost?.type else { return nil }
         let many = Say.capital(p.many)
+        func ready(_ n: Int, _ then: String) -> String { n < 3 ? "A slow plant is ready only just \(then)." : "Even a slow plant is ready \(Say.span(n)) \(then)." }
         switch (t, v) {
-        case (.hardy, .works(let n)), (.hardy, .tight(let n)): return "\(many) can take a light frost. Even a slow plant is ready \(Say.span(n)) before growth stops, around \(Say.about(f + 21))."
+        case (.hardy, .works(let n)), (.hardy, .tight(let n)): return "\(many) can take a light frost. \(ready(n, "before growth stops, around \(Say.about(f + 21))"))"
         case (.hardy, .tooLate(let n)): return "\(many) can take a light frost, but growth stops around \(Say.about(f + 21)). A slow plant would be \(Say.span(n)) late."
-        case (.halfHardy, .works(let n)), (.halfHardy, .tight(let n)): return "\(many) can take a light frost, not a hard one. Even a slow plant is ready \(Say.span(n)) before that’s likely, around \(Say.about(f + 7))."
+        case (.halfHardy, .works(let n)), (.halfHardy, .tight(let n)): return "\(many) can take a light frost, not a hard one. \(ready(n, "before that’s likely, around \(Say.about(f + 7))"))"
         case (.halfHardy, .tooLate(let n)): return "\(many) can take a light frost, but a hard one is likely from \(Say.about(f + 7)). A slow plant would be \(Say.span(n)) late."
-        case (_, .works(let n)), (_, .tight(let n)): return "Frost kills \(p.many), usually around \(Say.short(f)). Even a slow plant is ready \(Say.span(n)) before that."
+        case (_, .works(let n)), (_, .tight(let n)): return "Frost kills \(p.many), usually around \(Say.short(f)). \(ready(n, "before that"))"
         case (_, .tooLate(let n)): return "Frost kills \(p.many), usually around \(Say.short(f)). A slow plant would be \(Say.span(n)) late."
         }
     }
