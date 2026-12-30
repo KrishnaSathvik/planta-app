@@ -56,7 +56,7 @@ struct SeedsView: View {
         let y = m.today.year, s = m.garden.seeds.sorted { rank($0) < rank($1) }, open = s.filter { k in k.amount != "Empty" && now(k) }
         Page("Seed box") {
             if s.isEmpty { PhotoView(.asset("seedtray")).frame(height: 240).clipShape(.rect(cornerRadius: 24, style: .continuous)); Headline("Which seeds do you have?", "Take a photo of a packet and we’ll read it. You’ll see what’s still good and what can go in now.") } else {
-                Headline(open.isEmpty ? "None of yours can go in right now" : "You can sow \(Say.list(open.prefix(3).map { Library.shared[$0.plantID]?.many ?? $0.name.lowercased() })) now", "Kept cool and dry, seeds last years. The bar shows what’s left.")
+                Headline(open.isEmpty ? "None of yours can go in right now" : "You can sow \(Say.list(open.prefix(3).map { Library.shared[$0.plantID]?.many ?? "seeds" })) now", "Kept cool and dry, seeds last years. The bar shows what’s left.")
                 VStack(spacing: 18) { ForEach(s) { k in Button { m.panel = .seed(k.id) } label: { SeedRow(seed: k, year: y, now: now(k)) }.buttonStyle(Press()) } }
                 NavigationLink(value: Route.sources("seeds")) { Text("How long seeds keep").font(.read(15, .subheadline)).foregroundStyle(Ink.sub).underline() }.buttonStyle(Press())
             }
