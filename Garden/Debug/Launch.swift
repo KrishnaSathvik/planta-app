@@ -34,17 +34,47 @@ struct Shot {
         Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.start = 0; before()
         var g = Example.garden(day); adjust(&g); m.fixedNow = day.date(hour: 9); m.showExample(g, weather: Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
         if noWeather { m.weather = nil; m.sky = .failed }
-        m.tab = tab; m.paths[tab] = routes; m.panel = panel
+        // A job's name changes with the day, so pictures ask for it by kind.
+        let r: [Route] = routes.map { x in if case .job(let k) = x, let j = m.jobs.first(where: { $0.kind.rawValue == k }) { .job(j.id) } else { x } }
+        m.tab = tab; m.paths[tab] = r; m.panel = panel
+        if name == "answers" { m.chat = ["Can I grow curry leaves here?", "Should I water today?"].map { Said(question: $0, photo: nil, answer: Ask.answer($0, m.garden, m.weather, on: day)) } }
     }
 }
 enum Gallery {
-    static let all: [Shot] = [
-        Shot("today"), Shot("plant-now", .plant), Shot("plant-page", .plant, .plant("carrot")), Shot("plant-tomato", .plant, .plant("tomato")), Shot("how-to", .plant, .plant("carrot"), .howTo("carrot")),
-        Shot("garden", .garden), Shot("bed", .garden, .space(Example.bed)), Shot("one-plant", .garden, .planting(Example.tomato)),
-        Shot("help", .help), Shot("wrong-1-which", .help, panel: .whatsWrong(nil)), Shot("wrong-3-signs", .help, panel: .whatsWrong(nil), before: { Drafts.wrong = .init(planting: Example.tomato, photo: "asset:problem-septoria", signs: ["spots", "yellow"], step: 2) }),
-        Shot("wrong-5-result", .help, panel: .whatsWrong(nil), before: { Drafts.wrong = .init(planting: Example.tomato, photo: "asset:problem-septoria", signs: ["spots", "yellow"], places: ["lowLeaves"], step: 4) }), Shot("problem", .help, .problem("septoria", nil)), Shot("watching", .garden, .recovery(Example.trouble)),
-        Shot("frost-tonight", day: Day(2027, 10, 14), frost: true)
+    static let t = Example.tomato
+    static let fall = Day(2027, 10, 14), cold = Day(2027, 12, 30)
+    static func wrong(_ step: Int) -> () -> Void { { Drafts.wrong = .init(planting: t, photo: "asset:problem-septoria", signs: step < 2 ? [] : ["spots", "yellow"], places: step < 3 ? [] : ["lowLeaves"], step: step) } }
+    static func empty(_ g: inout Garden) { g.plantings = []; g.entries = []; g.troubles = []; g.trips = []; g.seeds = []; g.expenses = []; g.settings.saved = [] }
+    static let journey1: [Shot] = [
+        Shot("start-1-welcome"), Shot("start-2-where", before: { Drafts.start = 1 }), Shot("start-3-space", before: { Drafts.start = 2 }), Shot("start-4-sun", before: { Drafts.start = 3 }), Shot("start-5-love", before: { Drafts.start = 4 }), Shot("start-6-plan", before: { Drafts.start = 5 }),
+        Shot("today-first-day", adjust: empty)
     ]
+    static let journey2: [Shot] = [
+        Shot("today"), Shot("job-pick", .today, .job("pick")), Shot("this-week", .today, .week), Shot("log-harvest", panel: .logHarvest(t)), Shot("log-water", panel: .water(Example.bed)), Shot("today-nothing", day: Day(2027, 7, 30), adjust: { g in g.troubles = []; g.trips = []; g.plantings.removeAll { $0.started == nil }; for d in 0...1 { for j in Jobs.on(Day(2027, 7, 30) - d, g, nil) + Jobs.on(Day(2027, 7, 30), g, Example.weather(Day(2027, 7, 30))) { g.marks.append(GardenKit.Mark(job: j.id, day: Day(2027, 7, 30), what: .done)) } } }), Shot("today-no-internet", noWeather: true)
+    ]
+    static let journey3: [Shot] = [
+        Shot("plant-now", .plant), Shot("plant-page", .plant, .plant("carrot")), Shot("how-to", .plant, .plant("carrot"), .howTo("carrot")), Shot("add-plant", .plant, panel: .add("carrot", nil)), Shot("kinds", .plant, .kinds("tomato")), Shot("compare", .plant, .compare("tomato", "cherry-tomato")),
+        Shot("food-garden", .plant, .food("indian")), Shot("browse", .plant, .browse("vegetable")), Shot("plant-tomato", .plant, .plant("tomato")), Shot("plant-houseplant", .plant, .plant("snake-plant")), Shot("plant-sources", .plant, .sources("carrot"))
+    ]
+    static let journey4: [Shot] = [
+        Shot("garden", .garden), Shot("bed", .garden, .space(Example.bed)), Shot("pots", .garden, .space(Example.pots)), Shot("living-room", .garden, .space(Example.sill)), Shot("one-plant", .garden, .planting(t)), Shot("photos-over-time", .garden, .photos(t)), Shot("journal", .garden, .journal),
+        Shot("seed-box", .garden, .seeds), Shot("seed-packet-start", .garden, panel: .packet), Shot("seed-packet-read", .garden, panel: .packet, before: { Drafts.facts = PacketReader.read(Example.packet, today: 2027) }), Shot("one-seed", .garden, panel: .seed(Example.garden().seeds[0].id)), Shot("past-plants", .garden, .past(2027)), Shot("new-spot", .garden, panel: .addSpace), Shot("new-note", .garden, panel: .note(t)), Shot("finished", .garden, panel: .end(t)), Shot("garden-empty", .garden, adjust: { g in empty(&g); g.spaces = [] })
+    ]
+    static let journey5: [Shot] = [
+        Shot("help", .help), Shot("wrong-1-which", .help, panel: .whatsWrong(nil)), Shot("wrong-2-photo", .help, panel: .whatsWrong(nil), before: wrong(1)), Shot("wrong-3-signs", .help, panel: .whatsWrong(nil), before: wrong(2)), Shot("wrong-4-where", .help, panel: .whatsWrong(nil), before: wrong(3)), Shot("wrong-5-result", .help, panel: .whatsWrong(nil), before: wrong(4)),
+        Shot("problem", .help, .problem("septoria", nil)), Shot("watching", .garden, .recovery(Example.trouble)), Shot("check-again", .garden, panel: .check(Example.trouble)), Shot("identify", .help, panel: .identify), Shot("all-problems", .plant, .troubles("tomato")), Shot("answers", .help)
+    ]
+    static let journey6: [Shot] = [
+        Shot("season", .season), Shot("whole-year", .season, .timeline), Shot("plan-1-pick", .season, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"] }), Shot("plan-2-result", .season, panel: .plan, before: { Drafts.plan = ["spinach", "leaf-lettuce", "radish", "garlic"]; Drafts.planStep = 1 }), Shot("shopping", .season, .shopping), Shot("missed-date", .season, .missed(Example.broccoli)), Shot("what-if", .garden, .whatIf(t)),
+        Shot("harvest", .season, .harvest), Shot("your-year", .season, .year(2027)), Shot("money", .season, .money), Shot("store-prices", .season, panel: .prices), Shot("bought", .season, panel: .expense), Shot("soil", .season, .calculator)
+    ]
+    static let journey7: [Shot] = [
+        Shot("frost-tonight", day: fall, frost: true), Shot("job-cover", .today, .job("cover"), day: fall, frost: true), Shot("frost-dates", .today, .frost), Shot("trip-new", .season, panel: .trip), Shot("trip", .season, .trip(Example.garden().trips[0].id)), Shot("winter-today", day: cold, frost: true, adjust: { g in for i in g.plantings.indices where g.space(g.plantings[i].spaceID)?.indoors == false && g.plantings[i].plant?.perennial == false { g.plantings[i].ended = Day(2027, 10, 20); g.plantings[i].ending = .harvested }; g.troubles = []; g.trips = [] }), Shot("winter", .season, .winter, day: cold, frost: true)
+    ]
+    static let journey8: [Shot] = [
+        Shot("settings", .today, .settings), Shot("reminders", .today, .settings, .reminders, adjust: { $0.settings.remind = true }), Shot("places", .today, .settings, .places), Shot("new-place", panel: .place), Shot("your-data", .today, .settings, .data), Shot("later", .today, .settings, .pro), Shot("credits", .today, .settings, .about)
+    ]
+    static let all: [Shot] = [journey1, journey2, journey3, journey4, journey5, journey6, journey7, journey8].flatMap { $0 }
 }
 
 /// Pictures of whole screens, top to bottom, saved as files.
@@ -55,7 +85,7 @@ enum Tall {
         guard let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene else { return }
         for s in Gallery.all where only?.contains(s.name) ?? true {
             let m = AppModel(store: Store(file: URL.temporaryDirectory.appending(path: "tall.json"))); s.go(m); m.panel = nil
-            let v: AnyView = s.name.hasPrefix("start") ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
+            let v: AnyView = s.name.hasPrefix("start-") ? AnyView(StartFlow().environment(m)) : s.panel.map { AnyView(PanelFor(panel: $0).environment(m)) } ?? AnyView(MainTabs().environment(m))
             await draw(s.name, v, s.panel == nil ? 250 : 150, scene, out, dark, big)
         }
         try? Data().write(to: out.appending(path: "done"))

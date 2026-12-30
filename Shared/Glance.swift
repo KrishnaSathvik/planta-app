@@ -12,3 +12,6 @@ struct Glance: Codable, Hashable {
     static func load() -> Glance? { (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Glance.self, from: $0) } }
     func save() { try? JSONEncoder().encode(self).write(to: Self.file, options: .atomic) }
 }
+extension Glance {
+    static let sample = Glance(day: "2027-07-28", items: [.init(id: "1", title: "Pick ripe tomatoes before the rain", why: "A soaking can split them.", photo: nil, kind: "pick"), .init(id: "2", title: "See how your tomatoes are doing", why: "You saw leaf spot a week ago.", photo: nil, kind: "look"), .init(id: "3", title: "Sow carrot seeds", why: "You have 4 days left.", photo: nil, kind: "sow")], water: "Skip watering, rain is coming tonight", waterLow: false, weeks: "11 weeks until frost", example: true, quiet: "Next up Friday: tie up your tomatoes", rain: [0, 0.6, 0, 0.1, 0.4, 0, 0, 0.8, 0.1, 0, 0, 0], need: 1.2, frostStart: 0.29, frostEnd: 0.8, today: 0.57)
+}

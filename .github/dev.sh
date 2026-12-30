@@ -39,6 +39,6 @@ if [[ $ROUND == *watch* ]]; then
   xcodebuild build -project Garden.xcodeproj -scheme GardenWatch -destination "id=$W" -derivedDataPath ../ddw CODE_SIGN_IDENTITY=- COMPILER_INDEX_STORE_ENABLE=NO > ../w.txt 2>&1; tail -2 ../w.txt; grep 'error: ' ../w.txt | sort -u | head
   xcrun simctl boot "$W" 2>/dev/null; xcrun simctl bootstatus "$W" -b >/dev/null
   A=$(ls -d ../ddw/Build/Products/Debug-watchsimulator/*.app | head -1); xcrun simctl install "$W" "$A"; I=$(plutil -extract CFBundleIdentifier raw "$A/Info.plist"); mkdir -p ../out/watch
-  for p in 0 1 2 3; do xcrun simctl terminate "$W" $I 2>/dev/null; xcrun simctl launch "$W" $I -example -page $p >/dev/null; sleep 9; xcrun simctl io "$W" screenshot ../out/watch/watch-$p.png >/dev/null 2>&1; done; ls ../out/watch
+  for p in 0 1 2; do xcrun simctl terminate "$W" $I 2>/dev/null; xcrun simctl launch "$W" $I -example -page $p >/dev/null; sleep 9; xcrun simctl io "$W" screenshot ../out/watch/watch-$p.png >/dev/null 2>&1; done; ls ../out/watch
 fi
 exit 0
