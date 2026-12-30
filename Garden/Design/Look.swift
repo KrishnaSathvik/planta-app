@@ -88,7 +88,16 @@ extension Page where Foot == EmptyView { init(_ title: String, spacing: CGFloat 
 
 struct Footer<Content: View>: View {
     @ViewBuilder var content: Content
-    var body: some View { VStack(spacing: 10) { content }.padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8).frame(maxWidth: .infinity).background(Ink.page).overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) } }
+    var body: some View {
+        // Nothing to press yet means no bar at all.
+        Group(subviews: content) { s in
+            if !s.isEmpty {
+                VStack(spacing: 10) { ForEach(s) { $0 } }
+                    .padding(.horizontal, 20).padding(.top, 12).padding(.bottom, 8).frame(maxWidth: .infinity)
+                    .background(Ink.page).overlay(alignment: .top) { Rectangle().fill(Ink.line).frame(height: 0.5) }
+            }
+        }
+    }
 }
 
 /// A page that opens on a living plant: photo to the top edge, words on a clean sheet below.

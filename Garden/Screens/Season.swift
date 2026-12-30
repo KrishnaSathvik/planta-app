@@ -99,7 +99,7 @@ struct Lanes: View {
                         HStack(spacing: 10) {
                             PhotoView(.asset(p.plantID)).frame(width: 36, height: 36).clipShape(.rect(cornerRadius: 10, style: .continuous))
                             GeometryReader { g in
-                                let w = g.size.width; func x(_ d: Day) -> CGFloat { w * CGFloat(min(to, max(from, d)) - from) / span }
+                                let w = g.size.width; let x: (Day) -> CGFloat = { (d: Day) -> CGFloat in w * CGFloat(min(to, max(from, d)) - from) / span }
                                 ZStack(alignment: .leading) {
                                     Capsule().fill(Ink.soft)
                                     if end > start { Capsule().fill(Ink.green.opacity(dim ? 0.4 : 1)).frame(width: max(10, x(end) - x(start))).offset(x: x(start)) }
@@ -229,7 +229,7 @@ struct MissedView: View {
             let last = max(end, frost ?? end) + 14, span = CGFloat(last - today)
             VStack(spacing: 6) {
                 GeometryReader { g in
-                    let w = g.size.width; func x(_ d: Day) -> CGFloat { w * CGFloat(max(0, d - today)) / span }
+                    let w = g.size.width; let x: (Day) -> CGFloat = { (d: Day) -> CGFloat in w * CGFloat(max(0, d - today)) / span }
                     ZStack(alignment: .leading) {
                         Capsule().fill(Ink.line)
                         Capsule().fill(Ink.green).frame(width: max(10, x(pick) - x(start))).offset(x: x(start))
@@ -278,7 +278,7 @@ struct WhatIfView: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(t).font(.med(15, .subheadline)).foregroundStyle(Ink.main)
                 GeometryReader { g in
-                    let w = g.size.width; func x(_ d: Day) -> CGFloat { w * CGFloat(max(0, d - a)) / span }
+                    let w = g.size.width; let x: (Day) -> CGFloat = { (d: Day) -> CGFloat in w * CGFloat(max(0, d - a)) / span }
                     ZStack(alignment: .leading) {
                         Capsule().fill(Ink.soft)
                         if let f = o.from { Capsule().fill(Ink.green).frame(width: max(8, x(min(f, o.frost ?? f)) - x(o.start))).offset(x: x(o.start)); if !o.fails, let t = o.to { Capsule().fill(Ink.orange).frame(width: max(8, x(t) - x(f))).offset(x: x(f)) } }

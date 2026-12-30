@@ -180,7 +180,7 @@ struct SunArc: View {
     var body: some View {
         GeometryReader { g in
             let r = min(g.size.width / 2, g.size.height) - 8, c = CGPoint(x: g.size.width / 2, y: g.size.height - 6)
-            func arc(_ h: Double) -> Path { Path { p in let s = 90 * h / 14; p.addArc(center: c, radius: r, startAngle: .degrees(270 - s), endAngle: .degrees(270 + s), clockwise: false) } }
+            let arc: (Double) -> Path = { (h: Double) -> Path in Path { p in let s = 90 * h / 14; p.addArc(center: c, radius: r, startAngle: .degrees(270 - s), endAngle: .degrees(270 + s), clockwise: false) } }
             arc(14).stroke(Ink.line, style: .init(lineWidth: 9, lineCap: .round))
             arc(best).stroke(Ink.orange.opacity(0.4), style: .init(lineWidth: 9, lineCap: .round))
             arc(least).stroke(Ink.orange, style: .init(lineWidth: 9, lineCap: .round))

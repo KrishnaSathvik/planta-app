@@ -358,7 +358,7 @@ struct RecoveryView: View {
         var body: some View {
             let steps = checks.reduce(into: [(Day, Double)]()) { a, c in let v = a.last?.1 ?? 0; a.append((c.day, v + (c.feel == .better ? 1 : c.feel == .worse ? -1 : 0))) }, lo = steps.map(\.1).min() ?? 0, hi = max(lo + 1, steps.map(\.1).max() ?? 1)
             GeometryReader { g in
-                let n = max(1, steps.count - 1); func at(_ i: Int) -> CGPoint { CGPoint(x: 14 + (g.size.width - 28) * CGFloat(i) / CGFloat(n), y: 14 + (g.size.height - 44) * CGFloat(1 - (steps[i].1 - lo) / (hi - lo))) }
+                let n = max(1, steps.count - 1); let at: (Int) -> CGPoint = { (i: Int) -> CGPoint in CGPoint(x: 14 + (g.size.width - 28) * CGFloat(i) / CGFloat(n), y: 14 + (g.size.height - 44) * CGFloat(1 - (steps[i].1 - lo) / (hi - lo))) }
                 Path { p in for i in steps.indices { i == 0 ? p.move(to: at(i)) : p.addLine(to: at(i)) } }.stroke(Ink.line, style: .init(lineWidth: 5, lineCap: .round, lineJoin: .round))
                 ForEach(steps.indices, id: \.self) { i in let f = checks[i].feel; Circle().fill(f == .better ? Ink.green : f == .worse ? Ink.orange : Ink.main).frame(width: 18, height: 18).position(at(i)); Text(f == .better ? "Better" : f == .worse ? "Worse" : f == .same ? "Same" : "Found").font(.med(13, .caption)).foregroundStyle(Ink.sub).fixedSize().position(x: min(g.size.width - 24, max(24, at(i).x)), y: at(i).y + 22) }
             }.frame(height: 110).accessibilityElement().accessibilityLabel("Checks").accessibilityValue(checks.map { "\(Say.short($0.day)) \($0.feel?.rawValue ?? "found")" }.joined(separator: ", "))

@@ -156,7 +156,7 @@ struct SpaceView: View {
                                     HStack(spacing: 10) {
                                         Text(p.plant?.short ?? p.title).font(.med(14, .footnote)).foregroundStyle(Ink.main).frame(width: 96, alignment: .leading).lineLimit(1).minimumScaleFactor(0.8)
                                         GeometryReader { g in
-                                            let w = g.size.width; func x(_ d: Day) -> CGFloat { w * CGFloat(min(365, max(0, d - a))) / 365 }
+                                            let w = g.size.width; let x: (Day) -> CGFloat = { (d: Day) -> CGFloat in w * CGFloat(min(365, max(0, d - a))) / 365 }
                                             ZStack(alignment: .leading) {
                                                 Capsule().fill(Ink.soft)
                                                 Capsule().fill(Ink.green.opacity(p.started == nil ? 0.35 : 1)).frame(width: max(8, x(end) - x(from))).offset(x: x(from))

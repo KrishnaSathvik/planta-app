@@ -45,7 +45,7 @@ struct JobView: View {
         var body: some View {
             VStack(spacing: 14) {
                 GeometryReader { g in
-                    let a = 20.0, b = 50.0; func x(_ t: Double) -> CGFloat { g.size.width * CGFloat((min(b, max(a, t)) - a) / (b - a)) }
+                    let a = 20.0, b = 50.0; let x: (Double) -> CGFloat = { (t: Double) -> CGFloat in g.size.width * CGFloat((min(b, max(a, t)) - a) / (b - a)) }
                     ZStack(alignment: .leading) {
                         HStack(spacing: 0) { Ink.blue.frame(width: x(32)); Ink.line }.clipShape(.capsule).frame(height: 16)
                         Rectangle().fill(Ink.main).frame(width: 3, height: 34).offset(x: x(low) - 1.5)
