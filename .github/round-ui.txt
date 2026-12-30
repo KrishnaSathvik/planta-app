@@ -1,1 +1,1 @@
-ui:FirstOpenTests
+tall-light:start-1-welcome,today-first-day,today-start-empty,missed-date,trip-new,trip tall-dark:start-1-welcome,today-first-day,today-start-empty,missed-date,trip-new,trip phone-light:start-1-welcome,today-first-day,today-start-empty,missed-date,trip-new,trip phone-dark:start-1-welcome,today-first-day,today-start-empty,missed-date,trip-new,trip tall-big:start-1-welcome,today-first-day,today-start-empty,missed-date,trip-new,trip

@@ -97,7 +97,21 @@ let jc = place("Jefferson City", "MO")
     @Test func emptyGarden() { var e = Garden(); #expect(Jobs.on(d, e, w).isEmpty); e.places = g.places; #expect(Jobs.on(d, e, w).isEmpty) }
     @Test func missedBroccoli() {
         let p = g.planting(Example.broccoli)!, o = Recovery.options(p, g, on: d); for x in o { print(x.id, x.title, x.say, x.harvest.map { Say.range($0.from, $0.to) } ?? "-", x.verdict) }
+        for x in o { print("   ", x.cold ?? "-") }
+        #expect(o.filter { $0.id != "wait" }.allSatisfy { $0.cold?.contains("light frost") == true }, "broccoli lives through a light frost, so say so")
         #expect(o.contains { $0.id == "buy" && $0.works }); #expect(o.first { $0.id == "now" }?.works == false); #expect(o.first!.works)
+    }
+    @Test func missedTomatoes() {
+        var g = g; let i = g.plantings.firstIndex { $0.id == Example.broccoli }!
+        for id in ["tomato", "bush-beans", "cucumber", "zucchini", "leaf-lettuce", "carrot"] where lib[id] != nil {
+            g.plantings[i].plantID = id; g.plantings[i].variety = nil; g.plantings[i].varietyDays = nil; g.plantings[i].way = lib[id]!.ways[0]
+            let o = Recovery.options(g.plantings[i], g, on: d); for x in o { print(id, "|", x.title, "|", x.harvest.map { Say.range($0.from, $0.to) } ?? "-", "|", x.verdict, "|", x.cold ?? "-") }
+            if id == "tomato" { #expect(o.filter { $0.id != "wait" && $0.id != "swap" }.allSatisfy { $0.cold?.hasPrefix("Frost kills tomatoes") == true && $0.cold?.contains("light frost") == false }) }
+        }
+    }
+    @Test func firstDayFollowsThePlan() {
+        let g = Example.firstDay(d), j = Jobs.on(d, g, w); for x in j { print("first day:", x.title, "|", x.why) }
+        #expect(j.contains { $0.title.lowercased().contains("basil") }); #expect(j.contains { $0.title.lowercased().contains("carrot") }); #expect(!j.contains { $0.kind == .water })
     }
     @Test func whatIfFrostComesEarly() { let t = lib["tomato"]!; let a = WhatIf(plant: t, way: .plant, count: 2).run(from: Day(2027, 5, 12), jc), b = WhatIf(plant: t, shift: 60, way: .plant, frostEarly: true, count: 2).run(from: Day(2027, 5, 12), jc); #expect(a.pounds! > b.pounds!); #expect(b.weeks < a.weeks) }
 }

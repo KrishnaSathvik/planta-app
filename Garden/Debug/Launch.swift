@@ -31,8 +31,8 @@ struct Shot {
     var before: () -> Void = {}
     init(_ n: String, _ t: MainTab = .today, _ r: Route..., panel: Panel? = nil, day: Day = Example.summer, frost: Bool = false, noWeather: Bool = false, adjust: @escaping (inout Garden) -> Void = { _ in }, before: @escaping () -> Void = {}) { name = n; tab = t; routes = r; self.panel = panel; self.day = day; self.frost = frost; self.noWeather = noWeather; self.adjust = adjust; self.before = before }
     func go(_ m: AppModel) {
-        Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.start = 0; Drafts.place = nil; Drafts.shift = 0; before()
-        var g = Example.garden(day); adjust(&g); m.noBar = g.plantings.isEmpty; m.fixedNow = day.date(hour: 9); m.showExample(g, weather: Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
+        Drafts.wrong = nil; Drafts.facts = nil; Drafts.plan = nil; Drafts.planStep = 0; Drafts.start = 0; Drafts.place = nil; Drafts.shift = 0; Drafts.trip = nil; before()
+        var g = Example.garden(day); adjust(&g); m.noBar = g.plantings.isEmpty || name == "today-first-day"; m.fixedNow = day.date(hour: 9); m.showExample(g, weather: Example.weather(day, frost: frost, now: day.date(hour: 8)), day: day)
         if noWeather { m.weather = nil; m.sky = .failed }
         // A job's name changes with the day, so pictures ask for it by kind.
         let r: [Route] = routes.map { x in if case .job(let k) = x, let j = m.jobs.first(where: { $0.kind.rawValue == k }) { .job(j.id) } else { x } }
@@ -47,7 +47,7 @@ enum Gallery {
     static func empty(_ g: inout Garden) { g.plantings = []; g.entries = []; g.troubles = []; g.trips = []; g.seeds = []; g.expenses = []; g.settings.saved = [] }
     static let journey1: [Shot] = [
         Shot("start-1-welcome"), Shot("start-2-where", before: { Drafts.start = 1; Drafts.place = Example.garden().place }), Shot("start-3-space", before: { Drafts.start = 2 }), Shot("start-4-sun", before: { Drafts.start = 3 }), Shot("start-5-love", before: { Drafts.start = 4 }), Shot("start-6-plan", before: { Drafts.start = 5 }),
-        Shot("today-first-day", adjust: empty)
+        Shot("today-first-day", adjust: { g in let x = g.example; g = Example.firstDay(); g.example = x }), Shot("today-start-empty", adjust: empty)
     ]
     static let journey2: [Shot] = [
         Shot("today"), Shot("job-pick", .today, .job("pick")), Shot("this-week", .today, .week), Shot("log-harvest", panel: .logHarvest(t)), Shot("log-water", panel: .water(Example.bed)), Shot("today-nothing", day: Day(2027, 7, 30), adjust: { g in g.troubles = []; g.trips = []; g.plantings.removeAll { $0.started == nil }; for p in g.growing where p.plant?.fruits == true || p.plant?.keepsGiving == true { g.entries.append(GardenKit.Entry(day: Day(2027, 7, 29), kind: .picked, plantingID: p.id, spaceID: p.spaceID, plantID: p.plantID, amount: 0.5)) }; for d in 0...1 { for j in Jobs.on(Day(2027, 7, 30) - d, g, nil) + Jobs.on(Day(2027, 7, 30), g, Example.weather(Day(2027, 7, 30))) { g.marks.append(GardenKit.Mark(job: j.id, day: Day(2027, 7, 30), what: .done)) } } }), Shot("today-no-internet", noWeather: true)
@@ -69,7 +69,7 @@ enum Gallery {
         Shot("harvest", .season, .harvest), Shot("your-year", .season, .year(2027)), Shot("money", .season, .money), Shot("store-prices", .season, panel: .prices), Shot("bought", .season, panel: .expense), Shot("soil", .season, .calculator)
     ]
     static let journey7: [Shot] = [
-        Shot("frost-tonight", day: fall, frost: true), Shot("job-cover", .today, .job("cover"), day: fall, frost: true), Shot("frost-dates", .today, .frost), Shot("trip-new", .season, panel: .trip), Shot("trip", .season, .trip(Example.garden().trips[0].id)), Shot("winter-today", day: cold, frost: true, adjust: { g in for i in g.plantings.indices where g.space(g.plantings[i].spaceID)?.indoors == false && g.plantings[i].plant?.perennial == false { g.plantings[i].ended = Day(2027, 10, 20); g.plantings[i].ending = .harvested }; g.troubles = []; g.trips = [] }), Shot("winter", .season, .winter, day: cold, frost: true)
+        Shot("frost-tonight", day: fall, frost: true), Shot("job-cover", .today, .job("cover"), day: fall, frost: true), Shot("frost-dates", .today, .frost), Shot("trip-new", .season, panel: .trip, adjust: { $0.trips = [] }, before: { Drafts.trip = Example.garden().trips.first }), Shot("trip", .season, .trip(Example.garden().trips[0].id)), Shot("winter-today", day: cold, frost: true, adjust: { g in for i in g.plantings.indices where g.space(g.plantings[i].spaceID)?.indoors == false && g.plantings[i].plant?.perennial == false { g.plantings[i].ended = Day(2027, 10, 20); g.plantings[i].ending = .harvested }; g.troubles = []; g.trips = [] }), Shot("winter", .season, .winter, day: cold, frost: true)
     ]
     static let journey8: [Shot] = [
         Shot("widgets"), Shot("settings", .today, .settings), Shot("reminders", .today, .settings, .reminders, adjust: { $0.settings.remind = true }), Shot("places", .today, .settings, .places), Shot("new-place", panel: .place), Shot("your-data", .today, .settings, .data), Shot("later", .today, .settings, .pro), Shot("credits", .today, .settings, .about)

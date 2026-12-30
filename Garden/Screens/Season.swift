@@ -217,10 +217,11 @@ struct MissedView: View {
                     Text(option.say).font(.read(16)).foregroundStyle(Ink.sub)
                 }.fixedSize(horizontal: false, vertical: true)
                 if let h = option.harvest, option.id != "wait" { Race(start: option.start, pick: h.from, end: option.works ? h.to : h.from + 21, frost: frost, today: today) }
+                if let cold = option.cold { Text(cold).font(.read(15, .subheadline)).foregroundStyle(Ink.sub).fixedSize(horizontal: false, vertical: true) }
                 if option.works { if best { Button("Do this", action: go).buttonStyle(MainButton()).accessibilityIdentifier("choose-\(option.id)") } else { Button("Choose this", action: go).buttonStyle(TextButton()).accessibilityIdentifier("choose-\(option.id)") } }
             }.padding(18).frame(maxWidth: .infinity, alignment: .leading).background(Ink.soft, in: .rect(cornerRadius: 24, style: .continuous)).opacity(option.works ? 1 : 0.75)
         }
-        private var said: String { switch option.verdict { case .works(let s): option.id == "wait" ? "Safe choice" : best ? "Best choice, \(Say.span(s)) to spare" : "Works, \(Say.span(s)) to spare"; case .tight(let s): "Close call, \(Say.span(s)) to spare"; case .tooLate(let n): "\(Say.span(n)) too late" } }
+        private var said: String { switch option.verdict { case .works: option.id == "wait" ? "Safe choice" : best ? "Best choice" : "Works"; case .tight: "Close call"; case .tooLate: "Too late this year" } }
     }
     /// The plant racing the frost.
     struct Race: View {

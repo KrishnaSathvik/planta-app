@@ -111,7 +111,7 @@ struct SaidView: View {
 
 struct WrongDraft { var planting: UUID?, plant: String?, photo: String?, signs: Set<String> = [], places: Set<String> = [], step = 0 }
 /// Lets a picture or a test start part way through a flow.
-enum Drafts { static var wrong: WrongDraft?, facts: PacketFacts?, plan: [String]?, planStep = 0, start = 0, place: Place?, shift = 0.0 }
+enum Drafts { static var wrong: WrongDraft?, facts: PacketFacts?, plan: [String]?, planStep = 0, start = 0, place: Place?, shift = 0.0, trip: Trip? }
 
 struct WhatsWrongFlow: View {
     @Environment(AppModel.self) private var m

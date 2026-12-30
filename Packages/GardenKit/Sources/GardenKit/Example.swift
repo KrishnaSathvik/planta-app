@@ -85,6 +85,14 @@ public enum Example {
         return g
     }
     /// Made-up weather that goes with the example. Rain comes tonight.
+    /// Someone's own garden right after they accepted their first plan. For tests and pictures.
+    public static func firstDay(_ d: Day = summer) -> Garden {
+        var g = Garden(); g.places = garden(d).places; g.placeID = g.places[0].id
+        var a = Space(id: id(60), placeID: g.places[0].id, name: "Raised bed", kind: .bed), b = Space(id: id(61), placeID: g.places[0].id, name: "Pots", kind: .pots)
+        a.width = 48; a.length = 96; a.sunHours = 8; b.pots = 4; b.potGallons = 5; b.sunHours = 8; g.spaces = [a, b]
+        let likes = ["tomato", "basil", "carrot", "leaf-lettuce", "cucumber"]; g.settings.likes = Set(likes)
+        g.plantings = Plan.make(likes, g, spaces: g.spaces, on: d).rows.map(\.planting); return g
+    }
     public static func weather(_ d: Day = summer, frost: Bool = false, now: Date = .now) -> Weather {
         var days: [WeatherDay] = []
         if frost {

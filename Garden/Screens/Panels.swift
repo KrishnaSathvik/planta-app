@@ -407,9 +407,9 @@ struct EndPanel: View {
 }
 struct TripPanel: View {
     @Environment(AppModel.self) private var m
-    @State private var leave: Day?
-    @State private var back: Day?
-    @State private var helper = ""
+    @State private var leave = Drafts.trip?.leave
+    @State private var back = Drafts.trip?.back
+    @State private var helper = Drafts.trip?.helper ?? ""
     var body: some View {
         let a = leave ?? m.today + 3, b = max(a + 1, back ?? a + 7)
         SheetFrame("Going away") {
