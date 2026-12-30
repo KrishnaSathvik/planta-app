@@ -109,7 +109,7 @@ struct WhereStep: View {
         busy = true; trouble = nil; place = nil
         Task {
             do { place = try await f() } catch let e as Finder.Trouble {
-                trouble = switch e { case .notFound: "We couldn’t find that. Try your ZIP code."; case .notUS: "We only have planting dates for the United States so far."; case .offline: "You seem to be offline. Try again when you’re connected."; case .denied: "Location is off for this app. Type your ZIP code instead." }
+                trouble = switch e { case .notFound: "We couldn’t find that. Try your ZIP code."; case .notUS: "We only have planting dates for the United States so far."; case .offline: "We couldn’t reach the map just now. Check your connection and try again."; case .denied: "Location is off for this app. Type your ZIP code instead." }
             } catch { trouble = "That didn’t work. Try your ZIP code." }
             busy = false
         }

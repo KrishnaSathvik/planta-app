@@ -9,8 +9,13 @@ enum Finder {
         guard let r = MKGeocodingRequest(addressString: text.allSatisfy(\.isNumber) ? "\(text), USA" : text) else { throw Trouble.notFound }
         do { let m = try await r.mapItems; guard let i = m.first else { throw Trouble.notFound }; return try await make(i.location) } catch let e as Trouble { throw e } catch { throw (error as NSError).domain == NSURLErrorDomain ? Trouble.offline : Trouble.notFound }
     }
+    /// The map service sometimes needs a second try.
+    private static func named(_ l: CLLocation) async throws -> CLPlacemark? {
+        for wait in [1.0, 2.5] { if let x = try? await CLGeocoder().reverseGeocodeLocation(l).first { return x }; try await Task.sleep(for: .seconds(wait)) }
+        return try await CLGeocoder().reverseGeocodeLocation(l).first
+    }
     static func make(_ l: CLLocation) async throws -> Place {
-        let m: CLPlacemark; do { guard let x = try await CLGeocoder().reverseGeocodeLocation(l).first else { throw Trouble.notFound }; m = x } catch let e as Trouble { throw e } catch { throw Trouble.offline }
+        let m: CLPlacemark; do { guard let x = try await named(l) else { throw Trouble.notFound }; m = x } catch let e as Trouble { throw e } catch { throw Trouble.offline }
         guard m.isoCountryCode == "US", let st = m.administrativeArea else { throw Trouble.notUS }
         // Rounded to about half a mile. The app never needs the house.
         let la = (l.coordinate.latitude * 100).rounded() / 100, lo = (l.coordinate.longitude * 100).rounded() / 100, city = m.locality ?? m.subAdministrativeArea ?? st
