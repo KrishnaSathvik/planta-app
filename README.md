@@ -2,6 +2,8 @@
 
 A gardening app that knows where you live. It says what to plant and when, what your garden needs today, what's wrong with a plant, and what to do if you miss a date. The name shown in the app is a stand-in and is set in one place, `Config/Name.xcconfig`.
 
+Working on the code? Start with [AGENTS.md](AGENTS.md): what's done, what isn't, and how to build it.
+
 No account and no server. Everything someone enters stays on their phone. The app asks the National Weather Service, NOAA and the Regional Climate Centers for weather, using a location rounded to about half a mile.
 
 ## What's here
